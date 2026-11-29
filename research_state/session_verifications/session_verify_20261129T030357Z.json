@@ -1,0 +1,19 @@
+{
+  "session_id": "session_verify_20261129T030357Z",
+  "timestamp_utc": "20261129T030357Z",
+  "action": "prior-task-completion + bounded no-cost value-add (NOT a bare hold): held the confirmatory H10 track for the 2026-11-30 hard date gate (today 2026-11-29 is pre-gate) and produced a new EXPLORATORY_ONLY artifact instead. Did NOT re-probe probe_month=2026-11, did NOT execute Option A, did NOT allocate a new hypothesis (registry next_sequence_number stays 57), did NOT append a hold entry, did NOT touch any frozen artifact.",
+  "outcome": "Completed prior task (read durable handoff/task, operating contract, research protocol; verified clean green state; produced a verifiable artifact; updated handoff + task message). VALUE-ADD: DISP-003-FUNDING-ATTR-001 (hypothesis H5, EXPLORATORY_ONLY) funding-attribution feasibility audit. FINDING: scripts/eval_forward_block.py executes fd = load_binance_panel('funding') but never references fd again (standalone fd token count = 1), so the canonical H004V106 high_low_diff_net_1x (+0.6165) is net of fees/slippage only and EXCLUDES perpetual funding PnL, despite research_protocol.md section 5 requiring funding attribution. DESCRIPTIVE MAGNITUDE (NOT a funding-adjusted spread; no portfolio composition used) over the block window [2025-01-01, 2026-09-30]: 28 of 32 funding symbols have rows; cross-sectional cumulative 8h funding rate mean -0.00657, median 0.03060, stdev 0.1400, range [-0.53950, +0.19140]; 4 symbols (1INCHUSDT, AAVEUSDT, ACHUSDT, AGLDUSDT) have a 2025-2026.09 data gap and are recorded as a coverage limitation (not a failure). All 12 predeclared checks PASS. Artifacts: scripts/funding_attribution_audit.py (stdlib), research_state/funding_attribution_audit_20261129/, tests/test_funding_attribution_audit_seams.py (19) + tests/test_funding_attribution_audit_committed.py (9). EXPLORATORY_ONLY: does not change the canonical block, the frozen H10 preregistration or the 2026-11-30 gate; no new hypothesis; no new preregistration file (method frozen in the script docstring, matching the 2026-11-29 HAC audit).",
+  "verification": "compileall OK; full suite 1737 run, 1737 OK, 0 failures, 0 errors, 8 skipped, EXIT=0 (was 1709; +28 new tests); durable-state guards 59/59 OK (test_handoff_session_entries + test_task_message_* + test_state_consistency + test_verified_test_claim_guard); five frozen hashes byte-unchanged vs disk AND git blob; probe census matches disk (398 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 127 probe_month=2026-11 / 0 published; newest cutoff_probe_20261123T071225Z.json); integrity_audit pinned at 27 (untouched); preregistrations 20 main + 3 F1 = 23 (no new prereg file).",
+  "probe_evidence": {
+    "total_real_probes": 398,
+    "newest_probe": "cutoff_probe_20261123T071225Z.json",
+    "probe_month_2026-10": {
+      "count": 271,
+      "published": 50
+    },
+    "probe_month_2026-11": {
+      "count": 127,
+      "published": 0
+    }
+  }
+}

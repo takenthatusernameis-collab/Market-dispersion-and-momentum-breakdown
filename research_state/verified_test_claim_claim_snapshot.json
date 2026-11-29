@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-29T01:54:03Z",
+  "recorded_utc": "2026-11-29T03:03:29Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 1709,
-  "tests_ok": 1709,
+  "tests_run": 1737,
+  "tests_ok": 1737,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "1709/1709/0",
-  "input_fingerprint": "1250b557aeced3cf6311941e51501bffbfc0a49c6816e54d7f1fdeb8cf714395",
+  "claim": "1737/1737/0",
+  "input_fingerprint": "67df996b8d7b46c9e3e3fc014d5d88126f603a8f3f1881c386a908398c29f33b",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -165,6 +165,10 @@
     {
       "path": "scripts/frozen_tree_integrity_audit.py",
       "sha256": "9b076da1656b602f5400ace584f8520b0f91eda47809435fc04b5d0ed2a79cce"
+    },
+    {
+      "path": "scripts/funding_attribution_audit.py",
+      "sha256": "60355ab3938fe3f64b2e9b69e364b28c1d5ba9035f06435057f70da08d114afb"
     },
     {
       "path": "scripts/generate_grid_manifest.py",
@@ -647,6 +651,14 @@
       "sha256": "5bb3ac705be4b0236d7e1c9545821f52385da972a8654b07ec856c9aaba52fb2"
     },
     {
+      "path": "tests/test_funding_attribution_audit_committed.py",
+      "sha256": "f3d9aeead7ed162e71cf6c84dc38527f4e13a1580fb17861e4317dd7b5aee8b3"
+    },
+    {
+      "path": "tests/test_funding_attribution_audit_seams.py",
+      "sha256": "dea3548512fadaa7392f4d039c8a9e7583f35ed4e5be5499b26b7a22e0cb5e18"
+    },
+    {
       "path": "tests/test_generate_grid_manifest.py",
       "sha256": "539d610c2b856bc586dc98423a8df3ddb39da16cd8f4cb3b839b5c78f2dbfd3b"
     },
@@ -1031,5 +1043,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 255
+  "input_file_count": 258
 }
