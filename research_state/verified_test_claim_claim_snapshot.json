@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-29T05:02:46Z",
+  "recorded_utc": "2026-11-29T05:47:49Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 1812,
-  "tests_ok": 1812,
+  "tests_run": 1843,
+  "tests_ok": 1843,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "1812/1812/0",
-  "input_fingerprint": "40afa119afe5b0af0fefb7eef912695ad7c9ba81c6b99de8cb62e803bec92609",
+  "claim": "1843/1843/0",
+  "input_fingerprint": "26f1af236ae87e1692ce6aa752f062c7ec8aae542e225ef1177722295c1bc412",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -305,6 +305,10 @@
     {
       "path": "scripts/probe_cutoff_gate.py",
       "sha256": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1"
+    },
+    {
+      "path": "scripts/probe_cutoff_gate_source_integrity_audit.py",
+      "sha256": "f586a81d077195332dc83566256bb4138d11cb47a10e17e5c15764a68bec8a5a"
     },
     {
       "path": "scripts/rank_breadth_feasibility_audit.py",
@@ -951,6 +955,14 @@
       "sha256": "b4fe581ce7935bf7f06e456b621fc15d444887a4432de25b67500a21215f47b0"
     },
     {
+      "path": "tests/test_probe_cutoff_gate_source_integrity_audit_committed.py",
+      "sha256": "73c253c68af8ddde6fa710b2dcdaedc52a89abe051e106677415524179eda55f"
+    },
+    {
+      "path": "tests/test_probe_cutoff_gate_source_integrity_audit_seams.py",
+      "sha256": "d40bfb32dd9d7e23848346cb1b318031181e5ba04b5ebd1eab12969105a2ab81"
+    },
+    {
       "path": "tests/test_provenance_stability.py",
       "sha256": "a4a038ebf2538ed9937a8fd2ac59d3ba18b1b2c876e286920f56e1c53fb2eace"
     },
@@ -1079,5 +1091,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 267
+  "input_file_count": 270
 }
