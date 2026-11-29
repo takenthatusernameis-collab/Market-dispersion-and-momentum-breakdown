@@ -78,7 +78,7 @@ EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (127, 0)}
 EXPECTED_PROBE_NEWEST = "cutoff_probe_20261123T071225Z.json"
 
 EXPECTED_SEQ = 57
-EXPECTED_INTEGRITY_AUDIT_COUNT = 27
+EXPECTED_INTEGRITY_AUDIT_COUNT = 29
 EXPECTED_MAIN_PREREG = 20
 
 
@@ -213,9 +213,9 @@ def audit_readiness() -> dict:
     checks.append(_check("registry_next_sequence_number_57", seq == EXPECTED_SEQ,
                          {"next_sequence_number": seq}))
 
-    # 9. integrity_audit directory pinned at 27 (this audit writes elsewhere).
+    # 9. integrity_audit directory pinned at 29 (this audit writes elsewhere).
     ia_count = len(list((ART / "integrity_audit").glob("*.json")))
-    checks.append(_check("integrity_audit_count_27", ia_count == EXPECTED_INTEGRITY_AUDIT_COUNT,
+    checks.append(_check("integrity_audit_count_29", ia_count == EXPECTED_INTEGRITY_AUDIT_COUNT,
                          {"integrity_audit_count": ia_count}))
 
     # 10. Main preregistration count unchanged (20).

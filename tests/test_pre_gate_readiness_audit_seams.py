@@ -87,7 +87,7 @@ def _build_tree(td: Path) -> dict:
     art = root / ART_REL
     ia = art / "integrity_audit"
     ia.mkdir(parents=True, exist_ok=True)
-    for i in range(27):
+    for i in range(29):
         (ia / f"audit_{i:02d}.json").write_text("{}")
     pre = art / "preregistrations"
     pre.mkdir(parents=True, exist_ok=True)
@@ -247,7 +247,7 @@ class AuditReadinessFixtureTests(unittest.TestCase):
                     rc = mod.main()
             self.assertEqual(rc, 0)
             self.assertTrue(any(tree["out_dir"].glob("pre_gate_readiness_audit_*.json")))
-            self.assertEqual(list((tree["art"] / "integrity_audit").glob("*.json")).__len__(), 27)
+            self.assertEqual(list((tree["art"] / "integrity_audit").glob("*.json")).__len__(), 29)
 
 
 if __name__ == "__main__":

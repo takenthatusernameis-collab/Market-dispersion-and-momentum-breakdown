@@ -238,7 +238,7 @@ class DefaultOutputIsolationTests(unittest.TestCase):
     and tests/test_preregistration_coverage_audit.
 
     The default output directory is now a fresh /tmp path, so the committed
-    integrity_audit/ file count stays pinned at 27 regardless of how many
+    integrity_audit/ file count stays pinned at 29 regardless of how many
     times the audit is replayed.
     """
 
@@ -275,8 +275,8 @@ class DefaultOutputIsolationTests(unittest.TestCase):
         after = set(p.name for p in committed.glob("*.json"))
         self.assertEqual(before, after,
                          "default run must not write into the committed integrity_audit/ dir")
-        self.assertEqual(len(after), 27,
-                         f"committed integrity_audit/ must stay pinned at 27 files, got {len(after)}")
+        self.assertEqual(len(after), 29,
+                         f"committed integrity_audit/ must stay pinned at 29 files, got {len(after)}")
 
     def test_explicit_output_dir_writes_there(self):
         block = _compliant_block([
