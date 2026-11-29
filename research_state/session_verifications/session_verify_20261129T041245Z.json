@@ -1,0 +1,19 @@
+{
+  "session_id": "session_verify_20261129T041245Z",
+  "timestamp_utc": "20261129T041245Z",
+  "action": "prior-task-completion + bounded no-cost value-add (NOT a bare hold): held the confirmatory H10 track for the 2026-11-30 hard date gate (today 2026-11-29 is pre-gate) and produced a new EXPLORATORY_ONLY artifact instead. Did NOT re-probe probe_month=2026-11, did NOT execute Option A, did NOT allocate a new hypothesis (registry next_sequence_number stays 57), did NOT append a hold entry, did NOT touch any frozen artifact.",
+  "outcome": "Completed prior task (read durable handoff/task, operating contract, research protocol; verified clean green state; produced a verifiable artifact; updated handoff + task message). VALUE-ADD: DISP-003-COST-ACCOUNTING-001 (hypothesis H5, EXPLORATORY_ONLY) cost-and-accounting-field completeness audit. FINDING: scripts/eval_forward_block.py subtracts a single flat constant COST_1X = BASE_COST_TURN*2 = 0.001 from every formation's gross spread (spread_net_1x = spread_gross - COST_1X); the evaluator contains no turnover/exposure/benchmark/fee/slippage token, so the cost is a flat constant, not turnover-scaled. Because the same constant is applied to the high-state and low-state means it CANCELS in the high-minus-low difference, so high_low_diff_net_1x == high_low_diff_gross exactly (both 0.6165223953929935): the reported +0.6165 'net' figure is a GROSS spread and is NOT evidence the long-short spread survives costs, and the economic-significance gate (abs(high_low_diff_net_1x) >= 0.05) is in effect a gross-spread gate. The block reports gross/net means but none of the section-5 separate accounting fields (fees/slippage/turnover/exposure/benchmark/funding_pnl), so section 5 'report separately' is only partially satisfied (funding PnL omission separately documented by DISP-003-FUNDING-ATTR-001). All 15 predeclared checks PASS. Artifacts: scripts/cost_accounting_audit.py (stdlib), research_state/cost_accounting_audit_20261129/, tests/test_cost_accounting_audit_seams.py (15) + tests/test_cost_accounting_audit_committed.py (12). EXPLORATORY_ONLY: does not change the canonical block, the frozen H10 preregistration or the 2026-11-30 gate; no new hypothesis; no new preregistration file (method frozen in the script docstring).",
+  "verification": "compileall OK; full suite 1764 run, 1764 OK, 0 failures, 0 errors, 8 skipped, EXIT=0 (was 1737; +27 new tests); durable-state guards 59/59 OK (test_handoff_session_entries + test_task_message_* + test_state_consistency + test_verified_test_claim_guard); five frozen hashes byte-unchanged vs disk AND git blob; probe census matches disk (398 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 127 probe_month=2026-11 / 0 published; newest cutoff_probe_20261123T071225Z.json); integrity_audit pinned at 27 (untouched); preregistrations 20 main + 3 F1 = 23 (no new prereg file).",
+  "probe_evidence": {
+    "total_real_probes": 398,
+    "newest_probe": "cutoff_probe_20261123T071225Z.json",
+    "probe_month_2026-10": {
+      "count": 271,
+      "published": 50
+    },
+    "probe_month_2026-11": {
+      "count": 127,
+      "published": 0
+    }
+  }
+}

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-29T03:03:29Z",
+  "recorded_utc": "2026-11-29T04:12:27Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 1737,
-  "tests_ok": 1737,
+  "tests_run": 1764,
+  "tests_ok": 1764,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "1737/1737/0",
-  "input_fingerprint": "67df996b8d7b46c9e3e3fc014d5d88126f603a8f3f1881c386a908398c29f33b",
+  "claim": "1764/1764/0",
+  "input_fingerprint": "f7975fb312d67918e8e42c4896567180afb8296faab23f8169edafc1043b2add",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -41,6 +41,10 @@
     {
       "path": "scripts/build_universe.py",
       "sha256": "7bea5029f258f6e6d50e970e17f4a7c9a32cd52275146204ebd3bf62060065d4"
+    },
+    {
+      "path": "scripts/cost_accounting_audit.py",
+      "sha256": "e947e5556d4b25fc06f3afbe7ba954a679500e6c827b802b1b01cd720b97f818"
     },
     {
       "path": "scripts/discover_candidates.py",
@@ -421,6 +425,14 @@
     {
       "path": "tests/test_continuous_research_contract.py",
       "sha256": "619c2090f944602d1c7d0465fb1ab247c9d936a5b771793cb6d4bf663ea6ffb7"
+    },
+    {
+      "path": "tests/test_cost_accounting_audit_committed.py",
+      "sha256": "1267b8556199bd5842cb717038a287340d326a9e4c380ef9002c2b4f607a6d42"
+    },
+    {
+      "path": "tests/test_cost_accounting_audit_seams.py",
+      "sha256": "5cfb37afadbebed22a6d1e00fb20b5532f18ae592b52beb573fc343593d0660c"
     },
     {
       "path": "tests/test_cutoff_probe.py",
@@ -1043,5 +1055,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 258
+  "input_file_count": 261
 }
