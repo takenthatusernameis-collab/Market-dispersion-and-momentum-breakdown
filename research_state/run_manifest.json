@@ -181,7 +181,7 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "last_updated_utc": "20261129T214600Z",
+  "last_updated_utc": "20261129T222445Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -1235,7 +1235,7 @@
     "timestamp_utc": "2026-11-17T08:26:31Z",
     "verification": "python3 -m compileall -q scripts tests EXIT 0; python3 -m unittest discover -s tests -> Ran 1144 tests, OK, skipped=2, EXIT=0; python3 scripts/record_test_claim.py -> claim 1144/1144/0, fingerprint eafa81346d0ce690..., 184 files; python3 -m unittest tests.test_task_message_probe_evidence tests.test_handoff_session_entries tests.test_state_consistency -> Ran 32 tests, OK"
   },
-  "session_record_latest": "session_record_verify_20261129T214600Z",
+  "session_record_latest": "session_record_verify_20261129T222445Z",
   "session_record_rsm_001": {
     "action": "test_action",
     "outcome": "test_outcome",
@@ -14634,7 +14634,8 @@
     "session_record_verify_20261129T194711Z",
     "session_record_verify_20261129T204300Z",
     "session_record_verify_20261129T210045Z",
-    "session_record_verify_20261129T214600Z"
+    "session_record_verify_20261129T214600Z",
+    "session_record_verify_20261129T222445Z"
   ],
   "session_reverification_20261108T2122Z": {
     "adaptive_gate_trigger": "NOT met. This pass performed only read-only verification and durable-state refresh (no new failed route to the H10 gate). The H10 gate has failed on exactly one route (November 2026 Binance monthly archive publication timing); that is not three materially distinct failed routes spanning two source families, so the exploratory track is NOT started.",
@@ -14953,6 +14954,25 @@
     "action": "completed prior agent task (held H10 pre-gate for hard date gate 2026-11-30 with bounded no-cost value-add; repaired durable-state drift that had turned the suite RED); did NOT re-probe probe_month=2026-11, did NOT execute Option A, did NOT allocate a new hypothesis (registry next_sequence_number stays 57), did NOT append a hold entry, did NOT touch any frozen artifact.",
     "outcome": "CONSOLIDATED_HOLD for the confirmatory H10 track; hold for 2026-11-30. Root cause of the RED suite: the two prior sessions (20:43:00Z and 21:00:45Z) updated the handoff and task message to quote session_verify_20261129T204300Z.json and session_verify_20261129T210045Z.json and registered matching session_record_* blocks in run_manifest.json, but never wrote those two session_verify_*.json files to disk, leaving dangling pointers (test_state_consistency::test_durable_state_has_no_dangling_session_verify_pointer, test_task_message_newest_session::test_quoted_newest_session_is_the_newest_on_disk). The 21:00:45Z handoff update also left the 20:43:00Z entry duplicated (once as an empty 'Previous session' heading and once as 'Session summary (this session)'), failing test_handoff_session_entries (duplicate timestamp + two this-session markers). The task message had also lost its 'Recompute probe counts from disk' rule line, failing test_task_message_probe_evidence::test_recompute_rule_line_matches_disk_census. Repaired by reconstructing the two missing session_verify files faithfully from their manifest blocks (identical schema: session_id/timestamp_utc/action/outcome/verification/probe_evidence), removing the duplicate handoff heading and demoting the 20:43:00Z entry to 'Previous session', and restoring the recompute rule line with the verified disk census.",
     "verification": "compileall EXIT=0; full suite python3 -m unittest discover -s tests -> Ran 1971 tests, OK (skipped=8), EXIT=0 (was 8 failures before this session's repair); durable-state guards green (test_handoff_session_entries + test_state_consistency + test_task_message_newest_session + test_task_message_probe_evidence all pass); five frozen hashes byte-unchanged vs disk AND git blob (canonical 7234fc4e, h10_fresh 324ab1e6, grid_result_ledger 0184f2d3, grid v3 config 1ff4c1f2, frontier 9ba08f3f); probe census unchanged (398 real; 271 probe_month=2026-10 / 50 published, 127 probe_month=2026-11 / 0 published; newest cutoff_probe_20261123T071225Z.json); pre_gate_readiness_audit READY_PENDING_GATE 12/12 (record research_state/pre_gate_readiness_audit_20261129/pre_gate_readiness_audit_20261129T214557Z.json); registry next_sequence_number 57 (H1..H57). Registered this session verification in research_state/run_manifest.json via scripts/record_session_record.py, repointing session_record_latest to session_record_verify_20261129T214600Z.",
+    "probe_evidence": {
+      "total_real_probes": 398,
+      "newest_probe": "cutoff_probe_20261123T071225Z.json",
+      "probe_month_2026-10": {
+        "count": 271,
+        "published": 50
+      },
+      "probe_month_2026-11": {
+        "count": 127,
+        "published": 0
+      }
+    }
+  },
+  "session_record_verify_20261129T222445Z": {
+    "session_id": "session_verify_20261129T222445Z",
+    "timestamp_utc": "20261129T222445Z",
+    "action": "completed prior agent task (held H10 pre-gate for hard date gate 2026-11-30 with bounded no-cost value-add; re-ran consolidated pre-gate readiness audit read-only); did NOT re-probe probe_month=2026-11, did NOT execute Option A, did NOT allocate a new hypothesis (registry next_sequence_number stays 57), did NOT append a hold entry, did NOT touch any frozen artifact.",
+    "outcome": "CONSOLIDATED_HOLD for the confirmatory H10 track; hold for 2026-11-30. Hard date gate not yet reached (today 2026-11-29 < 2026-11-30), so confirmatory claim not allowed; no relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or alpha_k = 0.05/(k*(k+1)).",
+    "verification": "compileall EXIT=0; full suite python3 -m unittest discover -s tests -> Ran 1971 tests, OK (skipped=8), EXIT=0; durable-state guards green (test_handoff_session_entries + test_state_consistency + test_task_message_newest_session + test_task_message_probe_evidence + test_task_message_frozen_hashes + test_task_message_guard_count + test_task_message_next_sequence_number + test_task_message_gate_date + test_task_message_artifact_counts + test_task_message_suite_count + test_task_message_manifest_latest + test_verified_test_claim_guard + test_pre_gate_readiness_audit_gate_flip all pass); five frozen hashes byte-unchanged vs disk AND git blob (canonical 7234fc4e, h10_fresh 324ab1e6, grid_result_ledger 0184f2d3, grid v3 config 1ff4c1f2, frontier 9ba08f3f); probe census unchanged (398 real; 271 probe_month=2026-10 / 50 published, 127 probe_month=2026-11 / 0 published; newest cutoff_probe_20261123T071225Z.json); pre_gate_readiness_audit READY_PENDING_GATE 12/12 (record research_state/pre_gate_readiness_audit_20261129/pre_gate_readiness_audit_20261129T222445Z.json); registry next_sequence_number 57 (H1..H57). Registered this session verification in research_state/run_manifest.json via scripts/record_session_record.py, repointing session_record_latest to session_record_verify_20261129T222445Z.",
     "probe_evidence": {
       "total_real_probes": 398,
       "newest_probe": "cutoff_probe_20261123T071225Z.json",
