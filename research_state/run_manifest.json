@@ -153,7 +153,7 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "last_updated_utc": "20261129T044138Z",
+  "last_updated_utc": "20261129T050314Z",
   "session_record_verify_20261128T160226Z": {
     "session_id": "session_verify_20261128T160226Z",
     "timestamp_utc": "20261128T160226Z",
@@ -204,7 +204,7 @@
     "record": "research_state/cutoff_probe/cutoff_probe_20261107T091152Z.json",
     "target_published": false
   },
-  "latest_verified_test_claim": "1785/1785/0",
+  "latest_verified_test_claim": "1812/1812/0",
   "latest_verified_test_claim_snapshot": "research_state/verified_test_claim_claim_snapshot.json",
   "live_or_paper_trading_allowed": false,
   "manifest_latest_archive_probe_key_repair_20261103T0911Z": {
@@ -1193,7 +1193,7 @@
     "timestamp_utc": "2026-11-17T08:26:31Z",
     "verification": "python3 -m compileall -q scripts tests EXIT 0; python3 -m unittest discover -s tests -> Ran 1144 tests, OK, skipped=2, EXIT=0; python3 scripts/record_test_claim.py -> claim 1144/1144/0, fingerprint eafa81346d0ce690..., 184 files; python3 -m unittest tests.test_task_message_probe_evidence tests.test_handoff_session_entries tests.test_state_consistency -> Ran 32 tests, OK"
   },
-  "session_record_latest": "session_record_verify_20261129T044138Z",
+  "session_record_latest": "session_record_verify_20261129T050314Z",
   "session_record_verify_20261127T205520Z": {
     "session_id": "session_verify_20261127T205520Z",
     "timestamp_utc": "2026-11-27T20:55:20Z",
@@ -3449,7 +3449,8 @@
     "session_record_verify_20261129T025038Z",
     "session_record_verify_20261129T030357Z",
     "session_record_verify_20261129T041245Z",
-    "session_record_verify_20261129T044138Z"
+    "session_record_verify_20261129T044138Z",
+    "session_record_verify_20261129T050314Z"
   ],
   "session_reverification_20261108T2122Z": {
     "adaptive_gate_trigger": "NOT met. This pass performed only read-only verification and durable-state refresh (no new failed route to the H10 gate). The H10 gate has failed on exactly one route (November 2026 Binance monthly archive publication timing); that is not three materially distinct failed routes spanning two source families, so the exploratory track is NOT started.",
@@ -14559,6 +14560,25 @@
     "action": "prior-task-completion + bounded no-cost value-add (NOT a bare hold): held the confirmatory H10 track for the 2026-11-30 hard date gate (today 2026-11-29 is pre-gate) and produced a new EXPLORATORY_ONLY artifact instead. Did NOT re-probe probe_month=2026-11, did NOT execute Option A, did NOT allocate a new hypothesis (registry next_sequence_number stays 57), did NOT append a hold entry, did NOT touch any frozen artifact.",
     "outcome": "Completed prior task (read durable handoff/task, operating contract, research protocol; verified clean green state; produced a verifiable audit; updated handoff + task message). VALUE-ADD: DISP-003-EVAL-SRC-INTEGRITY-001 (hypothesis H5, EXPLORATORY_ONLY) eval_forward_block.py source-integrity audit. FINDING: scripts/eval_forward_block.py on disk is byte-identical to its committed git blob (sha256 aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff), so no silent edit to the load-bearing evaluator is present; the cost model is the flat constant COST_1X = BASE_COST_TURN * 2 = 0.001 subtracted from every formation's gross spread with no turnover/exposure/benchmark/fee/slippage token (so the cost cancels in the high-minus-low difference, matching DISP-003-COST-ACCOUNTING-001); ECONOMIC_SIGNIFICANCE_THRESHOLD = 0.05 and MIN_ASSETS_DECILES = 20 are present in source; dispersion_state_rule is trailing_window_outer_deciles. All 12 predeclared checks PASS. Artifacts: scripts/eval_forward_block_source_integrity_audit.py (stdlib, parses source as text, no numpy/pandas import), research_state/eval_forward_block_source_integrity_20261129/, tests/test_eval_forward_block_source_integrity_audit_seams.py (12) + tests/test_eval_forward_block_source_integrity_audit_committed.py (9). EXPLORATORY_ONLY: does not change any frozen artifact, the frozen H10 preregistration or the 2026-11-30 gate; no new hypothesis; no new preregistration file (method frozen in the script docstring).",
     "verification": "compileall OK; full suite 1785 run, 1785 OK, 0 failures, 0 errors, 8 skipped, EXIT=0 (was 1764; +21 new tests); durable-state guards 53/53 OK (test_handoff_session_entries + test_task_message_* + test_state_consistency + test_verified_test_claim_guard); five frozen hashes byte-unchanged vs disk AND git blob; probe census matches disk (398 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 127 probe_month=2026-11 / 0 published; newest cutoff_probe_20261123T071225Z.json); integrity_audit pinned at 27 (untouched); preregistrations 20 main + 3 F1 = 23 (no new prereg file); latest_verified_test_claim refreshed to 1785/1785/0 via scripts/record_test_claim.py. Git working tree carries only the new audit script, its two tests, the new audit artifact dir, and the refreshed manifest/snapshot (no commit made, no frozen artifact modified).",
+    "probe_evidence": {
+      "total_real_probes": 398,
+      "newest_probe": "cutoff_probe_20261123T071225Z.json",
+      "probe_month_2026-10": {
+        "count": 271,
+        "published": 50
+      },
+      "probe_month_2026-11": {
+        "count": 127,
+        "published": 0
+      }
+    }
+  },
+  "session_record_verify_20261129T050314Z": {
+    "session_id": "session_verify_20261129T050314Z",
+    "timestamp_utc": "20261129T050314Z",
+    "action": "prior-task-completion + bounded no-cost value-add (NOT a bare hold): held the confirmatory H10 track for the 2026-11-30 hard date gate (today 2026-11-29T04:43:00Z is pre-gate) and produced a new EXPLORATORY_ONLY artifact instead. Did NOT re-probe probe_month=2026-11, did NOT execute Option A, did NOT allocate a new hypothesis (registry next_sequence_number stays 57), did NOT append a hold entry, did NOT touch any frozen artifact.",
+    "outcome": "Completed prior task (read durable handoff/task, operating contract, research protocol; verified clean green state; produced a verifiable audit; updated handoff + task message). VALUE-ADD: DISP-003-FREESRC-HYGIENE-001 (hypothesis H5, EXPLORATORY_ONLY) free-source & credential-hygiene audit of the data-refresh path Option A invokes (refresh_free_data.py + fetch_coinmetrics_marketcap.py + fetch_binance_data.py + fetch_missing_october_zips.py). FINDING: the refresh path references only the two documented free public hosts (community-api.coinmetrics.io, data.binance.vision); it contains no credential literal (authorization/bearer/api key/secret/password/token/x-api), no credential-bearing request header (only Accept), and prints no secret; the keyless provenance literal is present; free-tier 403 and missing archive months are recorded as exclusions (free_tier_unavailable/blocked_free_tier, 404_not_found/missing) with no fill/forward-fill/interpolate/synthetic token; no order/trading execution path exists; and each of the four scripts is byte-identical to its committed git blob, so a silent edit adding a paid endpoint or a credential would be caught. All 21 predeclared checks PASS. Artifacts: scripts/free_source_credential_hygiene_audit.py (stdlib, parses source as text, no numpy/pandas import, no network), research_state/free_source_credential_hygiene_20261129/, tests/test_free_source_credential_hygiene_audit_seams.py (18) + tests/test_free_source_credential_hygiene_audit_committed.py (9). EXPLORATORY_ONLY: does not change any frozen artifact, the frozen H10 preregistration or the 2026-11-30 gate; no new hypothesis; no new preregistration file (method frozen in the script docstring).",
+    "verification": "compileall OK; full suite 1812 run, 1812 OK, 0 failures, 0 errors, 8 skipped, EXIT=0 (was 1785; +27 new tests); durable-state guards 53/53 OK (test_handoff_session_entries + test_task_message_* + test_state_consistency) plus test_verified_test_claim_guard green after refresh (59/59 incl claim guard); five frozen hashes byte-unchanged vs disk (canonical 7234fc4e, h10_fresh 324ab1e6, grid_result_ledger 0184f2d3, grid v3 config 1ff4c1f2, frontier 9ba08f3f); probe census matches disk (398 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 127 probe_month=2026-11 / 0 published; newest cutoff_probe_20261123T071225Z.json); integrity_audit pinned at 27 (untouched); preregistrations 20 main + 3 F1 = 23 (no new prereg file); latest_verified_test_claim refreshed to 1812/1812/0 via scripts/record_test_claim.py. Git working tree carries only the new audit script, its two tests, the new audit artifact dir, and the refreshed manifest/snapshot (no commit made, no frozen artifact modified).",
     "probe_evidence": {
       "total_real_probes": 398,
       "newest_probe": "cutoff_probe_20261123T071225Z.json",
