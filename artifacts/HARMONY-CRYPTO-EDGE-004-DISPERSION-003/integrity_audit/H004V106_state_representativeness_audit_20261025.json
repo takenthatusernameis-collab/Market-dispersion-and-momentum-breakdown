@@ -179,7 +179,7 @@
     },
     "threshold_frac": 0.5
   },
-  "computed_utc": "2026-10-25T19:29:55Z",
+  "computed_utc": "2026-11-29T11:41:30Z",
   "conclusion": "The canonical H004V106 high-minus-low estimate (0.6165223953929935) is labeled CLUSTER_DOMINATED. This is a measurement-feasibility diagnostic on already-inspected development evidence. It is NOT a fresh holdout, NOT independent confirmation, and does NOT unlock the frozen confirmatory track. Promotion requires a genuinely fresh sealed forward block with formations after 2026-09-29.",
   "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-STATEAUDIT-001",
   "high_state_calendar_counts": {
