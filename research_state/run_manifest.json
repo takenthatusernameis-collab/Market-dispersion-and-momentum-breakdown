@@ -181,7 +181,7 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "last_updated_utc": "2026-11-29T19:46:27Z",
+  "last_updated_utc": "20261129T194711Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -1235,7 +1235,7 @@
     "timestamp_utc": "2026-11-17T08:26:31Z",
     "verification": "python3 -m compileall -q scripts tests EXIT 0; python3 -m unittest discover -s tests -> Ran 1144 tests, OK, skipped=2, EXIT=0; python3 scripts/record_test_claim.py -> claim 1144/1144/0, fingerprint eafa81346d0ce690..., 184 files; python3 -m unittest tests.test_task_message_probe_evidence tests.test_handoff_session_entries tests.test_state_consistency -> Ran 32 tests, OK"
   },
-  "session_record_latest": "session_record_verify_20261129T194627Z",
+  "session_record_latest": "session_record_verify_20261129T194711Z",
   "session_record_rsm_001": {
     "action": "test_action",
     "outcome": "test_outcome",
@@ -14630,7 +14630,8 @@
     "session_record_verify_20261129T162400Z",
     "session_record_verify_20261129T164527Z",
     "session_record_verify_20261129T192353Z",
-    "session_record_verify_20261129T194627Z"
+    "session_record_verify_20261129T194627Z",
+    "session_record_verify_20261129T194711Z"
   ],
   "session_reverification_20261108T2122Z": {
     "adaptive_gate_trigger": "NOT met. This pass performed only read-only verification and durable-state refresh (no new failed route to the H10 gate). The H10 gate has failed on exactly one route (November 2026 Binance monthly archive publication timing); that is not three materially distinct failed routes spanning two source families, so the exploratory track is NOT started.",
@@ -14881,9 +14882,28 @@
   },
   "session_record_verify_20261129T194627Z": {
     "session_id": "session_verify_20261129T194627Z",
-    "timestamp_utc": "2026-11-29T19:46:27Z",
+    "timestamp_utc": "20261129T194627Z",
     "action": "hold_for_hard_date_gate_2026-11-30_with_bounded_no_cost_value_add",
     "outcome": "CONSOLIDATED_HOLD",
     "verification": "compileall OK; full suite 1971 run, 1971 OK, 0 failures, 0 errors, 8 skipped; pre_gate_readiness_audit READY_PENDING_GATE 12/12; five frozen hashes byte-unchanged"
+  },
+  "session_record_verify_20261129T194711Z": {
+    "session_id": "session_verify_20261129T194711Z",
+    "timestamp_utc": "20261129T194711Z",
+    "action": "completed prior agent task (held H10 pre-gate for hard date gate 2026-11-30 with bounded no-cost value-add; repaired durable-state timestamp drift so the suite is green); did NOT re-probe probe_month=2026-11, did NOT execute Option A, did NOT allocate a new hypothesis (registry next_sequence_number stays 57), did NOT append a hold entry, did NOT touch any frozen artifact.",
+    "outcome": "CONSOLIDATED_HOLD for the confirmatory H10 track; hold for 2026-11-30. Root cause of the RED suite: research_state/run_manifest.json top-level block session_record_verify_20261129T194627Z carried an ISO timestamp_utc (2026-11-29T19:46:27Z) while every other record uses compact fixed-width (20261129T194627Z); because '-' sorts before '1', lexicographic max named session_record_verify_20261129T192353Z while session_record_latest named session_record_verify_20261129T194627Z, failing test_session_record_latest_points_at_the_most_recent_record (suite EXIT=1). Repaired by normalizing the ...194627Z block timestamp_utc to compact 20261129T194627Z.",
+    "verification": "compileall EXIT=0; full suite python3 -m unittest discover -s tests -> Ran 1971 tests, OK (skipped=8), EXIT=0; durable-state guards re-verified green (test_session_record_latest_points_at_the_most_recent_record now passes); five frozen hashes byte-unchanged vs disk AND git blob; probe census unchanged (398 real; 271 probe_month=2026-10 / 50 published, 127 probe_month=2026-11 / 0 published; newest cutoff_probe_20261123T071225Z.json); registry next_sequence_number 57 (H1..H57). Registered this session verification in research_state/run_manifest.json via scripts/record_session_record.py, repointing session_record_latest to session_record_verify_20261129T194711Z.",
+    "probe_evidence": {
+      "total_real_probes": 398,
+      "newest_probe": "cutoff_probe_20261123T071225Z.json",
+      "probe_month_2026-10": {
+        "count": 271,
+        "published": 50
+      },
+      "probe_month_2026-11": {
+        "count": 127,
+        "published": 0
+      }
+    }
   }
 }
