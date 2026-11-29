@@ -1,0 +1,293 @@
+{
+  "addendum_audited": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/integrity_audit/forward_block_hac_addendum_20261024.json",
+  "audit_id": "H004V106_FORWARD_BLOCK_HAC_RECOMPUTATION_AUDIT",
+  "audited_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+  "canonical_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+  "checks": [
+    {
+      "actual": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "check": "canonical_block_sha256",
+      "expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "passed": true
+    },
+    {
+      "actual": "H004V106",
+      "check": "anchor_id",
+      "expected": "H004V106",
+      "passed": true
+    },
+    {
+      "actual": true,
+      "check": "block_sealed",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "actual": "2026-09-30T00:00:00Z",
+      "check": "data_cutoff_utc",
+      "expected": "2026-09-30T00:00:00Z",
+      "passed": true
+    },
+    {
+      "actual": "2026-08-31",
+      "check": "date_last",
+      "expected": "2026-08-31",
+      "passed": true
+    },
+    {
+      "actual": 608,
+      "check": "n_formations_exact",
+      "expected": 608,
+      "passed": true
+    },
+    {
+      "actual": 61,
+      "check": "n_high_exact",
+      "expected": 61,
+      "passed": true
+    },
+    {
+      "actual": 90,
+      "check": "n_low_exact",
+      "expected": 90,
+      "passed": true
+    },
+    {
+      "abs_diff": 0.0,
+      "actual": 0.5399613009588848,
+      "check": "mean_high_net",
+      "expected": 0.5399613009588848,
+      "passed": true,
+      "tolerance": 1e-09
+    },
+    {
+      "abs_diff": 0.0,
+      "actual": -0.07656109443410872,
+      "check": "mean_low_net",
+      "expected": -0.07656109443410872,
+      "passed": true,
+      "tolerance": 1e-09
+    },
+    {
+      "abs_diff": 0.0,
+      "actual": 0.6165223953929936,
+      "check": "diff_high_low_net",
+      "expected": 0.6165223953929936,
+      "passed": true,
+      "tolerance": 1e-12
+    },
+    {
+      "actual": true,
+      "check": "all_spread_net_finite",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "abs_diff": 0.0,
+      "actual": 0.3982183724787565,
+      "check": "recorded_nw_se_equals_sqrt_variance",
+      "expected": 0.3982183724787565,
+      "passed": true,
+      "tolerance": 1e-09
+    },
+    {
+      "abs_diff": 0.0,
+      "actual": 1.548201785757343,
+      "check": "recorded_t_stat_equals_diff_over_se",
+      "expected": 1.548201785757343,
+      "passed": true,
+      "tolerance": 1e-09
+    },
+    {
+      "abs_diff": 0.0,
+      "actual": -0.1639856146653692,
+      "check": "recorded_ci95_lower",
+      "expected": -0.1639856146653692,
+      "passed": true,
+      "tolerance": 1e-09
+    },
+    {
+      "abs_diff": 0.0,
+      "actual": 1.3970304054513565,
+      "check": "recorded_ci95_upper",
+      "expected": 1.3970304054513565,
+      "passed": true,
+      "tolerance": 1e-09
+    },
+    {
+      "actual": 0.15857787217962968,
+      "check": "recorded_variance_within_standard_envelope",
+      "expected": {
+        "max": 0.21890525895071225,
+        "min": 0.09032537677426822
+      },
+      "passed": true,
+      "within": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 17,
+  "checks_total": 17,
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "findings": [
+    {
+      "detail": "The recorded nw_variance is not exactly reproduced by any standard Newey-West closed-form variant at lag 29 (pooled contrast with/without the 0th term; OLS two-group contrast with/without the (T-1)/(T-k) correction). The recorded value lies inside the standard-method envelope but implies an undocumented formula/library option.",
+      "id": "exact_closed_form_not_identified",
+      "recomputed_variants": {
+        "ols_contrast": 0.09032537677426822,
+        "ols_contrast_dfcorr": 0.09047442855112345,
+        "pooled_no_0th": 0.20429726050402783,
+        "pooled_with_0th": 0.21890525895071225
+      },
+      "recorded_nw_variance": 0.15857787217962968,
+      "variance_envelope": {
+        "kernel": "Bartlett",
+        "lag": 29,
+        "max": 0.21890525895071225,
+        "min": 0.09032537677426822
+      }
+    },
+    {
+      "detail": "Pooled-contrast NW variants give |t| ~ 1.32-1.36 (95% CI includes 0, NOT significant); the OLS-contrast HAC variant gives |t| ~ 2.05 (95% CI excludes 0, significant). The addendum's recorded t~1.55 (not significant) is in the pooled camp but its exact variance is not reproduced. The qualitative 'not significant' conclusion is therefore method-dependent, not robust across standard HAC formulations.",
+      "id": "significance_is_method_dependent",
+      "ols_variants": [
+        {
+          "ci_95": [
+            0.02746045687037202,
+            1.2055843339156151
+          ],
+          "ci_95_includes_zero": false,
+          "nw_se": 0.30054180536868447,
+          "t_stat": 2.051369840667209,
+          "variance": 0.09032537677426822
+        },
+        {
+          "ci_95": [
+            0.026974632508597773,
+            1.2060701582773894
+          ],
+          "ci_95_includes_zero": false,
+          "nw_se": 0.30078967494101827,
+          "t_stat": 2.049679383156643,
+          "variance": 0.09047442855112345
+        }
+      ],
+      "pooled_variants": [
+        {
+          "ci_95": [
+            -0.300508925110868,
+            1.533553715896855
+          ],
+          "ci_95_includes_zero": true,
+          "nw_se": 0.46787312270605186,
+          "t_stat": 1.317712784669473,
+          "variance": 0.21890525895071225
+        },
+        {
+          "ci_95": [
+            -0.26938299230496676,
+            1.5024277830909538
+          ],
+          "ci_95_includes_zero": true,
+          "nw_se": 0.4519925447438573,
+          "t_stat": 1.364010098313402,
+          "variance": 0.20429726050402783
+        }
+      ],
+      "recorded_t_stat": 1.548201785757343
+    },
+    {
+      "detail": "EXPLORATORY_ONLY consistency/robustness cross-check on already-inspected development evidence. Does not validate, replace or unlock any confirmatory track; does not change the canonical block, the frozen H10 preregistration or the 2026-11-30 data-availability gate; does not relax 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or alpha_k = 0.05/(k*(k+1)).",
+      "id": "exploratory_only_no_promotion"
+    }
+  ],
+  "frozen_artifacts_modified": [],
+  "generated_utc": "2026-11-29T01:49:18.499028+00:00",
+  "hypothesis_id": "H5",
+  "interpretation": "Independently recomputed the HAC addendum from the sealed canonical forward block's formations array (608 formations, cutoff 2026-09-30, last formation 2026-08-31). The point estimate reproduces exactly (n_formations 608, n_high 61, n_low 90, mean_high 0.53996, mean_low -0.07656, diff 0.61652) and the addendum's derived fields are internally consistent (nw_se=sqrt(nw_variance), t=diff/nw_se, ci95=diff+/-1.96*nw_se). The recorded nw_variance (0.1586) lies inside the standard-method envelope [0.0903, 0.2189] but is not exactly reproduced by any standard closed-form variant, and the 'not significant' conclusion is method-dependent (pooled-contrast NW -> not significant; OLS-contrast HAC -> significant). This is a consistency-only reproducibility and inference-robustness cross-check on already-inspected development evidence; it does not validate, replace or unlock any confirmatory track.",
+  "note": "EXPLORATORY_ONLY/consistency_only: reproducibility + inference-robustness audit of an existing addendum against its source block. Does not validate, replace or unlock H1/H5/H6/H7/H10/H11; does not change the frozen H10 preregistration or the 2026-11-30 data-availability gate. No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "preregistration": "EXPLORATORY_ONLY consistency/inference-robustness audit; no separate preregistration file (the audited HAC addendum is itself an addendum to the 2026-10-24 integrity audit with no separate prereg; the frozen method is this script's docstring). No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "recomputed": {
+    "finite_checks": {
+      "any_non_finite": false
+    },
+    "n_formations": 608,
+    "point_estimate": {
+      "diff_high_low_net": 0.6165223953929936,
+      "mean_high_net": 0.5399613009588848,
+      "mean_low_net": -0.07656109443410872
+    },
+    "standard_variants": {
+      "ols_contrast": {
+        "ci_95": [
+          0.02746045687037202,
+          1.2055843339156151
+        ],
+        "ci_95_includes_zero": false,
+        "nw_se": 0.30054180536868447,
+        "t_stat": 2.051369840667209,
+        "variance": 0.09032537677426822
+      },
+      "ols_contrast_dfcorr": {
+        "ci_95": [
+          0.026974632508597773,
+          1.2060701582773894
+        ],
+        "ci_95_includes_zero": false,
+        "nw_se": 0.30078967494101827,
+        "t_stat": 2.049679383156643,
+        "variance": 0.09047442855112345
+      },
+      "pooled_no_0th": {
+        "ci_95": [
+          -0.26938299230496676,
+          1.5024277830909538
+        ],
+        "ci_95_includes_zero": true,
+        "nw_se": 0.4519925447438573,
+        "t_stat": 1.364010098313402,
+        "variance": 0.20429726050402783
+      },
+      "pooled_with_0th": {
+        "ci_95": [
+          -0.300508925110868,
+          1.533553715896855
+        ],
+        "ci_95_includes_zero": true,
+        "nw_se": 0.46787312270605186,
+        "t_stat": 1.317712784669473,
+        "variance": 0.21890525895071225
+      }
+    },
+    "state_counts": {
+      "high": 61,
+      "low": 90,
+      "mid": 457
+    },
+    "variance_envelope": {
+      "kernel": "Bartlett",
+      "lag": 29,
+      "max": 0.21890525895071225,
+      "min": 0.09032537677426822
+    }
+  },
+  "recorded_addendum": {
+    "ci_95": [
+      -0.1639856146653692,
+      1.3970304054513565
+    ],
+    "ci_95_coverage_note": "asymptotic normal approx (large T); with 30-day overlapping horizons and moderate T, inference is fragile",
+    "diff_high_low_net": 0.6165223953929936,
+    "mean_high_net": 0.5399613009588848,
+    "mean_low_net": -0.07656109443410872,
+    "n_formations": 608,
+    "n_high": 61,
+    "n_low": 90,
+    "nw_se": 0.3982183724787565,
+    "nw_variance": 0.15857787217962968,
+    "t_stat": 1.548201785757343
+  },
+  "script": "scripts/forward_block_hac_recomputation_audit.py",
+  "status": "EXPLORATORY_ONLY",
+  "verdict": "PASS"
+}
