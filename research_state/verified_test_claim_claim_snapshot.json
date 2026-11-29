@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-29T05:47:49Z",
+  "recorded_utc": "2026-11-29T06:08:30Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 1843,
-  "tests_ok": 1843,
+  "tests_run": 1878,
+  "tests_ok": 1878,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "1843/1843/0",
-  "input_fingerprint": "26f1af236ae87e1692ce6aa752f062c7ec8aae542e225ef1177722295c1bc412",
+  "claim": "1878/1878/0",
+  "input_fingerprint": "d839ea56e4a9b28199f43d96203daf207bf658e8f6162a1bb609cccc94b54d39",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -325,6 +325,10 @@
     {
       "path": "scripts/record_session_record.py",
       "sha256": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013"
+    },
+    {
+      "path": "scripts/record_session_record_source_integrity_audit.py",
+      "sha256": "bc52b3834e6c6b82229cd5e017470ec84ff588e6515b0afb6faaa82fb5113ffc"
     },
     {
       "path": "scripts/record_test_claim.py",
@@ -987,6 +991,14 @@
       "sha256": "fd5ef19bdaf6457867394f9e64cb18c099840012e79475c3c70e3a254b44a710"
     },
     {
+      "path": "tests/test_record_session_record_source_integrity_audit_committed.py",
+      "sha256": "9df29d4c789a2213506dcc70758c4864424899ef8a28c6382bd30d04bf83fe4b"
+    },
+    {
+      "path": "tests/test_record_session_record_source_integrity_audit_seams.py",
+      "sha256": "afc3c0bf97e9626b53db7ecf7d87d369f37ce54bd3d947f93a83a9c10deab759"
+    },
+    {
       "path": "tests/test_record_test_claim.py",
       "sha256": "de98538e56119912f0ab8b19d49570761f0bc89278720936425072677d79eb26"
     },
@@ -1091,5 +1103,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 270
+  "input_file_count": 273
 }
