@@ -1,12 +1,12 @@
-## Agent Task Message — 2026-11-30T05:30:05Z (next session)
+## Agent Task Message — 2026-11-30T05:36:10Z (next session)
 
 ## Initial task for next agent
 
 Hold the confirmatory H10 track. The hard date gate 2026-11-30 has been reached. The last Option A step 1 probe (`python3 scripts/probe_cutoff_gate.py --probe-month 2026-11`, record `research_state/cutoff_probe/cutoff_probe_20261130T052325Z.json`) returned `target_published=false`, probe BLOCKED (November 2026 monthly archive not yet published). You may re-probe ONCE on/after 2026-11-30; if `target_published=true`, execute the unblock runbook below. If it is still `false`, do NOT loop on the same blocked endpoint and do NOT write another bare hold memo: advance one bounded, no-cost independent task (red-team, source-coverage, test or design) and preserve the blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`. Await November 2026 archive publication.
 
-Probe evidence (disk): 408 real `cutoff_probe_*.json` (271 `probe_month=2026-10` / 50 published, 137 `probe_month=2026-11` / 0 published), newest `cutoff_probe_20261130T052325Z.json`.
+Probe evidence (disk): 409 real `cutoff_probe_*.json` (271 `probe_month=2026-10` / 50 published, 138 `probe_month=2026-11` / 0 published), newest `cutoff_probe_20261130T053556Z.json`.
 
-Recompute probe counts from disk (never from a network probe): 408 real `cutoff_probe_*.json` (271 `probe_month=2026-10` / 50 published, 137 `probe_month=2026-11` / 0 published), newest `cutoff_probe_20261130T052325Z.json`; the 409th file in the directory is `daily_fundingRate_probe_20261101T132013Z.json`, which the `cutoff_probe_*.json` glob excludes.
+Recompute probe counts from disk (never from a network probe): 409 real `cutoff_probe_*.json` (271 `probe_month=2026-10` / 50 published, 138 `probe_month=2026-11` / 0 published), newest `cutoff_probe_20261130T053556Z.json`; the 410th file in the directory is `daily_fundingRate_probe_20261101T132013Z.json`, which the `cutoff_probe_*.json` glob excludes.
 
 Pre-gate audit: READY_GATE_REACHED 12/12 (record `pre_gate_readiness_audit_20261130T053005Z.json`).
 
