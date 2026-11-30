@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-30T02:40:49Z",
+  "recorded_utc": "2026-11-30T02:47:48Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 1971,
-  "tests_ok": 1971,
+  "tests_run": 1978,
+  "tests_ok": 1978,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "1971/1971/0",
-  "input_fingerprint": "ef6f8d1a4c5dfa2b7f64d5ab7653e77346693a6b7000be41d106457923937dc4",
+  "claim": "1978/1978/0",
+  "input_fingerprint": "5ed78a94a0d24bbd3b96f8b59c951fd435e6e1d26441d7c5a237a1da8016803c",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -763,6 +763,10 @@
       "sha256": "6dee3e533390060fd3d6618061087761a8a9078b35da15d3ac4f258baef6f524"
     },
     {
+      "path": "tests/test_h10_confirmatory_gate_red_team.py",
+      "sha256": "ab15aeb84b759d882daa045a259d3791e8e697e450a1b9e7ae91b8a54e8f8381"
+    },
+    {
       "path": "tests/test_h10_feasibility.py",
       "sha256": "a4b7591632a5b8fd56dd1c423465160c77a5584c0600f7a46f479604aef27a4c"
     },
@@ -1155,5 +1159,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 286
+  "input_file_count": 287
 }
