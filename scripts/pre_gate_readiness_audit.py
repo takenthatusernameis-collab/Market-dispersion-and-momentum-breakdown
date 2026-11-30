@@ -74,9 +74,9 @@ EXPECTED_SRC = {
 
 # Probe census ground truth (recomputed from disk, never from a network probe).
 # Updated 2026-11-30 after gate-date probe execution (Option A step 1).
-EXPECTED_PROBE_TOTAL = 412
-EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (141, 0)}
-EXPECTED_PROBE_NEWEST = "cutoff_probe_20261130T063501Z.json"
+EXPECTED_PROBE_TOTAL = 413
+EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (142, 0)}
+EXPECTED_PROBE_NEWEST = "cutoff_probe_20261130T063614Z.json"
 
 EXPECTED_SEQ = 57
 EXPECTED_INTEGRITY_AUDIT_COUNT = 30
