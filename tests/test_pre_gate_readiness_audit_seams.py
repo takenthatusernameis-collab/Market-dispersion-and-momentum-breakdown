@@ -46,9 +46,9 @@ ART_REL = "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003"
 
 
 def _write_probe_census(probe_dir: Path) -> None:
-    """Create the exact 398-file census the audit pins (271 Oct / 50 pub, 127 Nov / 0)."""
+    """Create the exact 399-file census the audit pins (271 Oct / 50 pub, 128 Nov / 0)."""
     probe_dir.mkdir(parents=True, exist_ok=True)
-    specs = [("2026-10", 271, 50), ("2026-11", 127, 0)]
+    specs = [("2026-10", 271, 50), ("2026-11", 128, 0)]
     idx = 0
     for month, count, published in specs:
         for i in range(count):
@@ -56,9 +56,9 @@ def _write_probe_census(probe_dir: Path) -> None:
             rec = {
                 "probe_month": month,
                 "target_published": i < published,
-                "probe_utc": "2026-11-23T07:12:25Z",
+                "probe_utc": "2026-11-30T00:21:29Z",
             }
-            name = ("cutoff_probe_20261123T071225Z.json" if idx == 398
+            name = ("cutoff_probe_20261130T002129Z.json" if idx == 399
                     else f"cutoff_probe_{idx:04d}.json")
             (probe_dir / name).write_text(json.dumps(rec))
 
@@ -121,8 +121,8 @@ class HelperSeamTests(unittest.TestCase):
             _write_probe_census(probe)
             with patch.object(mod, "STATE", Path(td)):
                 census = mod.probe_census()
-            self.assertEqual(census["total_real"], 398)
-            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (127, 0)})
+            self.assertEqual(census["total_real"], 399)
+            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (128, 0)})
             self.assertTrue(census["newest"].startswith("cutoff_probe_"))
 
     def test_compile_ok_flags_a_syntax_error(self):

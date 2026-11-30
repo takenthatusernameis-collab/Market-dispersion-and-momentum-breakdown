@@ -45,7 +45,7 @@ mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
 # Independent literals (kept here so a change to the module constant alone
-# cannot satisfy this test).
+# cannot satisfy this test). Updated 2026-11-30 after gate-date probe execution.
 EXPECTED_FROZEN = {
     "canonical": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
     "h10_fresh": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
@@ -58,9 +58,9 @@ EXPECTED_SRC = {
     "scripts/eval_forward_block.py": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
     "scripts/alpha_spending.py": "dbf82dadfbd8e733e4a6afb2d561b68f92d6980287671dedc25a9eab139b9940",
 }
-EXPECTED_PROBE_TOTAL = 398
-EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (127, 0)}
-EXPECTED_PROBE_NEWEST = "cutoff_probe_20261123T071225Z.json"
+EXPECTED_PROBE_TOTAL = 399
+EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (128, 0)}
+EXPECTED_PROBE_NEWEST = "cutoff_probe_20261130T002129Z.json"
 EXPECTED_SEQ = 57
 EXPECTED_INTEGRITY_AUDIT_COUNT = 29
 EXPECTED_MAIN_PREREG = 20
