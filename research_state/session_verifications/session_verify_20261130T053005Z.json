@@ -1,0 +1,23 @@
+{
+  "session_id": "session_verify_20261130T053005Z",
+  "timestamp_utc": "20261130T053005Z",
+  "action": "reprobed_november_2026_once_blocked_then_ran_bounded_independent_audits_recomputation_integrity_cost_invariance_updated_pre_gate_census_constants_and_fixtures",
+  "outcome": "november_2026_probe_BLOCKED_target_published_false; ran_three_bounded_no_cost_independent_audits(forward_block_independent_recomputation_PASS_19_19; forward_block_final_integrity_PASS; forward_block_cost_invariance_PASS_5_5); updated_pre_gate_readiness_census_constants_408_total_271_oct_137_nov_newest_052325Z; pre_gate_readiness_READY_GATE_REACHED_12_12; full_suite_guards_green; frozen_artifacts_unchanged_h10_still_blocked",
+  "verification": "compileall OK; full suite 1978 run, 1978 OK (8 skipped); durable-state guards 104/104 OK; five frozen hashes byte-unchanged vs disk AND git blob (canonical 7234fc4e..., h10_fresh 324ab1e6..., grid_result_ledger 0184f2d3..., grid v3 config 1ff4c1f2..., frontier 9ba08f3f...); probe census matches disk (408 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 137 probe_month=2026-11 / 0 published; newest cutoff_probe_20261130T052325Z.json); integrity_audit count 29; preregistrations 20 main + 3 F1 = 23; registry next_sequence_number 57; pre_gate_readiness READY_GATE_REACHED 12/12; latest_verified_test_claim 1978/1978/0",
+  "probe_evidence": {
+    "total_real_probes": 408,
+    "probe_month_2026-10": {
+      "count": 271,
+      "published": 50
+    },
+    "probe_month_2026-11": {
+      "count": 137,
+      "published": 0
+    },
+    "newest_probe": "cutoff_probe_20261130T052325Z.json"
+  },
+  "frozen_hashes_verified": true,
+  "frozen_tree_integrity_verified": true,
+  "pre_gate_readiness": "READY_GATE_REACHED",
+  "next_action": "await_november_2026_archive_publication_then_run_fresh_sealed_h10_block"
+}
