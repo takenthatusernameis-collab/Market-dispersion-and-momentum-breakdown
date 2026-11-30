@@ -271,7 +271,7 @@ def main() -> int:
     canonical_sha = "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390"
     h10_fresh_sha = "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f"
     ledger_sha = "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c"
-    frontier_sha = "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e"
+    frontier_sha = "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09"
 
     canonical_path = ART / "forward_block" / "forward_block_evaluation.json"
     h10_fresh_path = ART / "forward_block_h10_fresh" / "forward_block_evaluation.json"
