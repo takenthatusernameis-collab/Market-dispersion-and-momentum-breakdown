@@ -8,7 +8,7 @@
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/integrity_audit",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/integrity_audit"
   ],
-  "files_scanned": 34,
+  "files_scanned": 35,
   "frozen_git_head_checks": [
     {
       "disk_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
@@ -40,6 +40,7 @@
     "H004V106_dispersion_regime_conditioning_20261028.json",
     "H004V106_expanding_universe_eligibility_coverage_2026-11-15T10-14-12Z.json",
     "H004V106_expanding_universe_eligibility_coverage_2026-11-29T11-42-12Z.json",
+    "H004V106_expanding_universe_eligibility_coverage_2026-11-30T05-39-17Z.json",
     "H004V106_forward_block_cluster_bootstrap_20261029.json",
     "H004V106_forward_block_independent_recomputation_20261115T133537Z.json",
     "H004V106_forward_block_placebo_red_team_20261028.json",
@@ -58,7 +59,7 @@
     "f1_coverage_outcome_sensitivity_20261113T025950Z.json",
     "f1_coverage_stability_audit_20261113T054921Z.json"
   ],
-  "main_integrity_audit_files_scanned": 29,
+  "main_integrity_audit_files_scanned": 30,
   "pass": true,
   "rows": [
     {
@@ -372,6 +373,31 @@
         },
         {
           "filename_stem": "H004V106_expanding_universe_eligibility_coverage_2026-11-29T11-42-12Z",
+          "id_key": "experiment_id",
+          "id_value": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-EXP-ELIG-001",
+          "loose_match": false
+        }
+      ],
+      "parse_ok": true,
+      "recorded_hash_checks": [],
+      "references": [],
+      "severity": "INFO"
+    },
+    {
+      "file": "H004V106_expanding_universe_eligibility_coverage_2026-11-30T05-39-17Z.json",
+      "findings": [
+        "ID/filename loose mismatch (informational): experiment_id=HARMONY-CRYPTO-EDGE-004-DISPERSION-003-EXP-ELIG-001 vs H004V106_expanding_universe_eligibility_coverage_2026-11-30T05-39-17Z"
+      ],
+      "frozen_record": false,
+      "id_consistency": [
+        {
+          "filename_stem": "H004V106_expanding_universe_eligibility_coverage_2026-11-30T05-39-17Z",
+          "id_key": "audit_id",
+          "id_value": "H004V106_EXPANDING_UNIVERSE_ELIGIBILITY_COVERAGE_AUDIT",
+          "loose_match": true
+        },
+        {
+          "filename_stem": "H004V106_expanding_universe_eligibility_coverage_2026-11-30T05-39-17Z",
           "id_key": "experiment_id",
           "id_value": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-EXP-ELIG-001",
           "loose_match": false
@@ -1091,5 +1117,5 @@
     }
   ],
   "scope_note": "Read-only consistency scan over integrity_audit JSONs plus frozen/git-HEAD cross-checks. The F1 sub-experiment integrity_audit dirs (F1COVERAGE-001, F1SENS-002, F1STAB-003) are scanned by default as frozen records: stale top-level path pointers surface as INFO (frozen_record_stale_pointer), never ERROR, and the frozen docs are never modified. INFO findings (e.g. ID/filename loose mismatch for addenda or legacy naming) are recorded but do not fail the audit. CRITICAL/ERROR indicate stale pointers or hash mismatches requiring investigation. Does not modify any existing artifact/config/result. Default output: research_state/.",
-  "timestamp_utc": "2026-11-29T12:13:24Z"
+  "timestamp_utc": "2026-11-30T13:29:30Z"
 }
