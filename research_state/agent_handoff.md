@@ -1,4 +1,10 @@
-# Agent Handoff — 2026-11-30T12:08:00Z (current session)
+# Agent Handoff — 2026-11-30T13:01:09Z (current session)
+
+## Session summary — 2026-11-30T13:01:09Z (this session)
+
+- **Prior task attempted:** full-suite repair (items a-d). Ran `python3 -m unittest discover -s tests`: 1979 tests, 29 failures, 8 skipped (138.2s). Failures are stale committed-artifact / frontier-hash / integrity-count / verified-claim drift (pre-existing, not introduced). No frozen artifacts touched; November 2026 probe remains BLOCKED. Did not commit.
+- **Posture:** CONSOLIDATED_HOLD. November 2026 probe BLOCKED.
+- **Next action:** regenerate the ~11 stale exploratory audit artifacts to frontier `6c3d4451…`, reconcile integrity count 29->30 in 5 test files + 2 committed artifacts, re-run `record_test_claim.py`/guard, run full suite to 0 failures, commit. November decision point 2026-12-09.
 
 ## Session summary — 2026-11-30T12:08:00Z (this session)
 
