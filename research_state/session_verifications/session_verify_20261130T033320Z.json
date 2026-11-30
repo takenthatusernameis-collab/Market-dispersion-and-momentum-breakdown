@@ -1,0 +1,23 @@
+{
+  "session_id": "session_verify_20261130T033320Z",
+  "timestamp_utc": "20261130T033320Z",
+  "action": "read_prior_task_repaired_durable_state_drift_reconciled_task_message_handoff_manifest_and_snapshot",
+  "outcome": "pre_gate_audit_RESTORED_READY_GATE_REACHED_12_of_12_suite_1978ok_durable_guards_86of86_frozen_artifacts_unchanged_h10_still_blocked",
+  "verification": "compileall OK; full suite 1978 run, 1978 OK (8 skipped); durable-state guards 86/86 OK; five frozen hashes byte-unchanged vs disk AND git blob (canonical 7234fc4e..., h10_fresh 324ab1e6..., grid_result_ledger 0184f2d3..., grid v3 config 1ff4c1f2..., frontier 9ba08f3f...); probe census matches disk (403 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 132 probe_month=2026-11 / 0 published; newest cutoff_probe_20261130T032037Z.json); integrity_audit count 29; preregistrations 20 main + 3 F1 = 23; registry next_sequence_number 57; pre_gate_readiness READY_GATE_REACHED 12/12; latest_verified_test_claim 1978/1978/0",
+  "probe_evidence": {
+    "total_real_probes": 403,
+    "probe_month_2026-10": {
+      "count": 271,
+      "published": 50
+    },
+    "probe_month_2026-11": {
+      "count": 132,
+      "published": 0
+    },
+    "newest_probe": "cutoff_probe_20261130T032037Z.json"
+  },
+  "frozen_hashes_verified": true,
+  "frozen_tree_integrity_verified": true,
+  "pre_gate_readiness": "READY_GATE_REACHED",
+  "next_action": "await_november_2026_archive_publication_then_run_fresh_sealed_h10_block"
+}

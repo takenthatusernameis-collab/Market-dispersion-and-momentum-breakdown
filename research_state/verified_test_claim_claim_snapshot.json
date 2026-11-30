@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-30T02:47:48Z",
+  "recorded_utc": "2026-11-30T03:46:48Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
   "tests_run": 1978,
@@ -8,7 +8,7 @@
   "tests_failures": 0,
   "tests_skipped": 8,
   "claim": "1978/1978/0",
-  "input_fingerprint": "5ed78a94a0d24bbd3b96f8b59c951fd435e6e1d26441d7c5a237a1da8016803c",
+  "input_fingerprint": "eaf6ec9f77ed55f10ed3d148b99286ab1d24c886480b06620415ad749c93379a",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -308,7 +308,7 @@
     },
     {
       "path": "scripts/pre_gate_readiness_audit.py",
-      "sha256": "79aa50116c4efcc1ae5642b10f75c111b9b022c2a4d16c4970ea84145da9fa4d"
+      "sha256": "5dec4c68f55e987cfdf134fbf24b30f26f8b266342f10ef0cdbea5d8284c83a9"
     },
     {
       "path": "scripts/probe_cutoff_gate.py",
@@ -956,7 +956,7 @@
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_committed.py",
-      "sha256": "2a34ff891de823b672a35705c69186e5a0bf9475cbc9b9972fad4990a644d74f"
+      "sha256": "416316b1fa27ffeb1b013efe54510beb16870dfe51ca6d5a571153b5018fc6e3"
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_gate_flip.py",
@@ -964,7 +964,7 @@
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_seams.py",
-      "sha256": "68a75ca29514c53d0787441519a82b72597183b1c0623d8b3f277bbf85090b74"
+      "sha256": "2f1e1194c0e2b47b2e886a233f9dabfe0a6ab0ff89ea5d2df41fd437b35c528a"
     },
     {
       "path": "tests/test_prereg_and_h10_fresh_reference_consistency.py",
