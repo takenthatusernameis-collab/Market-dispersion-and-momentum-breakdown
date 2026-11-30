@@ -47,7 +47,7 @@ H41_PLAN = (
     / "integrity_audit"
     / "H004V106_panel_acquisition_plan_20261116T085222Z.json"
 )
-H41_PLAN_SHA256 = "39e740b65fbe65541aa42f55b0e231469c49dda7e04d9e22e04eae3ac9ce441b"
+H41_PLAN_SHA256 = "a18f6e804cecc3246778716fb5752e6b0c815f4d140aedfeb75d6434c1021e4a"
 
 # Documented free public archive base (keyless).
 BINANCE_DATA_BASE = "https://data.binance.vision"

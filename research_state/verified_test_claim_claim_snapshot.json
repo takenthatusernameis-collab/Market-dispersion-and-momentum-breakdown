@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-11-30T04:44:48Z",
+  "recorded_utc": "2026-11-30T15:30:29Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 1978,
-  "tests_ok": 1978,
+  "tests_run": 1979,
+  "tests_ok": 1979,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "1978/1978/0",
-  "input_fingerprint": "5322e2da47c4e6e962feaa3d1ba347926a060f1e5d3755fb2073046834213964",
+  "claim": "1979/1979/0",
+  "input_fingerprint": "237b67160ae695a614563ef746fd9a38860d7bb8714c6249dfa8772387bfcf26",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -232,7 +232,7 @@
     },
     {
       "path": "scripts/panel_archive_probe.py",
-      "sha256": "13f0ea246eab6efab82e0d6d1d1263f2aeba23d3e727314b03d57f1aa9352c44"
+      "sha256": "2fa04d46a6e3b7e637ffe7c124a51e8ed2562445fff9d68583b20fa5562f4f37"
     },
     {
       "path": "scripts/panel_archive_reconciliation.py",
@@ -256,7 +256,7 @@
     },
     {
       "path": "scripts/panel_normalization_plan.py",
-      "sha256": "8b930882b8d9f926ee41f47c2c1c99e1f08b750307c5c492096aa70fb9433788"
+      "sha256": "0b01be460dfd3d0ba6cd6640c417ef29e27484311b0134f1e52a5fd40d57ee5e"
     },
     {
       "path": "scripts/panel_wave_a_acquisition.py",
@@ -268,7 +268,7 @@
     },
     {
       "path": "scripts/panel_wave_b_acquisition.py",
-      "sha256": "9c20435d30ce7f4af19cd96e3805ad73ab933d15fdd85f69a27c6a68c9a90160"
+      "sha256": "03e134c609186c6b2034ea1410bb49ee0222e004e19d5df7f84e7e395a74e941"
     },
     {
       "path": "scripts/panel_wave_b_normalization.py",
@@ -632,7 +632,7 @@
     },
     {
       "path": "tests/test_forward_block_hac_recomputation_audit_seams.py",
-      "sha256": "ff069ccbedf5ce2a60d0cabee08ca01e58578002a0a88f8000883e7245a31eda"
+      "sha256": "8c97c1d184935856588f2a3fdaf1b074661a39342f89f87a17ea4b5c10839ee3"
     },
     {
       "path": "tests/test_forward_block_independent_recomputation_audit_committed.py",
@@ -640,7 +640,7 @@
     },
     {
       "path": "tests/test_forward_block_independent_recomputation_audit_seams.py",
-      "sha256": "f07988dce79d58f89adc6143d956dbc97924f3d8340b0fc66497181fff010425"
+      "sha256": "ff5a7721cb613dd3670e81f588a1383c780d806e6305cbd77ba56a6f7817a2a4"
     },
     {
       "path": "tests/test_forward_block_integrity.py",
@@ -832,7 +832,7 @@
     },
     {
       "path": "tests/test_integrity_audit_reference_consistency.py",
-      "sha256": "ef0db7fa57c37b337417746efe2baf7528e0ef93a16eebc7dfb3cc48912366a8"
+      "sha256": "6bc0fed1ec5fd60b61eca4635f2c01dce5c37eac52faea8d9d8344c40025f92d"
     },
     {
       "path": "tests/test_integrity_audit_reference_consistency_committed.py",
