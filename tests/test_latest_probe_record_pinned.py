@@ -29,6 +29,25 @@ def _load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _newest_record_for_month(month):
+    """The newest non-MOCK ``cutoff_probe_*.json`` whose ``probe_month`` matches.
+
+    Filenames are fixed-width ``cutoff_probe_YYYYMMDDTHHMMSSZ.json``, so a
+    lexicographic sort is chronological order. Raises ``AssertionError`` when no
+    record for the month exists, so a typo in the requested month fails loudly
+    rather than silently returning ``None``.
+    """
+    matches = []
+    for path in sorted(PROBE_DIR.glob("cutoff_probe_*.json")):
+        if "MOCK" in path.name:
+            continue
+        if json.loads(path.read_text(encoding="utf-8")).get("probe_month") == month:
+            matches.append(path)
+    if not matches:
+        raise AssertionError(f"no non-MOCK cutoff_probe record for probe_month={month}")
+    return matches[-1]
+
+
 class LatestProbeRecordPinnedTests(unittest.TestCase):
     def _summaries(self):
         frontier = _load(STATE / "universe_frontier.json")
@@ -227,6 +246,39 @@ class LatestNovember2026ProbeRecordPinnedTests(unittest.TestCase):
                     f"{label} latest_november_2026_probe names {path}, which does "
                     f"not exist -- the gate decision has no auditable record",
                 )
+
+    def test_summary_names_the_newest_november_record_on_disk(self):
+        """The manifest's ``latest_november_2026_probe`` must name the newest
+        November record on disk, not a stale earlier one.
+
+        The manifest field is named ``latest_november_2026_probe`` and is the
+        living copy of the operative November gate decision the next session reads
+        (the handoff, the task message and the manifest's next_required_actions all
+        quote it). The guards above only require the named record to exist and
+        agree with the summary; they would still pass a manifest pointing at an
+        arbitrarily old November record while newer probes exist on disk. That is a
+        single-source-of-truth hazard: a reader concludes the November gate was
+        last checked at the stale timestamp and the durable state silently lags
+        the real probe history. This guard requires the manifest's named record to
+        be the newest ``probe_month=2026-11`` record on disk.
+
+        Scope is the manifest only. ``universe_frontier.json`` is a FROZEN artifact
+        (its sha256 is pinned byte-identical to its committed blob by
+        ``test_pre_gate_readiness_audit_committed`` and ``test_state_consistency``),
+        so its ``latest_november_2026_probe`` is an intentionally frozen historical
+        snapshot and must NOT be repointed; only the living manifest tracks the
+        newest probe.
+        """
+        newest = _newest_record_for_month("2026-11")
+        newest_rel = newest.relative_to(ROOT).as_posix()
+        manifest = _load(STATE / "run_manifest.json")
+        summary = manifest["latest_november_2026_probe"]
+        self.assertEqual(
+            summary["record"],
+            newest_rel,
+            f"run_manifest.json latest_november_2026_probe names "
+            f"{summary['record']}; the newest 2026-11 record on disk is {newest_rel}",
+        )
 
 
 if __name__ == "__main__":
