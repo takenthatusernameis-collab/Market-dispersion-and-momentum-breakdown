@@ -11,9 +11,9 @@ pre-gate readiness finding cannot silently drift:
     9ba08f3f...);
   - the three load-bearing scripts (probe_cutoff_gate.py, eval_forward_block.py,
     alpha_spending.py) are byte-identical to their committed git blobs;
-  - the cutoff-probe census recomputes to 403 real records (271 probe_month=
-    2026-10 / 50 published, 132 probe_month=2026-11 / 0 published, newest
-    cutoff_probe_20261130T032037Z.json) and November 2026 is not yet published;
+  - the cutoff-probe census recomputes to 404 real records (271 probe_month=
+    2026-10 / 50 published, 133 probe_month=2026-11 / 0 published, newest
+    cutoff_probe_20261130T034720Z.json) and November 2026 is not yet published;
   - registry next_sequence_number is 57, integrity_audit holds 27 files and the
     main preregistration directory holds 20 files;
   - all twelve readiness checks pass and the audit performs no network I/O and
@@ -58,9 +58,9 @@ EXPECTED_SRC = {
     "scripts/eval_forward_block.py": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
     "scripts/alpha_spending.py": "dbf82dadfbd8e733e4a6afb2d561b68f92d6980287671dedc25a9eab139b9940",
 }
-EXPECTED_PROBE_TOTAL = 403
-EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (132, 0)}
-EXPECTED_PROBE_NEWEST = "cutoff_probe_20261130T032037Z.json"
+EXPECTED_PROBE_TOTAL = 404
+EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (133, 0)}
+EXPECTED_PROBE_NEWEST = "cutoff_probe_20261130T034720Z.json"
 EXPECTED_SEQ = 57
 EXPECTED_INTEGRITY_AUDIT_COUNT = 29
 EXPECTED_MAIN_PREREG = 20
