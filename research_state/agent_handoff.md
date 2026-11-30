@@ -1,3 +1,13 @@
+# Agent Handoff — 2026-11-30T03:20:37Z (current session)
+
+## Session summary — 2026-11-30T03:20:37Z (this session)
+
+- **Prior task executed:** read durable handoff/task, operating contract, research protocol; completed. At/after hard date gate 2026-11-30, re-probed `python3 scripts/probe_cutoff_gate.py --probe-month 2026-11` once -> `target_published=false`, `probe_month=2026-11` BLOCKED (record `research_state/cutoff_probe/cutoff_probe_20261130T032037Z.json`). Did NOT refresh data or run fresh sealed block. Probe census 402→403 (271 Oct/50 pub, 132 Nov/0). No frozen artifact touched; no new hypothesis (registry stays 57). No bare hold; bounded no-cost task preserved blocked status.
+- **Posture:** CONSOLIDATED_HOLD for confirmatory H10 track. November 2026 probe BLOCKED; await archive publication.
+- **Next action:** When UNBLOCKED (target_published=true): refresh free public data, re-run tests, verify H004V106 unchanged, re-run fresh sealed block via `python3 scripts/eval_forward_block.py --forward-block-start 2026-09-30 --data-cutoff <new cutoff> --output-dir artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/` (never `forward_block/`), require n_high>0 AND n_low>0, then economic significance after costs + Holm. Do not relax 30-day maturity/MIN_ASSETS_DECILES/state rule.
+
+---
+
 # Agent Handoff — 2026-11-30T02:47:54Z (current session)
 
 ## Session summary — 2026-11-30T02:19:50Z (this session)
