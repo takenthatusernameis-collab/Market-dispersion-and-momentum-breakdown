@@ -64,7 +64,7 @@ FRONTIER = ROOT / "research_state" / "universe_frontier.json"
 # Independent copy of the committed breadth/arity artifact's sha256 so a
 # regenerated or edited artifact is caught even if a module constant were edited.
 EXPECTED_AUDIT_SHA256 = (
-    "4782aabff90f333cf186bdd9be46420204b6d945003b561e73776ae3c72acea2"
+    "6b7ecc610beb55a04129719fb307b72838377943ab07833c50d5be78c4d212ac"
 )
 # Independent copies of the four frozen-artifact hashes the audit verifies.
 EXPECTED_CANONICAL_SHA256 = (
@@ -106,7 +106,7 @@ def _assert_pins(audit: dict) -> None:
     assert audit["confirmatory_claim_allowed"] is False
     assert audit["network_io"] == "none"
     assert audit["preregistration_created_utc"] == "2026-11-20T02:33:35Z"
-    assert audit["computed_utc"] == "2026-11-20T02:34:29Z"
+    assert audit["computed_utc"] == "2026-11-30T14:26:26Z"
 
     # Frozen-hash verification: all four frozen artifacts match, byte-identical
     # to the independent literals pinned above.

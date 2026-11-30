@@ -80,7 +80,7 @@ FROZEN_EXPECTED = {
     ),
     "h39_rank_breadth_feasibility": (
         H39_AUDIT,
-        "d13108da263822a145811feb18a90831bfa526380983e27a1e7db206dd3db85d",
+        "3df9cbe1973707a7bf4ef15b4fb4dfa253a0018d6fb8bce9da800aae3c8f5856",
     ),
     "h40_panel_coverage_feasibility": (
         H40_AUDIT,

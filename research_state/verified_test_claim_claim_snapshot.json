@@ -8,7 +8,7 @@
   "tests_failures": 0,
   "tests_skipped": 8,
   "claim": "1978/1978/0",
-  "input_fingerprint": "9fcb215eefacc7806dcf635ddc82f3856169eb21003be014e8257fd7eb2c096b",
+  "input_fingerprint": "5322e2da47c4e6e962feaa3d1ba347926a060f1e5d3755fb2073046834213964",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -68,7 +68,7 @@
     },
     {
       "path": "scripts/expanding_universe_eligibility_audit.py",
-      "sha256": "cc5c4250a489b76f515c320ce89c259e58a096eab224cac84ea64163f5c438da"
+      "sha256": "7b1ddca2c88f9e53e26f7148387fb0ec403f94c763541e1ed7021e5431bed7c7"
     },
     {
       "path": "scripts/f1_coverage_outcome_sensitivity.py",
@@ -180,7 +180,7 @@
     },
     {
       "path": "scripts/frozen_tree_integrity_audit.py",
-      "sha256": "9b076da1656b602f5400ace584f8520b0f91eda47809435fc04b5d0ed2a79cce"
+      "sha256": "f37b5f2388f00405c87b605a1e43209972e9899140870f757255f6de075b8d55"
     },
     {
       "path": "scripts/funding_attribution_audit.py",
@@ -212,11 +212,11 @@
     },
     {
       "path": "scripts/h10_fresh_block_prereg_compliance_audit.py",
-      "sha256": "0ae237ede2ff803b24a140693472123de696c532fb15b3fef8f733c5f63f43d2"
+      "sha256": "5ba096607ac25bb851fbc60646938a531ba7613881fb054690dc8f4ffce6ca08"
     },
     {
       "path": "scripts/h10_maturity_timeline_audit.py",
-      "sha256": "77bffbfa994535d7d9a4fb2635d05c6f38ec0cfaca9bb91d4296a4730f54e1ab"
+      "sha256": "2ad3b42b0907db6c1cf8189fc07e7ef6386ade285d3d230b6c2aefd9e78ee512"
     },
     {
       "path": "scripts/make_grid_quick.py",
@@ -228,11 +228,11 @@
     },
     {
       "path": "scripts/panel_acquisition_plan.py",
-      "sha256": "d9d9be108aedf4f06670752e0c59f22b2441a70cb085a30d48d84421c71d87bb"
+      "sha256": "6f00e1aaa5adaf0bccd393b49f7a51dc6510039f2bdc3197ce7485fdb276bd25"
     },
     {
       "path": "scripts/panel_archive_probe.py",
-      "sha256": "e9f910943d6cad25da2fa6c6a642aa6c6666785d6094514a9b6fd0c29139375f"
+      "sha256": "13f0ea246eab6efab82e0d6d1d1263f2aeba23d3e727314b03d57f1aa9352c44"
     },
     {
       "path": "scripts/panel_archive_reconciliation.py",
@@ -240,11 +240,11 @@
     },
     {
       "path": "scripts/panel_breadth_arity_diagnostic.py",
-      "sha256": "84e27d993980437c7b1f102b6a2f8d7b60e58c80e5fe6f8440d75c6ef2b9266a"
+      "sha256": "95431a2822fef4bc4d92ce4be04c0c64f90cbdb06d2079d2dbcf029db24de3dd"
     },
     {
       "path": "scripts/panel_coverage_acquisition_queue.py",
-      "sha256": "d165a6ee3d7a504fe8197fd11c1db1ccfb9f11d37d48ad7698e8ffe18da573fd"
+      "sha256": "c634afc0eb37b43f1135e9e880d36ed26a4add21e1b717b54cec725e13b2aac5"
     },
     {
       "path": "scripts/panel_coverage_eligibility_roster.py",
@@ -252,35 +252,35 @@
     },
     {
       "path": "scripts/panel_coverage_extension_feasibility.py",
-      "sha256": "43cb73a9712245c0b63207785bdfdd3413497ec7a91b47c4f3133e54fa325416"
+      "sha256": "075b11c23d1a88c9590efa8b7d60dc6cb5f20d2e73835e15439e1fa8db07b3bb"
     },
     {
       "path": "scripts/panel_normalization_plan.py",
-      "sha256": "3031668bab8c5f713b550178fb7babaa45b89394e5c02de4491b9702f0e425f5"
+      "sha256": "8b930882b8d9f926ee41f47c2c1c99e1f08b750307c5c492096aa70fb9433788"
     },
     {
       "path": "scripts/panel_wave_a_acquisition.py",
-      "sha256": "5cb5ce8ab1589aea02aaaaf5cc65233a926404064639deec53f767e83a0cf969"
+      "sha256": "62dda6a240ca538638246a551be3bf484269f9742ec0258a63ff81c79b82616f"
     },
     {
       "path": "scripts/panel_wave_a_normalization.py",
-      "sha256": "48d54adeb105741f4ef25490702d0be46af5d442229a63981c53c7e037533744"
+      "sha256": "2969440bfe91203a70f73b3e3a904c0d91845d45429da48bb1385a92996b8adb"
     },
     {
       "path": "scripts/panel_wave_b_acquisition.py",
-      "sha256": "679529442b4c49e61d5bdbde93d8c66a0f3b7650a1a05879ba6330877d9d3a82"
+      "sha256": "9c20435d30ce7f4af19cd96e3805ad73ab933d15fdd85f69a27c6a68c9a90160"
     },
     {
       "path": "scripts/panel_wave_b_normalization.py",
-      "sha256": "f938edbacf0ece25f1f339b5bfee81625e90400c2b2ac219ee71aa99c40e3563"
+      "sha256": "792b1b777f933194adcf3532809e88b4b21e34ff1430dd860268b558d4bd121f"
     },
     {
       "path": "scripts/panel_wave_b_quality_audit.py",
-      "sha256": "46530aed1956a1892e5e4cf87fe6b8f95e9c8bac4dacdc180aa8958906a6c527"
+      "sha256": "94a7bb8abee3c4408bca205df8ade35a27685fc86cb72bad45ba008739d0d2e5"
     },
     {
       "path": "scripts/panel_wave_b_window_trim.py",
-      "sha256": "dd90d5fbbba4408f23e3bae39d2da3190337b5331d376da5ff70c4518c242784"
+      "sha256": "f4a5667443603d44edac24654838b5942a12c1347dd34433d11f5a129b2c379c"
     },
     {
       "path": "scripts/phase_b_placebos.py",
@@ -304,11 +304,11 @@
     },
     {
       "path": "scripts/pointintime_eligibility_audit.py",
-      "sha256": "b3219f444cbd998aa72243684bdfa34d3cc3ee41b69448e40ea0b6789209e51a"
+      "sha256": "fb9c72dd60e47f5f8519665c88f7e903ac69d66c7c4b205ee11918ccaf9216c2"
     },
     {
       "path": "scripts/pre_gate_readiness_audit.py",
-      "sha256": "61e763ba93a2e78dcb83330a5278b943a02d39c463c81b07fecfd9fe407d2a0e"
+      "sha256": "3815855a634d7d9b461d40563109d8f15f4ff8e352dc04231839a8458428a9ea"
     },
     {
       "path": "scripts/probe_cutoff_gate.py",
@@ -320,11 +320,11 @@
     },
     {
       "path": "scripts/rank_breadth_feasibility_audit.py",
-      "sha256": "723d256a1adf6af09bc5fd0053ae4350606174695e22f2abb22069b4f05fa828"
+      "sha256": "c8e5c6166db1079895bb24f4f6710368c90da3eec5f4157faee2400ae4b66df7"
     },
     {
       "path": "scripts/rank_breadth_reproducibility_audit.py",
-      "sha256": "e371f1dce76651643f201ae6753107770f0396f02341e166daf8fd21f860b989"
+      "sha256": "a4fd5d523b207f7db53d232b8838a6c93bac18552ef23f3cc824f59f6982bba3"
     },
     {
       "path": "scripts/rebuild_binance_panels.py",
@@ -516,7 +516,7 @@
     },
     {
       "path": "tests/test_expanding_universe_eligibility_audit_committed.py",
-      "sha256": "11835cf6752e0960eacfd61fa60a5bd8039434416a53d87e357c34fcae626e98"
+      "sha256": "81e069e58048abdc106299a80287c1d02a27c7f5ededb341c7a5aaf1d444b43b"
     },
     {
       "path": "tests/test_expanding_universe_eligibility_audit_seams.py",
@@ -552,7 +552,7 @@
     },
     {
       "path": "tests/test_f1_grid_vintage_trim.py",
-      "sha256": "fb58a9558b289b72ffe094d94072eeb10d7205b262ea709f71aad7501e86ae08"
+      "sha256": "624c01a7bd63c961012a42fa3d9ddd7c43ef0f64d172770bb301ec838f13d7e8"
     },
     {
       "path": "tests/test_f1_panel_coverage_repair.py",
@@ -704,7 +704,7 @@
     },
     {
       "path": "tests/test_frozen_tree_integrity_audit_committed.py",
-      "sha256": "9863d9d60ec4a42cd28b74d41563e4714ff0777d7a973cdbc9e1f32e1f573e4f"
+      "sha256": "73da481f1e79851be21823c789688f2e116753647a96b626fbd582478c09d021"
     },
     {
       "path": "tests/test_frozen_tree_integrity_audit_seams.py",
@@ -756,7 +756,7 @@
     },
     {
       "path": "tests/test_h10_confirm_gate_earliest_calendar_committed.py",
-      "sha256": "20ef0b8c560e7728df1ccdd9d30215305134f6cc8afe287db3b80ebef9e1e710"
+      "sha256": "5f137c919f29e413dcf0244becf583c5c886f222d18a33135b0c144f51a1fff9"
     },
     {
       "path": "tests/test_h10_confirmatory_gate.py",
@@ -788,7 +788,7 @@
     },
     {
       "path": "tests/test_h10_fresh_block_prereg_compliance_audit_committed.py",
-      "sha256": "958f06db41cd1f39a584dfb41ffab1d13f6ca207b8cabdba4d66e22ba2dd0028"
+      "sha256": "75bb179f8f77d0f6824c6d8191dcc3d281d7ca12e7fa8a087d22a45d138a0ae9"
     },
     {
       "path": "tests/test_h10_fresh_block_prereg_compliance_audit_seams.py",
@@ -800,11 +800,11 @@
     },
     {
       "path": "tests/test_h10_maturity_independent_recompute.py",
-      "sha256": "9b4a4bfe59e9299c50bc9b94d0d63248012dd747346bfb734758650be3a15e94"
+      "sha256": "f8c688910a70dc8dc37048f53198ccdf86e459d0c8f35c392da5728664a8ca5d"
     },
     {
       "path": "tests/test_h10_maturity_timeline_audit_committed.py",
-      "sha256": "33a52f691e51af37b3e4bf8b7e9214ad333aecd1f2d90c174abe9c305c3f9bbe"
+      "sha256": "7f674e6f5c25b794f9ba9370f3472e68e60bbeac3f3a8bf8504b2760f600df49"
     },
     {
       "path": "tests/test_h10_maturity_timeline_audit_seams.py",
@@ -836,7 +836,7 @@
     },
     {
       "path": "tests/test_integrity_audit_reference_consistency_committed.py",
-      "sha256": "24666234410c15958fd00337dff7dc0a3bfb986d6d3a83e7cbc52472d968a7c4"
+      "sha256": "19d285e414f6ad83cb95598edaf7821f3670578c2d6d13efed84bc912a97d012"
     },
     {
       "path": "tests/test_latest_probe_record_pinned.py",
@@ -888,7 +888,7 @@
     },
     {
       "path": "tests/test_panel_breadth_arity_diagnostic_committed.py",
-      "sha256": "099325e82cd1f6532fb98ecfc36176c948892274f29df1457d0c6ecfb0d00061"
+      "sha256": "2d836b464a6f1ea3db27eaaf70442d250fb9744b501dd1ef38c585415f6dbc95"
     },
     {
       "path": "tests/test_panel_coverage_acquisition_queue.py",
@@ -932,7 +932,7 @@
     },
     {
       "path": "tests/test_panel_wave_b_quality_audit_committed.py",
-      "sha256": "9c5a8cc12b514d28f14bfaff4215d2bc0eed842c565da6a307986d6f122d26cc"
+      "sha256": "03586c67e4d530cd9c7850ebad938fe7bf1609581ce6a9680016a81f000d0ea0"
     },
     {
       "path": "tests/test_panel_wave_b_window_trim.py",
@@ -956,7 +956,7 @@
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_committed.py",
-      "sha256": "6edeb288ba201a10245bdfe56ed4e0a4fc886877a979ebdd3f77598c759d3f53"
+      "sha256": "3fa6f40637a3ec56990f58414ff7dd24aa959a01a4b258e7a357b34eaafa4988"
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_gate_flip.py",
@@ -964,7 +964,7 @@
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_seams.py",
-      "sha256": "f7d712dc5f0d61809814e2caf2ad16a5f8288dc1ae5f5830d97567c49605b963"
+      "sha256": "06de9d7b4b93f230f58d6a820c87e8af253738859138cc7db38fa5879df5a060"
     },
     {
       "path": "tests/test_prereg_and_h10_fresh_reference_consistency.py",
@@ -980,11 +980,11 @@
     },
     {
       "path": "tests/test_preregistration_coverage_audit.py",
-      "sha256": "c097693cab35ac963a28d44e9b5a87d88fa4a345afad919d97417a2098721609"
+      "sha256": "bea206126cd97887b8f291cd14ea7690505826ba4eefe3691e58c3fb938449be"
     },
     {
       "path": "tests/test_preregistration_coverage_audit_committed.py",
-      "sha256": "1f3f5f64c0a3be80fe3c405d8eef3f231216479d6776d3b909bf6c46b75f9572"
+      "sha256": "864db4fd57ae73a27184e3fb4c9f5982c2a196726d90654b3d6a3f0b223230fd"
     },
     {
       "path": "tests/test_probe_canonical_block_fields_pinned.py",
@@ -1008,7 +1008,7 @@
     },
     {
       "path": "tests/test_rank_breadth_feasibility_audit_committed.py",
-      "sha256": "12d675ce534f910e0c90a2904975ce398146079f70d20bd13c5710a3f6ba0268"
+      "sha256": "fde6eeebbd873ff144093caaf51a4a0fd8d08ba2191ec43952bf1f35847d3f02"
     },
     {
       "path": "tests/test_rank_breadth_reproducibility_audit.py",
@@ -1016,7 +1016,7 @@
     },
     {
       "path": "tests/test_rank_breadth_reproducibility_audit_committed.py",
-      "sha256": "f6ea6fd316faeaf3b79c6e43350b36c08cc3d81b68a05a8b36ffe65692bf35bf"
+      "sha256": "1d2e0f5231a32f60077a80b54defc84d8648b8b7813e7a4bd6841613ac649aae"
     },
     {
       "path": "tests/test_record_session_record.py",

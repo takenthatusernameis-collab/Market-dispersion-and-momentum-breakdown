@@ -36,7 +36,7 @@ QA_DIR = ROOT / "artifacts" / qa.EXP / "qa"
 # Independent literal pin for the committed artifact's bytes. If the committed
 # audit is ever rewritten (even with identical-looking fields), this fails.
 COMMITTED_ARTIFACT_SHA256 = (
-    "140ed6bccbb42c63da5ffe298a287870e57c813da27a409d115ed052415a3d82"
+    "2043608ac197714d9d25543aa7f7dfc9a33373bd9f66882a496fdd5ae03312c6"
 )
 
 

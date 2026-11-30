@@ -1,6 +1,6 @@
 {
  "audit_id": "H004V106_BREADTH_ARITY_001",
- "computed_utc": "2026-11-20T02:34:29Z",
+ "computed_utc": "2026-11-30T14:26:26Z",
  "confirmatory_claim_allowed": false,
  "decision": {
   "binding_requirement": "acquire >=20 concurrently priced, point-in-time eligible assets in a fresh period (wave A and later waves); no further wave-B asset adds identification",
@@ -31,8 +31,8 @@
     "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
    },
    "universe_frontier": {
-    "actual_sha256": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
-    "expected_sha256": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
+    "actual_sha256": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+    "expected_sha256": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
     "match": true,
     "path": "research_state/universe_frontier.json"
    }

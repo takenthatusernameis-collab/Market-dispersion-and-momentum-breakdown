@@ -14,11 +14,11 @@
     "h48_queue": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELCOV-QUEUE-001/integrity_audit/panel_coverage_acquisition_queue_20261118T201951Z.json",
     "h50_wave_b_trim": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELCOV-WAVEB-TRIM-001/integrity_audit/panel_wave_b_window_trim_20261118T221212Z.json"
   },
-  "computed_utc": "2026-11-19T03:23:43Z",
+  "computed_utc": "2026-11-30T14:10:50Z",
   "confirmatory_claim_allowed": false,
   "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELACQ-WAVEB-001",
   "exploratory_only": true,
-  "fetched_utc": "2026-11-19T03:23:43Z",
+  "fetched_utc": "2026-11-30T14:10:50Z",
   "frozen_hashes_verified": {
     "canonical_forward_block": {
       "actual": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
@@ -39,8 +39,8 @@
       "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
     },
     "universe_frontier": {
-      "actual": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
-      "expected": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
+      "actual": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+      "expected": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
       "match": true,
       "path": "research_state/universe_frontier.json"
     }

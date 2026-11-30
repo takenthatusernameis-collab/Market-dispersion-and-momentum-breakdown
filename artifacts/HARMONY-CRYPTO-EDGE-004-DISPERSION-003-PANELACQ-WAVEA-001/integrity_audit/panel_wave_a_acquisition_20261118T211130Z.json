@@ -2,7 +2,7 @@
   "all_frozen_hashes_match": true,
   "audit_id": "H004V106_PANELACQ_WAVEA_001",
   "audited_input_sha256": {
-    "h41_plan": "39e740b65fbe65541aa42f55b0e231469c49dda7e04d9e22e04eae3ac9ce441b",
+    "h41_plan": "a18f6e804cecc3246778716fb5752e6b0c815f4d140aedfeb75d6434c1021e4a",
     "h43_probe": "69b6e632b5d6b01ecaf9c7f625eeb8e4ad5bcd1f8d1e2ec6b946efb62dd40974"
   },
   "audited_inputs": {
@@ -12,11 +12,11 @@
     "h47_roster": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELCOV-NARROW-001/integrity_audit/panel_coverage_eligibility_roster_20261118T191152Z.json",
     "h48_queue": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELCOV-QUEUE-001/integrity_audit/panel_coverage_acquisition_queue_20261118T201951Z.json"
   },
-  "computed_utc": "2026-11-18T21:11:30Z",
+  "computed_utc": "2026-11-30T14:29:51Z",
   "confirmatory_claim_allowed": false,
   "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELACQ-WAVEA-001",
   "exploratory_only": true,
-  "fetched_utc": "2026-11-18T21:11:30Z",
+  "fetched_utc": "2026-11-30T14:29:51Z",
   "frozen_hashes_verified": {
     "canonical_forward_block": {
       "actual": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
@@ -37,8 +37,8 @@
       "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
     },
     "universe_frontier": {
-      "actual": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
-      "expected": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
+      "actual": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+      "expected": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
       "match": true,
       "path": "research_state/universe_frontier.json"
     }

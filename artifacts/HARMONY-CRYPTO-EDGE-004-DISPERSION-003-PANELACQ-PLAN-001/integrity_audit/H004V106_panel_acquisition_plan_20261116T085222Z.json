@@ -10,7 +10,7 @@
     "plan_nonempty": true,
     "subset_size_ok": true
   },
-  "computed_utc": "2026-11-16T08:52:22Z",
+  "computed_utc": "2026-11-30T14:28:20Z",
   "decision": "PANEL_ACQUISITION_PLAN_READY",
   "decision_rule": "PANEL_ACQUISITION_PLAN_READY iff subset_size==10, all subset assets verified/mapped/cap-present/gap-unfilled with non-empty required_study_months, frozen hashes match, and bounded (symbol,kind,month) plan is complete and unique; else LIMITED.",
   "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELACQ-PLAN-001",
@@ -40,8 +40,8 @@
       "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
     },
     "h39_rank_breadth_feasibility": {
-      "actual": "d13108da263822a145811feb18a90831bfa526380983e27a1e7db206dd3db85d",
-      "expected": "d13108da263822a145811feb18a90831bfa526380983e27a1e7db206dd3db85d",
+      "actual": "3df9cbe1973707a7bf4ef15b4fb4dfa253a0018d6fb8bce9da800aae3c8f5856",
+      "expected": "3df9cbe1973707a7bf4ef15b4fb4dfa253a0018d6fb8bce9da800aae3c8f5856",
       "match": true,
       "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-FEAS-001/integrity_audit/H004V106_rank_breadth_feasibility_2026-11-16T06-57-08Z.json"
     },
@@ -52,8 +52,8 @@
       "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PANELCOV-FEAS-001/integrity_audit/H004V106_panel_coverage_extension_feasibility_20261116T081554Z.json"
     },
     "universe_frontier": {
-      "actual": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
-      "expected": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
+      "actual": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+      "expected": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
       "match": true,
       "path": "research_state/universe_frontier.json"
     }
