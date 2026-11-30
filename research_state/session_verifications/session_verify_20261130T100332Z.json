@@ -1,0 +1,23 @@
+{
+  "session_id": "session_verify_20261130T100332Z",
+  "timestamp_utc": "20261130T100332Z",
+  "action": "reprobed_november_2026_once_blocked_then_reconciled_durable_probe_census_to_disk_reran_pre_gate_readiness_audit",
+  "outcome": "november_2026_probe_BLOCKED_target_published_false_archive_alive_control_2026_09_HTTP_200; pre_gate_readiness_audit_READY_GATE_REACHED_12_12; reconciled_probe_census_constants_416_total_271_oct_50_pub_145_nov_0_pub_newest_100254Z_in_pre_gate_readiness_audit_py_and_both_test_fixtures; ran_tests_19_passed; wrote_session_verify_and_registered_session_record_latest; frozen_artifacts_byte_unchanged_registry_next_sequence_number_57_november_2026_still_BLOCKED",
+  "verification": "python3 scripts/probe_cutoff_gate.py --probe-month 2026-11 -> target_published=false record research_state/cutoff_probe/cutoff_probe_20261130T100254Z.json; python3 scripts/pre_gate_readiness_audit.py -> READY_GATE_REACHED 12/12 record research_state/pre_gate_readiness_audit_20261129/pre_gate_readiness_audit_20261130T100332Z.json; tests/test_pre_gate_readiness_audit_committed.py + tests/test_pre_gate_readiness_audit_seams.py 19 passed OK; probe census matches disk (416 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 145 probe_month=2026-11 / 0 published; newest cutoff_probe_20261130T100254Z.json); five frozen hashes byte-unchanged vs disk AND git blob (canonical 7234fc4e..., h10_fresh 324ab1e6..., grid_result_ledger 0184f2d3..., grid v3 config 1ff4c1f2..., frontier 9ba08f3f...); registry next_sequence_number 57; integrity_audit count 30; preregistrations 20 main + 3 F1 = 23; newest probe cutoff_probe_20261130T100254Z.json target_published=false; no frozen artifact touched; November 2026 remains BLOCKED; do not loop on the same blocked endpoint",
+  "probe_evidence": {
+    "total_real_probes": 416,
+    "probe_month_2026-10": {
+      "count": 271,
+      "published": 50
+    },
+    "probe_month_2026-11": {
+      "count": 145,
+      "published": 0
+    },
+    "newest_probe": "cutoff_probe_20261130T100254Z.json"
+  },
+  "frozen_hashes_verified": true,
+  "frozen_tree_integrity_verified": true,
+  "pre_gate_readiness": "READY_GATE_REACHED",
+  "next_action": "re_probe_once_on_or_after_2026_11_30_if_still_false_advance_one_bounded_no_cost_independent_task_preserve_blocked_status"
+}
