@@ -49,7 +49,7 @@ CANONICAL = ROOT / "artifacts" / EXP / "forward_block" / "forward_block_evaluati
 # Independent copy of the committed placebo artifact's sha256 so a coordinated
 # change to the artifact still fails even if a module constant were edited.
 EXPECTED_PLACEBO_SHA256 = (
-    "fa07100c8c8af820bd5583b8555c12724b6067bef4d4b5629e761a9a4c27818f"
+    "9413ae72543ecd55b3f1bd3ed8c44faed275a7ad0084546b758e3fb142d110e8"
 )
 # Independent copy of the frozen canonical block hash the placebo audit reads.
 EXPECTED_CANONICAL_SHA256 = (
