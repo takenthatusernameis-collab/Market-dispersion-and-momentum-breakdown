@@ -46,9 +46,9 @@ ART_REL = "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003"
 
 
 def _write_probe_census(probe_dir: Path) -> None:
-    """Create the exact 406-file census the audit pins (271 Oct / 50 pub, 135 Nov / 0)."""
+    """Create the exact 411-file census the audit pins (271 Oct / 50 pub, 140 Nov / 0)."""
     probe_dir.mkdir(parents=True, exist_ok=True)
-    specs = [("2026-10", 271, 50), ("2026-11", 135, 0)]
+    specs = [("2026-10", 271, 50), ("2026-11", 140, 0)]
     idx = 0
     for month, count, published in specs:
         for i in range(count):
@@ -58,7 +58,7 @@ def _write_probe_census(probe_dir: Path) -> None:
                 "target_published": i < published,
                 "probe_utc": "2026-11-30T00:21:29Z",
             }
-            name = ("cutoff_probe_20261130T042135Z.json" if idx == 406
+            name = ("cutoff_probe_20261130T062541Z.json" if idx == 411
                     else f"cutoff_probe_{idx:04d}.json")
             (probe_dir / name).write_text(json.dumps(rec))
 
@@ -87,7 +87,7 @@ def _build_tree(td: Path) -> dict:
     art = root / ART_REL
     ia = art / "integrity_audit"
     ia.mkdir(parents=True, exist_ok=True)
-    for i in range(29):
+    for i in range(30):
         (ia / f"audit_{i:02d}.json").write_text("{}")
     pre = art / "preregistrations"
     pre.mkdir(parents=True, exist_ok=True)
@@ -121,8 +121,8 @@ class HelperSeamTests(unittest.TestCase):
             _write_probe_census(probe)
             with patch.object(mod, "STATE", Path(td)):
                 census = mod.probe_census()
-            self.assertEqual(census["total_real"], 406)
-            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (135, 0)})
+            self.assertEqual(census["total_real"], 411)
+            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (140, 0)})
             self.assertTrue(census["newest"].startswith("cutoff_probe_"))
 
     def test_compile_ok_flags_a_syntax_error(self):
@@ -247,7 +247,7 @@ class AuditReadinessFixtureTests(unittest.TestCase):
                     rc = mod.main()
             self.assertEqual(rc, 0)
             self.assertTrue(any(tree["out_dir"].glob("pre_gate_readiness_audit_*.json")))
-            self.assertEqual(list((tree["art"] / "integrity_audit").glob("*.json")).__len__(), 29)
+            self.assertEqual(list((tree["art"] / "integrity_audit").glob("*.json")).__len__(), 30)
 
 
 if __name__ == "__main__":
