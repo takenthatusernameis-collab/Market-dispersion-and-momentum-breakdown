@@ -46,9 +46,9 @@ ART_REL = "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003"
 
 
 def _write_probe_census(probe_dir: Path) -> None:
-    """Create the exact 414-file census the audit pins (271 Oct / 50 pub, 143 Nov / 0)."""
+    """Create the exact 415-file census the audit pins (271 Oct / 50 pub, 144 Nov / 0)."""
     probe_dir.mkdir(parents=True, exist_ok=True)
-    specs = [("2026-10", 271, 50), ("2026-11", 143, 0)]
+    specs = [("2026-10", 271, 50), ("2026-11", 144, 0)]
     idx = 0
     for month, count, published in specs:
         for i in range(count):
@@ -58,7 +58,7 @@ def _write_probe_census(probe_dir: Path) -> None:
                 "target_published": i < published,
                 "probe_utc": "2026-11-30T00:21:29Z",
             }
-            name = ("cutoff_probe_20261130T064657Z.json" if idx == 414
+            name = ("cutoff_probe_20261130T095903Z.json" if idx == 415
                     else f"cutoff_probe_{idx:04d}.json")
             (probe_dir / name).write_text(json.dumps(rec))
 
@@ -121,8 +121,8 @@ class HelperSeamTests(unittest.TestCase):
             _write_probe_census(probe)
             with patch.object(mod, "STATE", Path(td)):
                 census = mod.probe_census()
-            self.assertEqual(census["total_real"], 414)
-            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (143, 0)})
+            self.assertEqual(census["total_real"], 415)
+            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (144, 0)})
             self.assertTrue(census["newest"].startswith("cutoff_probe_"))
 
     def test_compile_ok_flags_a_syntax_error(self):
