@@ -1,6 +1,13 @@
-# Agent Handoff — 2026-12-01T03:55:32Z (current session)
+# Agent Handoff — 2026-12-01T04:30:00Z (current session)
 
-## Session summary — 2026-12-01T04:16:08Z (this session)
+## Session summary — 2026-12-01T04:30:00Z (this session)
+
+- **Prior task executed:** confirmed the prior agent's bounded task (read-only test coverage audit of core scripts, recorded `research_state/test_coverage_audit_20261201T035532Z.md`) and advanced one bounded no-cost independent task: added hermetic seam tests for `scripts/refresh_free_data.py` (`tests/test_refresh_free_data_seams.py`, 22 tests) closing the G5a gap from the coverage audit — the 32-asset `--binance-assets` refresh path (default only btc,eth) and the `--price-end`/`--cap-end` overrides are now pinned by test; no network, no data refresh, no frozen artifacts touched. Re-recorded the verified test claim snapshot via `scripts/record_test_claim.py` and fixed the handoff title/session-entry timestamp mismatch. Full suite GREEN 2001 run, 2001 OK (8 skipped). No frozen artifact touched; no data refreshed; no probe re-run; no fresh sealed block run; no commit (working tree clean apart from the new test file and durable-state narratives).
+- durable-state guards 79/79.
+- **Full suite:** 2001 run, 2001 OK (8 skipped) — GREEN.
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (fold in red-team gaps G1-G4 and G5a-G5e, and the G2 refinement). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+## Previous session — 2026-12-01T04:16:08Z
 
 - **Prior task executed:** completed the prior agent's bounded task (read-only test coverage audit of core scripts) — recorded `research_state/test_coverage_audit_20261201T035532Z.md`. durable-state guards 79/79; full suite GREEN 1979 run, 1979 OK (8 skipped). No frozen artifact touched; no data refreshed; no probe re-run; no sealed block run; no commit (working tree clean apart from the new audit memo + durable-state narratives).
 - durable-state guards 79/79.

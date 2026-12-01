@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-01T00:25:41Z",
+  "recorded_utc": "2026-12-01T04:52:34Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 1979,
-  "tests_ok": 1979,
+  "tests_run": 2001,
+  "tests_ok": 2001,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "1979/1979/0",
-  "input_fingerprint": "237b67160ae695a614563ef746fd9a38860d7bb8714c6249dfa8772387bfcf26",
+  "claim": "2001/2001/0",
+  "input_fingerprint": "3bdb5737786007160b8172811e8a4c012b2a0c4d8dd7cb7baf31b8763e4e580a",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -1043,6 +1043,10 @@
       "sha256": "b0b27ee926d7d02399f5394dea3ba1bdfb3d5a78f1d92a8d31b329383c2c16bb"
     },
     {
+      "path": "tests/test_refresh_free_data_seams.py",
+      "sha256": "4c920cf4c6aad2babc09a1bd2b41015d6df194202c7b5e2ee95ca18a1662d799"
+    },
+    {
       "path": "tests/test_refresh_provenance_boundaries.py",
       "sha256": "ec5403fff14da904391a19bc6f1568152f89cb7f41ac2bf77a2f6a0e24652220"
     },
@@ -1159,5 +1163,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 287
+  "input_file_count": 288
 }
