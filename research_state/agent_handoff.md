@@ -235,3 +235,9 @@
 (Full per-session audit trail for all earlier sessions is preserved in `research_state/session_verifications/` and indexed by `research_state/run_manifest.json` `session_records`.)
 
 (End of file)
+## Previous session — 2026-12-01T13:45:00Z
+
+- **Prior task executed:** the prior agent's bounded task (hold confirmatory H10 track; advance one bounded no-cost independent task while the November 2026 probe stays blocked) is complete and verified: added hermetic seam tests for `scripts/rebuild_binance_panels.py` (`tests/test_rebuild_binance_panels_seams.py`, 11 tests). This session advanced one further bounded no-cost independent task: added hermetic seam tests for `scripts/fetch_coinmetrics_marketcap.py` (`tests/test_fetch_coinmetrics_marketcap_url_seams.py`, 6 tests) covering URL construction, optional start_time, sha256, asset/metric invariants. Full suite GREEN 2018 run, 2018 OK (8 skipped). No frozen artifact touched; no data refreshed; no probe re-run; no fresh sealed block run; no commit. November 2026 probe remains BLOCKED (`target_published=false`); next real decision point ~2026-12-09.
+- durable-state guards 79/79.
+- **Full suite:** 2018 run, 2018 OK (8 skipped) — GREEN.
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (fold in red-team gaps G1-G4 and G5a-G5e). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
