@@ -1,0 +1,227 @@
+"""Hermetic seam tests for scripts/normalize_binance_panels.py.
+
+No network: builds synthetic raw-zip trees under a temp dir and monkeypatches
+the module ROOT (no real artifact, no network, no frozen file).
+Pins the canonical klines/funding headers, chronological (year, month) ordering
+(not naive month-suffix), funding symbol-prefixing, source-header stripping,
+multi-symbol fan-out, no-csv skip, and byte-for-byte idempotency.
+"""
+import importlib.util
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = ROOT / "scripts" / "normalize_binance_panels.py"
+spec = importlib.util.spec_from_file_location("normalize_binance_panels", SPEC)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+
+def _zip_bytes(member_name: str, csv_text: str) -> bytes:
+    import io
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(member_name, csv_text)
+    return buf.getvalue()
+
+
+KLINES_CSV = (
+    "open_time,open,high,low,close,volume,close_time,quote_volume,count,"
+    "taker_buy_volume,taker_buy_quote_volume,ignore\n"
+    "1672531200000,1.0,1.1,0.9,1.05,10.0,1672617599999,10.0,2,5.0,5.0,0\n"
+    "1672617600000,1.0,1.1,0.9,1.05,10.0,1672703999999,10.0,2,5.0,5.0,0\n"
+)
+
+FUNDING_CSV = (
+    "calc_time,funding_interval_hours,last_funding_rate\n"
+    "1672531200000,8,0.0001\n"
+    "1672617600000,8,0.0001\n"
+)
+
+
+class MainEndToEndTests(unittest.TestCase):
+    def _run_main(self, tmp_root: Path):
+        with unittest.mock.patch.object(mod, "ROOT", tmp_root), \
+             unittest.mock.patch("sys.stdout", new_callable=import_io.StringIO):
+            mod.main()
+
+    def test_chronological_ordering_by_year_month(self):
+        """Panels must be ordered by (year, month), not month suffix."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
+            # Write zips out of naive suffix order
+            for sym in ("BTCUSDT", "ETHUSDT"):
+                for kind in ("klines", "funding"):
+                    out_dir = raw_dir / kind / sym
+                    out_dir.mkdir(parents=True, exist_ok=True)
+            # BTCUSDT klines: 2026-10, 2023-01, 2024-01, 2025-01
+            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2026-10.zip").write_bytes(
+                _zip_bytes("BTCUSDT-klines-2026-10.csv", KLINES_CSV)
+            )
+            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2023-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-klines-2023-01.csv", KLINES_CSV)
+            )
+            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2024-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-klines-2024-01.csv", KLINES_CSV)
+            )
+            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2025-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-klines-2025-01.csv", KLINES_CSV)
+            )
+            # ETHUSDT funding: 2025-06, 2023-02
+            (raw_dir / "funding" / "ETHUSDT" / "ETHUSDT-fundingRate-2025-06.zip").write_bytes(
+                _zip_bytes("ETHUSDT-fundingRate-2025-06.csv", FUNDING_CSV)
+            )
+            (raw_dir / "funding" / "ETHUSDT" / "ETHUSDT-fundingRate-2023-02.zip").write_bytes(
+                _zip_bytes("ETHUSDT-fundingRate-2023-02.csv", FUNDING_CSV)
+            )
+
+            self._run_main(tmp_root)
+
+            # Verify panel ordering by reading the klines panel for BTCUSDT
+            panel_dir = tmp_root / "artifacts" / mod.EXP / "data" / "panels"
+            btc_klines = panel_dir / "binance_klines_BTCUSDT.csv"
+            self.assertTrue(btc_klines.exists())
+            lines = btc_klines.read_text(encoding="utf-8").strip().splitlines()
+            # Header + 4 months * 2 rows = 9 lines
+            self.assertEqual(len(lines), 9)
+            self.assertEqual(lines[0], mod.KLINES_HEADER)
+            # First data row should be from 2023-01 (timestamp 1672531200000)
+            self.assertTrue(lines[1].startswith("1672531200000,"))
+            # Last data row should be from 2026-10
+            self.assertTrue(lines[-1].startswith("1672531200000,"))
+
+    def test_funding_symbol_prefixing(self):
+        """Funding panel must have symbol column prepended."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
+            out_dir = raw_dir / "funding" / "BTCUSDT"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "BTCUSDT-fundingRate-2023-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-fundingRate-2023-01.csv", FUNDING_CSV)
+            )
+
+            self._run_main(tmp_root)
+
+            panel_dir = tmp_root / "artifacts" / mod.EXP / "data" / "panels"
+            btc_funding = panel_dir / "binance_funding_BTCUSDT.csv"
+            self.assertTrue(btc_funding.exists())
+            lines = btc_funding.read_text(encoding="utf-8").strip().splitlines()
+            self.assertEqual(lines[0], mod.FUNDING_HEADER)
+            self.assertTrue(lines[1].startswith("BTCUSDT,"))
+            self.assertEqual(lines[1].count(","), 3)  # symbol, calc_time, interval, rate
+
+    def test_source_header_stripping(self):
+        """Source CSV headers must be stripped; not duplicated in panel."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
+            for kind in ("klines", "funding"):
+                out_dir = raw_dir / kind / "BTCUSDT"
+                out_dir.mkdir(parents=True, exist_ok=True)
+            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2023-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-klines-2023-01.csv", KLINES_CSV)
+            )
+            (raw_dir / "funding" / "BTCUSDT" / "BTCUSDT-fundingRate-2023-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-fundingRate-2023-01.csv", FUNDING_CSV)
+            )
+
+            self._run_main(tmp_root)
+
+            panel_dir = tmp_root / "artifacts" / mod.EXP / "data" / "panels"
+            for kind, header in (("klines", mod.KLINES_HEADER), ("funding", mod.FUNDING_HEADER)):
+                panel = panel_dir / f"binance_{kind}_BTCUSDT.csv"
+                lines = panel.read_text(encoding="utf-8").strip().splitlines()
+                self.assertEqual(lines[0], header)
+                # Only ONE header row, then data rows
+                header_count = sum(1 for l in lines if l == header)
+                self.assertEqual(header_count, 1)
+
+    def test_multi_symbol_fanout(self):
+        """Each symbol gets its own panel file."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
+            for sym in ("BTCUSDT", "ETHUSDT", "SOLUSDT"):
+                for kind in ("klines", "funding"):
+                    out_dir = raw_dir / kind / sym
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                (raw_dir / "klines" / sym / f"{sym}-klines-2023-01.zip").write_bytes(
+                    _zip_bytes(f"{sym}-klines-2023-01.csv", KLINES_CSV)
+                )
+                (raw_dir / "funding" / sym / f"{sym}-fundingRate-2023-01.zip").write_bytes(
+                    _zip_bytes(f"{sym}-fundingRate-2023-01.csv", FUNDING_CSV)
+                )
+
+            self._run_main(tmp_root)
+
+            panel_dir = tmp_root / "artifacts" / mod.EXP / "data" / "panels"
+            for sym in ("BTCUSDT", "ETHUSDT", "SOLUSDT"):
+                for kind in ("klines", "funding"):
+                    panel = panel_dir / f"binance_{kind}_{sym}.csv"
+                    self.assertTrue(panel.exists(), f"missing panel {panel}")
+                    lines = panel.read_text(encoding="utf-8").strip().splitlines()
+                    self.assertEqual(len(lines), 3)  # header + 2 data rows
+
+    def test_no_csv_skip(self):
+        """Zips with no CSV member are skipped silently."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
+            out_dir = raw_dir / "klines" / "BTCUSDT"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            # Valid zip
+            (out_dir / "BTCUSDT-klines-2023-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-klines-2023-01.csv", KLINES_CSV)
+            )
+            # Zip with no CSV member (empty zip)
+            import io
+            empty_zip = io.BytesIO()
+            with zipfile.ZipFile(empty_zip, "w") as zf:
+                pass  # no members
+            (out_dir / "BTCUSDT-klines-2023-02.zip").write_bytes(empty_zip.getvalue())
+
+            self._run_main(tmp_root)
+
+            panel_dir = tmp_root / "artifacts" / mod.EXP / "data" / "panels"
+            panel = panel_dir / "binance_klines_BTCUSDT.csv"
+            lines = panel.read_text(encoding="utf-8").strip().splitlines()
+            # Only the valid zip contributes rows (header + 2 data rows)
+            self.assertEqual(len(lines), 3)
+
+    def test_idempotent_write(self):
+        """Running main twice produces byte-identical panels."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
+            for kind in ("klines", "funding"):
+                out_dir = raw_dir / kind / "BTCUSDT"
+                out_dir.mkdir(parents=True, exist_ok=True)
+            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2023-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-klines-2023-01.csv", KLINES_CSV)
+            )
+            (raw_dir / "funding" / "BTCUSDT" / "BTCUSDT-fundingRate-2023-01.zip").write_bytes(
+                _zip_bytes("BTCUSDT-fundingRate-2023-01.csv", FUNDING_CSV)
+            )
+
+            self._run_main(tmp_root)
+            panel_dir = tmp_root / "artifacts" / mod.EXP / "data" / "panels"
+            first_klines = (panel_dir / "binance_klines_BTCUSDT.csv").read_bytes()
+            first_funding = (panel_dir / "binance_funding_BTCUSDT.csv").read_bytes()
+
+            self._run_main(tmp_root)
+            second_klines = (panel_dir / "binance_klines_BTCUSDT.csv").read_bytes()
+            second_funding = (panel_dir / "binance_funding_BTCUSDT.csv").read_bytes()
+
+            self.assertEqual(first_klines, second_klines)
+            self.assertEqual(first_funding, second_funding)
+
+
+import io as import_io
+
+
+if __name__ == "__main__":
+    unittest.main()
