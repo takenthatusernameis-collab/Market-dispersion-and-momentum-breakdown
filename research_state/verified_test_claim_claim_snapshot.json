@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-01T13:38:04Z",
+  "recorded_utc": "2026-12-01T14:03:51Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 2012,
-  "tests_ok": 2012,
+  "tests_run": 2023,
+  "tests_ok": 2023,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "2012/2012/0",
-  "input_fingerprint": "ef5fe50527fcb1a37a4fed53dfc77f69682dd19a143acfa020a0951983215318",
+  "claim": "2023/2023/0",
+  "input_fingerprint": "75c254962e7363236789d5bfd4537a2a733aea5ab29532f868a8e48f11606e2d",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -564,7 +564,11 @@
     },
     {
       "path": "tests/test_fetch_coinmetrics_marketcap_seams.py",
-      "sha256": "ca6ab0ab4b56ed207ae9eb1b9a0c7ccfe37818a3a224906cd12a2f4ff24960e4"
+      "sha256": "364c65235c5a92209712dffc74ef058e678a3d1620c17a0e5b092fd835fec8e2"
+    },
+    {
+      "path": "tests/test_fetch_coinmetrics_marketcap_url_seams.py",
+      "sha256": "c4d48ff2111eccbe137042bf0c94b18fe3bc64668955a872dcf5bf9b8d83f34b"
     },
     {
       "path": "tests/test_fetch_missing_october_zips_seams.py",
@@ -1167,5 +1171,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 289
+  "input_file_count": 290
 }
