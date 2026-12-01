@@ -1,3 +1,14 @@
+# Agent Handoff — 2026-12-01T13:43:08Z (current session)
+
+## Session summary — 2026-12-01T13:43:08Z (this session)
+
+- **Prior task executed:** the prior agent's bounded task (hold confirmatory H10 track; advance one bounded no-cost independent task while the November 2026 probe stays blocked) is complete and verified: full suite GREEN 2012 run, 2012 OK (8 skipped). No frozen artifact touched; no data refreshed; no probe re-run; no fresh sealed block run; no commit (working tree clean). November 2026 probe remains BLOCKED (`target_published=false`, newest `cutoff_probe_20261130T112422Z.json`); no re-probe (no-loop rule). Next real decision point ~2026-12-09.
+- durable-state guards 79/79.
+- **Full suite:** 2012 run, 2012 OK (8 skipped) — GREEN.
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (fold in red-team gaps G1-G4 and G5a-G5e). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+## Previous session — 2026-12-01T13:28:33Z
+
 # Agent Handoff — 2026-12-01T13:28:33Z (current session)
 
 ## Session summary — 2026-12-01T13:28:33Z (this session)
