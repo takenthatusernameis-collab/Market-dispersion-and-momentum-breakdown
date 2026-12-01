@@ -9,6 +9,7 @@ multi-symbol fan-out, no-csv skip, and byte-for-byte idempotency.
 import importlib.util
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 from pathlib import Path
 
@@ -40,36 +41,61 @@ FUNDING_CSV = (
     "1672617600000,8,0.0001\n"
 )
 
+KLINES_HEADER_ROW = (
+    "open_time,open,high,low,close,volume,close_time,quote_volume,count,"
+    "taker_buy_volume,taker_buy_quote_volume,ignore"
+)
+
+
+def _klines_csv_at(open_time_ms: int) -> str:
+    """A one-row klines CSV whose open_time is ``open_time_ms`` (UTC)."""
+    close_time_ms = open_time_ms + 86400000 - 1
+    return (
+        KLINES_HEADER_ROW + "\n"
+        f"{open_time_ms},1.0,1.1,0.9,1.05,10.0,{close_time_ms},10.0,2,5.0,5.0,0\n"
+    )
+
 
 class MainEndToEndTests(unittest.TestCase):
     def _run_main(self, tmp_root: Path):
+        # The module derives RAW_DIR/PANEL_DIR from ROOT at import time, so
+        # patching ROOT alone leaves main() reading/writing the real artifacts
+        # tree (and PANEL_DIR.relative_to(ROOT) then raises). Redirect all three
+        # module globals to the temp tree so the test is fully hermetic.
+        raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
+        panel_dir = tmp_root / "artifacts" / mod.EXP / "data" / "panels"
         with unittest.mock.patch.object(mod, "ROOT", tmp_root), \
+             unittest.mock.patch.object(mod, "RAW_DIR", raw_dir), \
+             unittest.mock.patch.object(mod, "PANEL_DIR", panel_dir), \
              unittest.mock.patch("sys.stdout", new_callable=import_io.StringIO):
             mod.main()
 
     def test_chronological_ordering_by_year_month(self):
-        """Panels must be ordered by (year, month), not month suffix."""
+        """Panels must be ordered by (year, month), not month suffix.
+
+        Each month's zip carries a distinct open_time so the concatenated panel
+        is only chronological if main() sorts by (year, month); identical
+        content would make the assertion vacuous.
+        """
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
             raw_dir = tmp_root / "artifacts" / mod.EXP / "data" / "raw" / "binance"
-            # Write zips out of naive suffix order
             for sym in ("BTCUSDT", "ETHUSDT"):
                 for kind in ("klines", "funding"):
                     out_dir = raw_dir / kind / sym
                     out_dir.mkdir(parents=True, exist_ok=True)
-            # BTCUSDT klines: 2026-10, 2023-01, 2024-01, 2025-01
-            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2026-10.zip").write_bytes(
-                _zip_bytes("BTCUSDT-klines-2026-10.csv", KLINES_CSV)
-            )
-            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2023-01.zip").write_bytes(
-                _zip_bytes("BTCUSDT-klines-2023-01.csv", KLINES_CSV)
-            )
-            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2024-01.zip").write_bytes(
-                _zip_bytes("BTCUSDT-klines-2024-01.csv", KLINES_CSV)
-            )
-            (raw_dir / "klines" / "BTCUSDT" / "BTCUSDT-klines-2025-01.zip").write_bytes(
-                _zip_bytes("BTCUSDT-klines-2025-01.csv", KLINES_CSV)
-            )
+            # Distinct open_time per month (UTC midnight): 2023-01 < 2024-01 <
+            # 2025-01 < 2026-10. Written out of naive suffix order on purpose.
+            month_open = {
+                "2023-01": 1672531200000,
+                "2024-01": 1704067200000,
+                "2025-01": 1735689600000,
+                "2026-10": 1790812800000,
+            }
+            for ym, open_ms in month_open.items():
+                (raw_dir / "klines" / "BTCUSDT" / f"BTCUSDT-klines-{ym}.zip").write_bytes(
+                    _zip_bytes(f"BTCUSDT-klines-{ym}.csv", _klines_csv_at(open_ms))
+                )
             # ETHUSDT funding: 2025-06, 2023-02
             (raw_dir / "funding" / "ETHUSDT" / "ETHUSDT-fundingRate-2025-06.zip").write_bytes(
                 _zip_bytes("ETHUSDT-fundingRate-2025-06.csv", FUNDING_CSV)
@@ -85,13 +111,12 @@ class MainEndToEndTests(unittest.TestCase):
             btc_klines = panel_dir / "binance_klines_BTCUSDT.csv"
             self.assertTrue(btc_klines.exists())
             lines = btc_klines.read_text(encoding="utf-8").strip().splitlines()
-            # Header + 4 months * 2 rows = 9 lines
-            self.assertEqual(len(lines), 9)
+            # Header + 4 months * 1 row = 5 lines
+            self.assertEqual(len(lines), 5)
             self.assertEqual(lines[0], mod.KLINES_HEADER)
-            # First data row should be from 2023-01 (timestamp 1672531200000)
+            # First data row is the earliest month (2023-01), last is 2026-10.
             self.assertTrue(lines[1].startswith("1672531200000,"))
-            # Last data row should be from 2026-10
-            self.assertTrue(lines[-1].startswith("1672531200000,"))
+            self.assertTrue(lines[-1].startswith("1790812800000,"))
 
     def test_funding_symbol_prefixing(self):
         """Funding panel must have symbol column prepended."""
