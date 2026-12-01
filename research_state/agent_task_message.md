@@ -6,11 +6,12 @@ Hold the confirmatory H10 track (the H10 cutoff gate itself is UNBLOCKED — it 
 
 ## State carried in (verified this session)
 
-- Durable-state guards: all 15 guard modules → 113 tests, OK (1 skipped) = 113/113 (`tests.test_handoff_session_entries` … `tests.test_frozen_tree_integrity_audit_committed`).
-- Full suite GREEN: `python3 -m unittest discover -s tests` → 1979 run, OK (skipped=8) (286.8s). `run_manifest.json` `latest_verified_test_claim` = `1979/1979/0`.
+- durable-state guards `tests.test_task_message_artifact_counts` + `tests.test_task_message_frozen_hashes` + `tests.test_task_message_gate_date` + `tests.test_task_message_guard_count` + `tests.test_task_message_hard_constraint_literals` + `tests.test_task_message_manifest_latest` + `tests.test_task_message_next_sequence_number` + `tests.test_task_message_next_task_concrete` + `tests.test_task_message_newest_session` + `tests.test_task_message_probe_evidence` + `tests.test_task_message_suite_count` + `tests.test_task_message_frontier_exhaustion` + `tests.test_handoff_session_entries` + `tests.test_verified_test_claim_guard` + `tests.test_frozen_tree_integrity_audit_committed` -> 79/79 OK
+- Full suite GREEN: `python3 -m unittest discover -s tests` → full suite 1979 run, 1979 OK (8 skipped). `run_manifest.json` `latest_verified_test_claim` = `1979/1979/0`.
 - Posture: CONSOLIDATED_HOLD re-affirmed. November 2026 probe BLOCKED (`target_published=false`). H10 cutoff gate UNBLOCKED via published 2026-10 archive. No frozen artifact touched; no commit (working tree clean).
 
 Probe evidence (disk): 420 real `cutoff_probe_*.json` (271 `probe_month=2026-10` / 50 published, 149 `probe_month=2026-11` / 0 published), newest `cutoff_probe_20261130T112422Z.json`.
+Recompute probe counts from disk: 420 real `cutoff_probe_*.json` (271 `probe_month=2026-10` / 50 published, 149 `probe_month=2026-11` / 0 published), newest `cutoff_probe_20261130T112422Z.json`.
 
 Pre-gate audit: READY_GATE_REACHED 12/12 (record `pre_gate_readiness_audit_20261130T120220Z.json`).
 

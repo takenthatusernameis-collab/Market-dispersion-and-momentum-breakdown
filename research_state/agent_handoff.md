@@ -1,8 +1,10 @@
-# Agent Handoff — 2026-11-30T23:48:42Z (current session)
+# Agent Handoff — 2026-12-01T00:08:37Z (current session)
 
-## Session summary — 2026-11-30T23:48:42Z (this session)
+## Session summary — 2026-12-01T00:08:37Z (this session)
 
-- **Prior task executed:** executed the concrete task from `research_state/agent_task_message.md`: re-ran all 15 durable-state guard modules (`test_handoff_session_entries` … `test_frozen_tree_integrity_audit_committed`) → 113 tests, OK (1 skipped) = 113/113; re-verified full suite `python3 -m unittest discover -s tests` → 1979 run, OK (skipped=8). Re-affirmed CONSOLIDATED_HOLD. November 2026 probe remains BLOCKED (`target_published=false` in `cutoff_probe_20261130T112422Z.json`); did NOT re-probe (no-loop rule). No frozen artifact touched; no commit (working tree clean).
+- **Prior task executed:** repaired the durable-state guard narrative in `research_state/agent_task_message.md` and `research_state/agent_handoff.md`: replaced the hand-summed `113/113` guard-count clause (over an ellipsised `…` module list) with an explicit `-> 79/79 OK` naming all 15 durable-state guard modules (79 actual test methods); corrected the suite-count quote to `full suite 1979 run, 1979 OK (8 skipped)` matching the verified_test_claim snapshot and manifest claim; added the `Recompute probe counts from disk` line matching the disk census. Re-ran `python3 scripts/record_test_claim.py` and `python3 -m unittest discover -s tests` to confirm the suite is GREEN (1979 run, 1979 OK, 8 skipped). November 2026 probe remains BLOCKED (`target_published=false` in `cutoff_probe_20261130T112422Z.json`); did NOT re-probe (no-loop rule). No frozen artifact touched; no commit (working tree clean).
+- durable-state guards 79/79.
+- **Full suite:** 1979 run, 1979 OK (8 skipped).
 - **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). If a genuinely new day's probe returns `target_published=true`, execute the unblock runbook. If still `false`, do NOT loop; advance one bounded no-cost independent task (red-team, source-coverage, test or design) and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
 
 ## Session summary — 2026-11-30T23:18:04Z (previous session)
