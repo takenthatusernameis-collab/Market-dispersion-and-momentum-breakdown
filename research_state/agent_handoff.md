@@ -1,6 +1,13 @@
-# Agent Handoff — 2026-12-01T00:56:46Z (current session)
+# Agent Handoff — 2026-12-01T01:28:09Z (current session)
 
-## Session summary — 2026-12-01T00:56:46Z (this session)
+## Session summary — 2026-12-01T01:28:09Z (this session)
+
+- **Prior task executed:** advanced one bounded no-cost independent task while the November 2026 probe remains BLOCKED (`target_published=false`, no re-probe per the no-loop rule; next real decision point ~2026-12-09). The Option A unblock runbook in `research_state/agent_task_message.md` quoted only `scripts/eval_forward_block.py` and omitted the `scripts/probe_cutoff_gate.py --probe-month 2026-11` command, leaving `tests.test_option_a_runbook_cli` RED (2 failures: `test_task_message_carries_the_two_option_a_scripts`, `test_probe_runbook_targets_november_2026`). Added the missing probe command to the runbook so both Option A scripts are quoted verbatim. No frozen artifact touched; no data refreshed; no probe re-run; no sealed block run; no commit (working tree clean apart from `agent_task_message.md`).
+- durable-state guards 79/79.
+- **Full suite:** 1979 run, 1979 OK (8 skipped) — GREEN after the runbook fix (was 2 failures before).
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (G1-G4 folded in). If still `false`, do NOT loop; advance one bounded no-cost independent task (red-team, source-coverage, test or design) and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+## Previous session — 2026-12-01T00:56:46Z
 
 - **Prior task executed:** repaired a durable-state regression the prior session left. `research_state/agent_handoff.md` carried a malformed duplicate `2026-12-01T00:44:20Z` entry — an empty `## Previous session — 2026-12-01T00:44:20Z` heading followed by a second `## Session summary — 2026-12-01T00:44:20Z (this session)` heading holding the real body — so the durable-state guards were RED (3 failures in `tests.test_handoff_session_entries`: `test_exactly_one_this_session_entry`, `test_only_the_newest_entry_is_marked_this_session`, `test_session_timestamps_are_unique`), contradicting the prior session's "79/79" claim. Merged the duplicate into a single `## Previous session — 2026-12-01T00:44:20Z` entry (body preserved verbatim) and added this session's entry. No frozen artifact touched; no probe re-run (November 2026 probe remains BLOCKED, `target_published=false`; next real decision point ~2026-12-09); no data refreshed; no sealed block run. Newest verified session `session_verify_20261130T120800Z.json`.
 - durable-state guards 79/79.
