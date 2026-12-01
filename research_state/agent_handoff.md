@@ -1,6 +1,13 @@
-# Agent Handoff — 2026-12-01T00:53:24Z (current session)
+# Agent Handoff — 2026-12-01T00:56:46Z (current session)
 
-## Session summary — 2026-12-01T00:53:24Z (this session)
+## Session summary — 2026-12-01T00:56:46Z (this session)
+
+- **Prior task executed:** repaired a durable-state regression the prior session left. `research_state/agent_handoff.md` carried a malformed duplicate `2026-12-01T00:44:20Z` entry — an empty `## Previous session — 2026-12-01T00:44:20Z` heading followed by a second `## Session summary — 2026-12-01T00:44:20Z (this session)` heading holding the real body — so the durable-state guards were RED (3 failures in `tests.test_handoff_session_entries`: `test_exactly_one_this_session_entry`, `test_only_the_newest_entry_is_marked_this_session`, `test_session_timestamps_are_unique`), contradicting the prior session's "79/79" claim. Merged the duplicate into a single `## Previous session — 2026-12-01T00:44:20Z` entry (body preserved verbatim) and added this session's entry. No frozen artifact touched; no probe re-run (November 2026 probe remains BLOCKED, `target_published=false`; next real decision point ~2026-12-09); no data refreshed; no sealed block run. Newest verified session `session_verify_20261130T120800Z.json`.
+- durable-state guards 79/79.
+- **Full suite:** 1979 run, 1979 OK (8 skipped).
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (now including G1-G4). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+## Previous session — 2026-12-01T00:53:24Z
 
 - **Prior task executed:** completed the prior agent's task by folding red-team gaps G1-G4 into the "When November 2026 UNBLOCKED" runbook in `research_state/agent_task_message.md` (G1 look-number discipline, G2 panel-observation-date cutoff, G3 git-blob hash verify, G4 caller-filled Holm field). No frozen artifact touched; no probe re-run; November 2026 probe remains BLOCKED (`target_published=false`); H10 cutoff gate remains UNBLOCKED via published 2026-10 archive. Next real decision point ~2026-12-09.
 - durable-state guards 79/79.
@@ -8,8 +15,6 @@
 - **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (now including G1-G4). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
 
 ## Previous session — 2026-12-01T00:44:20Z
-
-## Session summary — 2026-12-01T00:44:20Z (this session)
 
 - **Prior task executed:** verified the confirmatory H10 track remains in CONSOLIDATED_HOLD. Full suite GREEN: `python3 -m unittest discover -s tests` → 1979 run, 1979 OK, 8 skipped (283.2s). Durable-state guards 79/79 OK. November 2026 probe BLOCKED (`target_published=false` in `cutoff_probe_20261130T112422Z.json`); H10 cutoff gate UNBLOCKED via published 2026-10 archive. Frozen hashes byte-unchanged vs disk AND git blob (canonical `7234fc4e…`, h10_fresh `324ab1e6…`, grid_result_ledger `0184f2d3…`, grid v3 config `1ff4c1f2…`, frontier `6c3d4451…`). No frozen artifact touched; no commit (working tree clean). Next real decision point ~2026-12-09 (November 2026 Binance monthly archive publication).
 - durable-state guards 79/79.
