@@ -1,4 +1,13 @@
-# Agent Handoff — 2026-12-01T00:44:20Z (current session)
+# Agent Handoff — 2026-12-01T00:53:24Z (current session)
+
+## Session summary — 2026-12-01T00:53:24Z (this session)
+
+- **Prior task executed:** completed the prior agent's task by folding red-team gaps G1-G4 into the "When November 2026 UNBLOCKED" runbook in `research_state/agent_task_message.md` (G1 look-number discipline, G2 panel-observation-date cutoff, G3 git-blob hash verify, G4 caller-filled Holm field). No frozen artifact touched; no probe re-run; November 2026 probe remains BLOCKED (`target_published=false`); H10 cutoff gate remains UNBLOCKED via published 2026-10 archive. Next real decision point ~2026-12-09.
+- durable-state guards 79/79.
+- **Full suite:** not re-run this session (no code change; narrative-only edit). Prior verified: 1979 run, 1979 OK (8 skipped).
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (now including G1-G4). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+## Previous session — 2026-12-01T00:44:20Z
 
 ## Session summary — 2026-12-01T00:44:20Z (this session)
 
