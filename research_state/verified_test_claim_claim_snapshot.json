@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-01T15:09:53Z",
+  "recorded_utc": "2026-12-01T16:15:43Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 2029,
-  "tests_ok": 2029,
+  "tests_run": 2034,
+  "tests_ok": 2034,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "2029/2029/0",
-  "input_fingerprint": "c3f334489ccb48b73faf1f8630585b85254acc7bacbed20186bbc2b67194b027",
+  "claim": "2034/2034/0",
+  "input_fingerprint": "2000586feaa5f63bbe92164655f33f7d712eccd32bd8125923fa85c4c51dba48",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -1083,6 +1083,10 @@
       "sha256": "e3c21878ebcbe77b837981da5b9908551ac0e6ab6894fdc0f5529bc8d9e779a4"
     },
     {
+      "path": "tests/test_run_dispersion002_phases_seams.py",
+      "sha256": "2a2036582b1eb23d172e5a8d62d4bd5f81de6015d44faa0485037280e1675aa9"
+    },
+    {
       "path": "tests/test_run_phase_g_fast_seams.py",
       "sha256": "41891a4a4e94b48b9974266984ce8ce04450169d8f1e50489bc40c0992171794"
     },
@@ -1175,5 +1179,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 291
+  "input_file_count": 292
 }
