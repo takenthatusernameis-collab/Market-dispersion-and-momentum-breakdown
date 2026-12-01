@@ -1,6 +1,13 @@
-# Agent Handoff — 2026-12-01T01:28:09Z (current session)
+# Agent Handoff — 2026-12-01T01:41:00Z (current session)
 
-## Session summary — 2026-12-01T01:28:09Z (this session)
+## Session summary — 2026-12-01T01:41:00Z (this session)
+
+- **Prior task executed:** confirmed the prior agent's bounded task is complete: the Option A unblock runbook now quotes both `scripts/probe_cutoff_gate.py --probe-month 2026-11` and `scripts/eval_forward_block.py ... --output-dir .../forward_block_h10_fresh/` verbatim, and `tests.test_option_a_runbook_cli` is GREEN. Advanced one bounded no-cost independent task: a read-only source-coverage CLI-references audit verifying all four `python3 scripts/...` invocations quoted across `agent_handoff.md` and `agent_task_message.md` resolve to registered argparse flags and the fresh-block command seals to `forward_block_h10_fresh/` (never `forward_block/`); recorded `research_state/source_coverage_cli_references_audit_20261201T014100Z.md` (ALL OK, 4 spans). November 2026 probe remains BLOCKED (`target_published=false`, newest `cutoff_probe_20261130T112422Z.json`); did NOT re-probe (no-loop rule; today's probe was already run and removed in the 00:26:18Z session). No frozen artifact touched; no data refreshed; no fresh sealed block run; no commit (working tree clean apart from the two durable-state narratives + the new memo).
+- durable-state guards 79/79.
+- **Full suite:** 1979 run, 1979 OK (8 skipped) — GREEN.
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (fold in red-team gaps G1-G4). If still `false`, do NOT loop; advance one bounded no-cost independent task (red-team, source-coverage, test or design) and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+## Previous session — 2026-12-01T01:28:09Z
 
 - **Prior task executed:** advanced one bounded no-cost independent task while the November 2026 probe remains BLOCKED (`target_published=false`, no re-probe per the no-loop rule; next real decision point ~2026-12-09). The Option A unblock runbook in `research_state/agent_task_message.md` quoted only `scripts/eval_forward_block.py` and omitted the `scripts/probe_cutoff_gate.py --probe-month 2026-11` command, leaving `tests.test_option_a_runbook_cli` RED (2 failures: `test_task_message_carries_the_two_option_a_scripts`, `test_probe_runbook_targets_november_2026`). Added the missing probe command to the runbook so both Option A scripts are quoted verbatim. No frozen artifact touched; no data refreshed; no probe re-run; no sealed block run; no commit (working tree clean apart from `agent_task_message.md`).
 - durable-state guards 79/79.
