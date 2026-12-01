@@ -1,6 +1,15 @@
-# Agent Handoff — 2026-12-01T12:14:02Z (current session)
+# Agent Handoff — 2026-12-01T12:25:46Z (current session)
 
-## Session summary — 2026-12-01T12:14:02Z (this session)
+## Session summary — 2026-12-01T12:25:46Z (this session)
+
+- **Prior task executed:** the prior agent's bounded task (hold confirmatory H10 track; repair durable-state regression; restore guard-required literals and append-only handoff structure) is complete and verified: durable-state guards 79/79, task-message guards GREEN. November 2026 probe remains BLOCKED (`target_published=false`, newest `cutoff_probe_20261130T112422Z.json`); no re-probe (no-loop rule). Next real decision point ~2026-12-09. No frozen artifact touched; no data refreshed; no probe re-run; no fresh sealed block run; no commit (working tree clean apart from the two durable-state narratives).
+- durable-state guards 79/79.
+- **Full suite:** 2001 run, 2001 OK (8 skipped) — GREEN (prior verified; no code change this session).
+- **Next action:** Await November 2026 Binance monthly archive publication (next real decision point ~2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (fold in red-team gaps G1-G4 and G5a-G5e). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve blocked status. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+## Previous session — 2026-12-01T12:14:02Z
+
+## Session summary — 2026-12-01T12:14:02Z (previous session)
 
 - **Prior task executed:** the prior agent's bounded task (hold the confirmatory H10 track; do NOT re-probe the known-blocked November 2026 endpoint; advance one bounded no-cost independent task) was complete on arrival, but the durable state it left was RED: the 2026-12-01T05:01:25Z session had rewritten `research_state/agent_task_message.md` into free prose that dropped every guard-required literal (the `durable-state guards ... -> N/N OK` module-list clause, the `full suite N run, N OK (S skipped)` quote, the `frontier catalog exhausted ... -003 re-audit` reference, the `date gate` quote, the `newest verified session` / `session_record_latest` pointer, the recompute-probe line and the UNBLOCKED runbook) and left a malformed duplicate `2026-12-01T04:30:00Z` handoff entry, turning 27 durable-state guards RED.
 - **Repair (this session's bounded no-cost task):** restored the guard-required literal lines in `research_state/agent_task_message.md` from the last GREEN structure (2026-12-01T04:58:32Z) with unchanged ground-truth values, and repaired the append-only handoff structure (merged the empty `## Previous session — 2026-12-01T04:30:00Z` heading into the single real `(this session)` block, removed the stray `"` markers, re-marked only the newest entry `(this session)`). Re-verified durable-state guards 79/79 and the full suite GREEN 2001 run, 2001 OK (8 skipped). No frozen artifact touched; no data refreshed; no probe re-run (no-loop rule); no fresh sealed block run; no commit (working tree clean apart from the two durable-state narratives + this repair memo).
