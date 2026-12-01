@@ -1,5 +1,4 @@
-## Agent Task Message — 2026-12-01T15:38:32Z (next session)
-
+## Agent Task Message — 2026-12-01T16:02:01Z (next session)
 ## Initial task for next agent
 
 Hold the confirmatory H10 track. The H10 cutoff gate itself is UNBLOCKED — it was decided by the published 2026-10 archive; only the separate November 2026 probe is blocked. The hard date gate 2026-11-30 has been reached but the November 2026 Binance monthly archive is not yet published, so the probe stays BLOCKED (`target_published=false`, newest `cutoff_probe_20261130T112422Z.json`); do NOT re-probe (no-loop rule; the 2026-12-01 probe was already run and removed). The next real decision point is 2026-12-09.
