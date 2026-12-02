@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-01T17:20:59Z",
+  "recorded_utc": "2026-12-02T10:23:28Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 2034,
-  "tests_ok": 2034,
+  "tests_run": 2059,
+  "tests_ok": 2059,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "2034/2034/0",
-  "input_fingerprint": "2000586feaa5f63bbe92164655f33f7d712eccd32bd8125923fa85c4c51dba48",
+  "claim": "2059/2059/0",
+  "input_fingerprint": "77feb1a12568fec7ec9122cc0c3cb4c096ef1eb393662a28203b93f6c410ab5f",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -935,6 +935,10 @@
       "sha256": "196fa73c53bacfd3d033e21f0f8ea7cbe489db3146c3cbdd01156315924de8d0"
     },
     {
+      "path": "tests/test_panel_wave_b_normalization_seams.py",
+      "sha256": "b5d31e4179f127c3a77db9ad23826032b5fc7afd7102c7de777d9f47376d350c"
+    },
+    {
       "path": "tests/test_panel_wave_b_quality_audit.py",
       "sha256": "5842ad8378381e7e3be82284e51bdeec70a47601d69b1a15997bc790a2da65ca"
     },
@@ -1179,5 +1183,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 292
+  "input_file_count": 293
 }
