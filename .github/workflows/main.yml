@@ -1055,6 +1055,7 @@ jobs:
           consecutive_failures=0
           retry_count=0
           provider_pressure_streak=0
+          free_model_access_blocked=0
           project_progress=0
           session_has_committed_project_changes=0
           verified_remote_sha=""
@@ -1341,6 +1342,11 @@ jobs:
           text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
           target.write_text(text, encoding="utf-8")
           PYTHON
+              if grep -Eiq 'sign up for free to continue|sign up required to continue|no free model available|free model access denied' "$normalized_log"; then
+                free_model_access_blocked=1
+                echo "::warning::The configured free-model provider explicitly denied further free access; this activation will checkpoint once and stop spawning worker sessions."
+                break
+              fi
               if grep -Eiq 'Upstream idle timeout exceeded|upstream.{0,40}idle.{0,40}timeout|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|ENETUNREACH|EHOSTUNREACH|socket hang up|fetch failed|temporary failure in name resolution|gateway timeout|bad gateway|service unavailable|too many requests|rate[ _-]?limit|resource[_ -]?exhausted|temporarily unavailable|HTTP.{0,12}(429|500|502|503|504)|status.{0,12}(429|500|502|503|504)' "$normalized_log"; then
                 retry_count=$((retry_count + 1))
                 remaining=$((cutoff_epoch - $(date +%s)))
@@ -1423,6 +1429,12 @@ jobs:
               break
             fi
 
+            if (( free_model_access_blocked == 1 )); then
+              final_phase="provider-access-blocked"
+              final_detail="Kilo free-model access was explicitly denied; verified checkpoint preserved and no further sessions launched"
+              echo "::error::Kilo free-model access is unavailable in this repository activation. Preserved the current checkpoint and stopped retry amplification."
+              break
+            fi
             if (( $(date +%s) >= cutoff_epoch )); then
               final_phase="cutoff"
               final_detail="355-minute cutoff reached after a verified checkpoint"
