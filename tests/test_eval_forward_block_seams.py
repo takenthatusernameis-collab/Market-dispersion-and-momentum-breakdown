@@ -326,5 +326,70 @@ class MomentumCacheTests(unittest.TestCase):
         self.assertEqual(len(mom), 0)
 
 
+class DeriveDataCutoffTests(unittest.TestCase):
+    """Tests for derive_data_cutoff pure function (G2 data-cutoff discipline)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = _load()
+
+    def _make_px(self, data):
+        """Create px dict with date column as string YYYY-MM-DD."""
+        px = {}
+        for symbol, rows in data.items():
+            df = pd.DataFrame(rows)
+            if "date" not in df.columns:
+                df["date"] = pd.to_datetime(df["ts"], unit="ms", utc=True).dt.strftime("%Y-%m-%d")
+            px[symbol] = df
+        return px
+
+    def test_derives_latest_date_across_all_symbols(self):
+        # Multiple symbols with different date ranges
+        px = self._make_px({
+            "BTCUSDT": [{"ts": 1704067200000}, {"ts": 1704153600000}],  # 2024-01-01, 2024-01-02
+            "ETHUSDT": [{"ts": 1704067200000}, {"ts": 1704240000000}],  # 2024-01-01, 2024-01-03
+        })
+        result = self.mod.derive_data_cutoff(px)
+        self.assertEqual(result, "2024-01-03")
+
+    def test_ignores_symbols_without_date_column(self):
+        px = {
+            "BTCUSDT": pd.DataFrame({"close": [100.0], "ts": [1704067200000]}),
+            "ETHUSDT": pd.DataFrame({"date": ["2024-01-05"], "close": [2000.0]}),
+        }
+        result = self.mod.derive_data_cutoff(px)
+        self.assertEqual(result, "2024-01-05")
+
+    def test_returns_none_for_empty_px(self):
+        result = self.mod.derive_data_cutoff({})
+        self.assertIsNone(result)
+
+    def test_returns_none_when_no_valid_dates(self):
+        px = {"BTCUSDT": pd.DataFrame({"close": [100.0]})}  # no date column
+        result = self.mod.derive_data_cutoff(px)
+        self.assertIsNone(result)
+
+    def test_handles_string_dates_directly(self):
+        px = {
+            "BTCUSDT": pd.DataFrame({"date": ["2024-01-01", "2024-01-05"]}),
+            "ETHUSDT": pd.DataFrame({"date": ["2024-01-03"]}),
+        }
+        result = self.mod.derive_data_cutoff(px)
+        self.assertEqual(result, "2024-01-05")
+
+    def test_derived_cutoff_is_panel_observation_date(self):
+        # The derived cutoff should always be a date that exists in the panel index
+        px = self._make_px({
+            "BTCUSDT": [{"ts": 1704067200000}, {"ts": 1704153600000}],
+            "ETHUSDT": [{"ts": 1704067200000}],
+        })
+        result = self.mod.derive_data_cutoff(px)
+        # Result should be one of the dates in the input
+        all_dates = set()
+        for df in px.values():
+            all_dates.update(df["date"].tolist())
+        self.assertIn(result, all_dates)
+
+
 if __name__ == "__main__":
     unittest.main()
