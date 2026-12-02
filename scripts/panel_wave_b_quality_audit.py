@@ -324,8 +324,16 @@ def frozen_hashes():
     return detail
 
 
-def run_audit(panel_dir=PANEL_DIR, h53_audit_path=H53_AUDIT):
-    """Compute the audit body. Pure read of committed CSVs; no writes."""
+def run_audit(panel_dir=None, h53_audit_path=None):
+    """Compute the audit body. Pure read of committed CSVs; no writes.
+
+    ``panel_dir``/``h53_audit_path`` default to the module-level constants,
+    resolved at call time so tests can redirect them to a temp tree.
+    """
+    if panel_dir is None:
+        panel_dir = PANEL_DIR
+    if h53_audit_path is None:
+        h53_audit_path = H53_AUDIT
     h53 = _load_json(h53_audit_path)
     panels = []
     scope_problems = []
@@ -362,7 +370,7 @@ def run_audit(panel_dir=PANEL_DIR, h53_audit_path=H53_AUDIT):
     for p in panels:
         if p["kind"] != "klines":
             continue
-        rows, _ = read_csv_rows(Path(p["path"]))
+        rows, _ = read_csv_rows(Path(panel_dir) / panel_filename(p["symbol"], p["kind"]))
         kline_dates[p["asset"]] = {_utc_date(int(r["open_time"])) for r in rows}
     both = kline_dates.get("ark", set()) & kline_dates.get("astr", set())
     one_only = kline_dates.get("ark", set()) ^ kline_dates.get("astr", set())

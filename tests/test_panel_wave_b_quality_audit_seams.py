@@ -53,7 +53,7 @@ class PanelWaveBQualityAuditSeamTests(unittest.TestCase):
 
         # Create minimal frozen hash files
         dummy_content = json.dumps({"dummy": "data"})
-        dummy_hash = "4dff4ea340f0a823f15d3f4f01ab62eae0e5da579ccb851f8db9dfe84c58b2b3"  # sha256 of dummy_content
+        dummy_hash = "655e94392b06b9de7e881a5a0541aff70089f978e56fd22abbbd7c1fe07e0c75"  # sha256 of dummy_content
         for p in [
             self.module.CANONICAL_FORWARD_BLOCK,
             self.module.H10_FRESH_BLOCK,
@@ -71,51 +71,55 @@ class PanelWaveBQualityAuditSeamTests(unittest.TestCase):
             "grid_v3_config": dummy_hash,
         }
 
-        # Create a minimal H53 audit file
-        self.module.H53_AUDIT.parent.mkdir(parents=True, exist_ok=True)
-        self._write_h53_audit()
-
-        # Create minimal panel CSV files
+        # Create minimal panel CSV files first (clean, ending at PANEL_END_UTC).
         self.module.PANEL_DIR.mkdir(parents=True, exist_ok=True)
         self._write_panel_csvs()
+
+        # Create a minimal H53 audit file derived from the actual panel files.
+        self.module.H53_AUDIT.parent.mkdir(parents=True, exist_ok=True)
+        self._write_h53_audit()
 
     def tearDown(self):
         self.tmpdir.cleanup()
 
     def _write_h53_audit(self):
-        """Write a minimal valid H53 audit JSON."""
-        h53_audit = {
-            "panels": [
-                {"asset": "ark", "symbol": "ark", "kind": "klines", "path": "binance_klines_ark.csv", "sha256": "a" * 64, "n_rows": 10},
-                {"asset": "ark", "symbol": "ark", "kind": "funding", "path": "binance_funding_ark.csv", "sha256": "b" * 64, "n_rows": 10},
-                {"asset": "astr", "symbol": "astr", "kind": "klines", "path": "binance_klines_astr.csv", "sha256": "c" * 64, "n_rows": 10},
-                {"asset": "astr", "symbol": "astr", "kind": "funding", "path": "binance_funding_astr.csv", "sha256": "d" * 64, "n_rows": 10},
-            ]
-        }
-        self.module.H53_AUDIT.write_text(json.dumps(h53_audit))
+        """Write an H53 audit JSON whose sha256/n_rows match the temp panels."""
+        panels = []
+        for sym in ("ark", "astr"):
+            for kind in ("klines", "funding"):
+                p = self.module.PANEL_DIR / f"binance_{kind}_{sym}.csv"
+                rows, _ = self.module.read_csv_rows(p)
+                panels.append(
+                    {
+                        "asset": sym,
+                        "symbol": sym,
+                        "kind": kind,
+                        "path": p.name,
+                        "sha256": self.module._file_sha256(p),
+                        "n_rows": len(rows),
+                    }
+                )
+        self.module.H53_AUDIT.write_text(json.dumps({"panels": panels}))
 
     def _write_panel_csvs(self):
-        """Write minimal valid panel CSV files matching the H53 audit."""
-        # klines CSV header: open_time,open,high,low,close,volume
-        base_ts = int(datetime(2026, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
-        for i in range(10):
-            ts = base_ts + i * 86400000
-            for sym, sha in [("ark", "a" * 64), ("astr", "c" * 64)]:
-                path = self.module.PANEL_DIR / f"binance_klines_{sym}.csv"
-                if i == 0:
-                    path.write_text("open_time,open,high,low,close,volume\n")
-                with path.open("a") as f:
-                    f.write(f"{ts},100.0,105.0,95.0,102.0,1000.0\n")
+        """Write minimal clean panel CSV files ending at PANEL_END_UTC (2026-10-31)."""
+        # klines: 10 consecutive daily bars ending 2026-10-31 (no staleness).
+        kbase = int(datetime(2026, 10, 22, tzinfo=timezone.utc).timestamp() * 1000)
+        for sym in ("ark", "astr"):
+            path = self.module.PANEL_DIR / f"binance_klines_{sym}.csv"
+            path.write_text("open_time,open,high,low,close,volume\n")
+            with path.open("a") as f:
+                for i in range(10):
+                    f.write(f"{kbase + i * 86400000},100.0,105.0,95.0,102.0,1000.0\n")
 
-        # funding CSV header: calc_time,funding_interval_hours,last_funding_rate
-        for i in range(10):
-            ts = base_ts + i * 28800000  # 8-hour intervals
-            for sym, sha in [("ark", "b" * 64), ("astr", "d" * 64)]:
-                path = self.module.PANEL_DIR / f"binance_funding_{sym}.csv"
-                if i == 0:
-                    path.write_text("calc_time,funding_interval_hours,last_funding_rate\n")
-                with path.open("a") as f:
-                    f.write(f"{ts},8.0,0.0001\n")
+        # funding: 10 rows at 8h ending 2026-10-31 00:00 (no staleness).
+        fbase = int(datetime(2026, 10, 28, tzinfo=timezone.utc).timestamp() * 1000)
+        for sym in ("ark", "astr"):
+            path = self.module.PANEL_DIR / f"binance_funding_{sym}.csv"
+            path.write_text("calc_time,funding_interval_hours,last_funding_rate\n")
+            with path.open("a") as f:
+                for i in range(10):
+                    f.write(f"{fbase + i * 28800000},8.0,0.0001\n")
 
     # ---- Pure helper tests ----
 
@@ -142,15 +146,9 @@ class PanelWaveBQualityAuditSeamTests(unittest.TestCase):
         self.assertEqual(self.module._display_path(test_path), "subdir/file.txt")
 
     def test_display_path_absolute_outside(self):
-        # Outside the checkout - use a path that can't be relative to tmp
-        # Need to patch ROOT before the function uses it
-        original_root = self.module.ROOT
-        self.module.ROOT = Path("/different/root")
-        try:
-            test_path = Path("/different/root/subdir/file.txt")
-            self.assertEqual(self.module._display_path(test_path), "/different/root/subdir/file.txt")
-        finally:
-            self.module.ROOT = original_root
+        # A path outside the checkout (ROOT = self.tmp) is returned absolute.
+        test_path = Path("/different/root/subdir/file.txt")
+        self.assertEqual(self.module._display_path(test_path), "/different/root/subdir/file.txt")
 
     def test_utc_date(self):
         ms = int(datetime(2026, 5, 15, 12, 30, tzinfo=timezone.utc).timestamp() * 1000)
@@ -471,16 +469,17 @@ class PanelWaveBQualityAuditSeamTests(unittest.TestCase):
         self.assertTrue(any("row_count_mismatch" in p for p in audit["scope_problems"]))
 
     def test_run_audit_issues_found(self):
-        # Make a panel have issues (staleness > 3 days)
-        # We need to modify the klines to end earlier
-        base_ts = int(datetime(2026, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
-        # Rewrite ark klines to end at 2026-01-05 (26 days before PANEL_END_UTC = 2026-10-31)
+        # Make the ark klines panel stale (ends 2026-01-05, well before
+        # PANEL_END_UTC = 2026-10-31) while keeping 10 rows, then refresh the
+        # H53 audit so sha256/row-count still reconcile (isolating the issue).
+        base_ts = int(datetime(2025, 12, 27, tzinfo=timezone.utc).timestamp() * 1000)
         path = self.module.PANEL_DIR / "binance_klines_ark.csv"
         path.write_text("open_time,open,high,low,close,volume\n")
-        for i in range(5):
+        for i in range(10):
             ts = base_ts + i * 86400000
             with path.open("a") as f:
                 f.write(f"{ts},100.0,105.0,95.0,102.0,1000.0\n")
+        self._write_h53_audit()
         audit = self.module.run_audit()
         self.assertEqual(audit["verdict"], self.module.ISSUES_FOUND)
         # Check that the ark klines panel has the stale issue
@@ -512,10 +511,12 @@ class PanelWaveBQualityAuditSeamTests(unittest.TestCase):
         self.assertEqual(audit_data["audit_id"], self.module.AUDIT_ID)
 
     def test_main_execute_idempotent(self):
-        # Running twice should produce two different timestamped files
-        with patch("sys.argv", ["panel_wave_b_quality_audit.py", "--execute"]):
-            self.module.main()
-            self.module.main()
+        # Two runs with distinct computed_utc stamps produce two timestamped files.
+        stamps = ["2026-01-01T00:00:00Z", "2026-01-01T00:00:01Z"]
+        with patch.object(self.module, "_utc_now", side_effect=stamps):
+            with patch("sys.argv", ["panel_wave_b_quality_audit.py", "--execute"]):
+                self.module.main()
+                self.module.main()
         qa_files = list(self.module.QA_DIR.glob("panel_wave_b_quality_audit_*.json"))
         self.assertEqual(len(qa_files), 2)
 
