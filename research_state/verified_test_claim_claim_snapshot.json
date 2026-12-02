@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-02T14:24:15Z",
+  "recorded_utc": "2026-12-02T14:56:29Z",
   "suite_command": "python3 -m unittest discover -s tests",
   "suite_exit": 0,
-  "tests_run": 2189,
-  "tests_ok": 2189,
+  "tests_run": 2214,
+  "tests_ok": 2214,
   "tests_failures": 0,
   "tests_skipped": 8,
-  "claim": "2189/2189/0",
-  "input_fingerprint": "45ca50fbd5faa6263f49ecb5c4005ef84228a8463244b4b2ed2a319c5b20e67a",
+  "claim": "2214/2214/0",
+  "input_fingerprint": "c199693250e71ffbcb54a9e2b0793bd5429bffc7d9fb8f121067ba6969b66433",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -851,6 +851,10 @@
       "sha256": "19d285e414f6ad83cb95598edaf7821f3670578c2d6d13efed84bc912a97d012"
     },
     {
+      "path": "tests/test_integrity_audit_reference_consistency_seams.py",
+      "sha256": "3805829776c6230a610e5218d44f48380156c07f417b82f2ea809c8238e4ca16"
+    },
+    {
       "path": "tests/test_latest_probe_record_pinned.py",
       "sha256": "3af3c24e03b8b3229a920dbd4169f973ea596eacc6d840e014f4f325e923ee45"
     },
@@ -1199,5 +1203,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 297
+  "input_file_count": 298
 }
