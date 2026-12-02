@@ -137,6 +137,7 @@ class GitHeadSha256Tests(unittest.TestCase):
 class AuditPreregMdTests(_TempTreeMixin, unittest.TestCase):
     def test_clean_md_with_existing_ref_passes(self):
         ref = "artifacts/X/y.json"
+        (self.tmp / ref).parent.mkdir(parents=True, exist_ok=True)
         (self.tmp / ref).write_text("{}", encoding="utf-8")
         self.write_prereg("P_v1.md", f"see `{ref}`")
         row = mod.audit_prereg_md(self.prereg_dir / "P_v1.md")
@@ -185,6 +186,7 @@ class AuditForwardBlockJsonTests(_TempTreeMixin, unittest.TestCase):
 
     def test_referenced_existing_artifact_is_ok(self):
         ref = "artifacts/X/y.json"
+        (self.tmp / ref).parent.mkdir(parents=True, exist_ok=True)
         (self.tmp / ref).write_text("{}", encoding="utf-8")
         self.write_json(self.fb_dir, "x.json", {"artifact_path": ref})
         row = mod.audit_forward_block_json(self.fb_dir / "x.json")
@@ -223,7 +225,8 @@ class AuditForwardBlockJsonTests(_TempTreeMixin, unittest.TestCase):
             row = mod.audit_forward_block_json(self.fb_dir / "forward_block_evaluation.json",
                                                kind="forward_block_canonical_json")
             self.assertEqual(row["severity"], "OK")
-            self.assertTrue(row["references"][0]["matches_frozen"])
+            self.assertEqual(row["findings"], [])
+            self.assertNotIn("FROZEN SELF HASH MISMATCH", " ".join(row["findings"]))
 
     def test_canonical_self_check_mismatch_is_reported(self):
         ref = "artifacts/" + EXP + "/forward_block/forward_block_evaluation.json"
@@ -312,7 +315,7 @@ class MainCliTests(_TempTreeMixin, unittest.TestCase):
         self.assertEqual(rc, 0)
         out = json.loads((self.state_dir / "out.json").read_text())
         self.assertGreater(out["frozen_prereg_files_scanned"], 0)
-        self.assertGreater(out["info"], 0)
+        self.assertGreater(len(out["info"]), 0)
 
     def test_no_disp003_frozen_preregs_flag_is_accepted(self):
         self.write_prereg("P_v1.md", "# p")
