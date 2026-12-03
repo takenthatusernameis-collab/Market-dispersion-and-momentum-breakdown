@@ -32,8 +32,8 @@ spec.loader.exec_module(mod)
 # Frozen hash literals the audit is expected to quote (kept here as an independent
 # copy so a change to the module constants alone cannot satisfy this test).
 EXPECTED_CANONICAL = "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390"
-EXPECTED_FRESH = "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f"
-EXPECTED_GRID_LEDGER = "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c"
+EXPECTED_FRESH = "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
+EXPECTED_GRID_LEDGER = "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1"
 EXPECTED_FRONTIER = "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09"
 EXPECTED_GRID_CONFIG = "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176"
 

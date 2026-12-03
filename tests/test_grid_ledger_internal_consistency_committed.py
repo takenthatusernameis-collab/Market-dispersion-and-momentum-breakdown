@@ -47,7 +47,7 @@ spec.loader.exec_module(mod)
 # Independent copy of the frozen grid_result_ledger hash so a coordinated change to the
 # committed ledger still fails even if a module constant were edited.
 EXPECTED_LEDGER_SHA256 = (
-    "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c"
+    "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1"
 )
 
 

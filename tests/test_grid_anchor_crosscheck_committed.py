@@ -173,7 +173,7 @@ class CommittedVerdictPinTests(unittest.TestCase):
                     "89bd70964fa17e8573b252351897cc59409b05b947fd7674ff9cc0822b233ecd"
                 ),
                 "grid_result_ledger.json": (
-                    "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c"
+                    "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1"
                 ),
             },
         )

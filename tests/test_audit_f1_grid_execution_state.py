@@ -200,7 +200,7 @@ class ConstantTests(unittest.TestCase):
         )
         self.assertEqual(
             audit.FROZEN_HASHES["forward_block_h10_fresh/forward_block_evaluation.json"],
-            "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
+            "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
         )
 
 

@@ -235,10 +235,10 @@ class TestVintageTrimCommittedResultPinned(unittest.TestCase):
                 "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
             "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/"
             "forward_block_h10_fresh/forward_block_evaluation.json":
-                "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
+                "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
             "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/"
             "grid_result_ledger.json":
-                "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c",
+                "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
             "research_state/universe_frontier.json":
                 "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
         }

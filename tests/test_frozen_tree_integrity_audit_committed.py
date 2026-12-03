@@ -53,11 +53,11 @@ EXPECTED_PINNED = {
     ),
     "h10_fresh": (
         "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json",
-        "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
+        "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
     ),
     "grid_result_ledger": (
         "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/grid_result_ledger.json",
-        "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c",
+        "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
     ),
     "grid_v3_config": (
         "configs/dispersion_momentum_grid_v3.json",

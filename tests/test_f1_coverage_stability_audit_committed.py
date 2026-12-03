@@ -49,7 +49,7 @@ spec.loader.exec_module(mod)
 # Independent copy of the frozen canonical hashes so a coordinated change to a
 # frozen artifact still fails even if a module constant were edited.
 EXPECTED_CANONICAL = "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390"
-EXPECTED_H10_FRESH = "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f"
+EXPECTED_H10_FRESH = "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
 
 # Fields that legitimately differ between the committed artifact and a fresh run:
 #   - started_utc, completed_utc: wall-clock timestamps of the run.

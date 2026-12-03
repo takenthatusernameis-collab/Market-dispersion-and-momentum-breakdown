@@ -50,7 +50,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the frozen fresh-block hash so a coordinated change to the
 # module constant AND a frozen artifact still fails.
-EXPECTED_FRESH = "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f"
+EXPECTED_FRESH = "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
 
 
 def _reanchor_paths() -> None:

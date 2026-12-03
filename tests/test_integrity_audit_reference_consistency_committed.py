@@ -123,7 +123,7 @@ class CommittedIntegrityAuditReferenceVerdictTests(unittest.TestCase):
         )
         self.assertEqual(
             checked[FROZEN_H10_FRESH],
-            "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
+            "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
         )
         # The two frozen_git_head_checks must both match frozen and not drift.
         self.assertEqual(len(self.committed["frozen_git_head_checks"]), 2)

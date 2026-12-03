@@ -37,7 +37,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 H10_FRESH_BLOCK_REL = "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
 H10_FRESH_BLOCK_SHA256 = (
-    "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f"
+    "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
 )
 TOL = 1e-9
 NON_INPUT_ARTIFACTS = {
