@@ -106,8 +106,8 @@ def recompute_h10_fresh(canonical: dict) -> dict:
     window_days = efb.ANCHOR_PARAMS["dispersion_window_days"]
 
     idx = px_wide.index
-    # H10 fresh block uses data_cutoff_utc = 2026-10-31T00:00:00Z
-    cutoff_ts = pd.Timestamp("2026-10-31", tz="UTC")
+    # H10 fresh block uses the block's declared data_cutoff_utc.
+    cutoff_ts = pd.Timestamp(canonical.get("data_cutoff_utc", "2026-10-31T00:00:00Z"), tz="UTC")
     cutoff_loc = idx.get_loc(cutoff_ts)
     last_allowed_loc = cutoff_loc - horizon
     last_allowed_str = idx[last_allowed_loc].strftime("%Y-%m-%d")

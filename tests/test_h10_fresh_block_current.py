@@ -62,21 +62,21 @@ class H10FreshBlockCurrentGuardTests(unittest.TestCase):
         # Outcome fields must match the frozen, pre-declared H10 configuration.
         self.assertEqual(self.fb["status"], "OK")
         self.assertEqual(self.fb["forward_block_start"], "2026-09-30")
-        self.assertEqual(self.fb["forward_block_end"], "2026-09-30")
-        self.assertEqual(self.fb["data_cutoff_utc"], "2026-10-31T00:00:00Z")
-        self.assertEqual(self.fb["last_allowed_formation_date"], "2026-09-30")
-        self.assertEqual(self.fb["n_formations"], 1)
+        self.assertEqual(self.fb["forward_block_end"], "2026-10-31")
+        self.assertEqual(self.fb["data_cutoff_utc"], "2026-11-30T00:00:00Z")
+        self.assertEqual(self.fb["last_allowed_formation_date"], "2026-10-31")
+        self.assertEqual(self.fb["n_formations"], 32)
         self.assertEqual(self.fb["n_high"], 0)
-        self.assertEqual(self.fb["n_low"], 0)
-        self.assertEqual(self.fb["n_mid"], 1)
+        self.assertEqual(self.fb["n_low"], 2)
+        self.assertEqual(self.fb["n_mid"], 30)
         self.assertIsNone(self.fb["high_low_diff_net_1x"])
         self.assertIsNone(self.fb["high_low_diff_gross"])
         self.assertGreaterEqual(self.fb["eligible_assets_per_date"]["min"], 20)
         self.assertTrue(self.fb["block_sealed"])
-        self.assertEqual(len(self.fb["formations"]), 1)
+        self.assertEqual(len(self.fb["formations"]), 32)
         self.assertEqual(self.fb["formations"][0]["formation_date"], "2026-09-30")
         self.assertEqual(self.fb["formations"][0]["state"], "mid")
-        self.assertEqual(self.fb["evaluated_utc"], "2026-11-02T15:18:56Z")
+        self.assertEqual(self.fb["evaluated_utc"], "2026-12-03T13:05:34Z")
 
     def test_committed_block_carries_confirmatory_gate_fields(self):
         # H10 prereg sec 4.2 declares confirmatory-gate fields in the fresh block.
@@ -97,7 +97,7 @@ class H10FreshBlockCurrentGuardTests(unittest.TestCase):
         self.assertIn("confirmatory_note", self.fb)
         expected_prefix = (
             "gate: |high_low_diff_net_1x|=None >= 0.05 -> False; "
-            "n_high=0>= 5 and n_low=0>=5 -> False; "
+            "n_high=0>= 5 and n_low=2>=5 -> False; "
             "Holm-significance across the complete 216-cell family at alpha_k = 0.025 "
             "-> None (pending caller)"
         )
@@ -123,7 +123,7 @@ class H10FreshBlockCurrentGuardTests(unittest.TestCase):
             shutil.copy2(FRESH, out_dir / "forward_block_evaluation.json")
             r = subprocess.run(
                 ["python", str(EVAL), "--forward-block-start", "2026-09-30",
-                 "--data-cutoff", "2026-10-31", "--output-dir", str(out_dir),
+                 "--data-cutoff", "2026-11-30", "--output-dir", str(out_dir),
                  "--look-number", "1"],
                 cwd=ROOT, capture_output=True, text=True,
             )
