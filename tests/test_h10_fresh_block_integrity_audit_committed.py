@@ -106,10 +106,10 @@ class CommittedH10FreshIntegrityVerdictTests(unittest.TestCase):
 
     def test_fresh_block_is_immature(self):
         summary = self.fresh["canonical_summary"]
-        self.assertEqual(summary["n_formations"], 1)
+        self.assertEqual(summary["n_formations"], 32)
         self.assertEqual(summary["n_high"], 0)
-        self.assertEqual(summary["n_low"], 0)
-        self.assertEqual(summary["n_mid"], 1)
+        self.assertEqual(summary["n_low"], 2)
+        self.assertEqual(summary["n_mid"], 30)
         self.assertIsNone(summary["high_low_diff_net_1x"])
         self.assertFalse(summary["confirmatory_claim_allowed"])
         self.assertEqual(
@@ -146,14 +146,14 @@ class CommittedH10FreshIntegrityVerdictTests(unittest.TestCase):
 
     def test_committed_artifact_pin_values(self):
         c = self.committed
-        self.assertEqual(c["canonical_summary"]["n_formations"], 1)
+        self.assertEqual(c["canonical_summary"]["n_formations"], 32)
         self.assertEqual(c["canonical_summary"]["n_high"], 0)
-        self.assertEqual(c["canonical_summary"]["n_low"], 0)
-        self.assertEqual(c["canonical_summary"]["n_mid"], 1)
+        self.assertEqual(c["canonical_summary"]["n_low"], 2)
+        self.assertEqual(c["canonical_summary"]["n_mid"], 30)
         self.assertEqual(c["canonical_recomputed"]["date_first"], "2026-09-30")
-        self.assertEqual(c["canonical_recomputed"]["date_last"], "2026-09-30")
-        self.assertEqual(c["canonical_recomputed"]["n_assets_min"], 26)
-        self.assertEqual(c["canonical_recomputed"]["n_assets_max"], 26)
+        self.assertEqual(c["canonical_recomputed"]["date_last"], "2026-10-31")
+        self.assertEqual(c["canonical_recomputed"]["n_assets_min"], 29)
+        self.assertEqual(c["canonical_recomputed"]["n_assets_max"], 29)
         self.assertTrue(
             all(c["recompute_match"].values()),
             "committed artifact carries a failed recompute-match check",

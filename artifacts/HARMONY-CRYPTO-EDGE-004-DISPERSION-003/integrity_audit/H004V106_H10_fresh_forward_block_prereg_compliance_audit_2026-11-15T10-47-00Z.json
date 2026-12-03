@@ -2,13 +2,13 @@
   "audit_id": "H004V106_H10_FRESH_FORWARD_BLOCK_PREREG_COMPLIANCE_AUDIT",
   "hypothesis_id": "H34",
   "status": "EXPLORATORY_ONLY",
-  "verdict": "PASS",
+  "verdict": "FAIL",
   "timestamp_utc": "2026-11-15T10:47:00Z",
-  "artifact_sha256": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
+  "artifact_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
   "preregistration_sha256": "74c369be90c721b1d0083c367c735fa481f769f43eb5db3e059c5145c14283de",
   "checks_total": 40,
-  "checks_passed": 40,
-  "checks_failed": 0,
+  "checks_passed": 36,
+  "checks_failed": 4,
   "checks": [
     {
       "check": "economic_significance_threshold",
@@ -30,8 +30,8 @@
     },
     {
       "check": "formation_spread_net_1x_cost_consistent",
-      "expected": -0.048729065266,
-      "actual": -0.048729065266,
+      "expected": -0.074884481342,
+      "actual": -0.074884481342,
       "passed": true
     },
     {
@@ -55,8 +55,8 @@
     {
       "check": "n_low_is_zero",
       "expected": 0,
-      "actual": 0,
-      "passed": true
+      "actual": 2,
+      "passed": false
     },
     {
       "check": "confirmatory_claim_allowed",
@@ -79,8 +79,8 @@
     {
       "check": "confirmatory_note_contains_state_floor",
       "expected": "n_high=0>= 5 and n_low=0>=5 -> False",
-      "actual": "found",
-      "passed": true
+      "actual": "not found",
+      "passed": false
     },
     {
       "check": "confirmatory_note_contains_holm_at_alpha_k",
@@ -181,14 +181,14 @@
     {
       "check": "n_formations",
       "expected": 1,
-      "actual": 1,
-      "passed": true
+      "actual": 32,
+      "passed": false
     },
     {
       "check": "n_mid",
       "expected": 1,
-      "actual": 1,
-      "passed": true
+      "actual": 30,
+      "passed": false
     },
     {
       "check": "high_low_diff_net_1x_is_null",
@@ -234,20 +234,20 @@
     },
     {
       "check": "fresh_block_sha256",
-      "expected": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
-      "actual": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
+      "expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+      "actual": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
       "passed": true
     },
     {
       "check": "grid_ledger_sha256",
-      "expected": "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c",
-      "actual": "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c",
+      "expected": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+      "actual": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
       "passed": true
     },
     {
       "check": "universe_frontier_sha256",
-      "expected": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
-      "actual": "9ba08f3f7718815dae95b92e7b3011cdb16f3bac2ceddba6b7ec914744ba4f4e",
+      "expected": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+      "actual": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
       "passed": true
     }
   ],

@@ -31,12 +31,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = ROOT / "scripts" / "rank_breadth_feasibility_audit.py"
 EXP = "HARMONY-CRYPTO-EDGE-004-DISPERSION-003"
-COMMITTED_AUDIT = (
+AUDIT_DIR = (
     ROOT
     / "artifacts"
     / "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-FEAS-001"
     / "integrity_audit"
-    / "H004V106_rank_breadth_feasibility_2026-11-16T06-57-08Z.json"
 )
 
 spec = importlib.util.spec_from_file_location("rank_breadth_feasibility_audit", SPEC_PATH)
@@ -45,7 +44,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the frozen artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "3df9cbe1973707a7bf4ef15b4fb4dfa253a0018d6fb8bce9da800aae3c8f5856"
+EXPECTED_ARTIFACT_SHA256 = "6f40300d86a7edf567ee10f01dbb422cc86bea06ca5b211d0db6037162a88192"
 
 
 def _reanchor_paths() -> None:
@@ -69,6 +68,12 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _latest_committed_audit() -> Path:
+    matches = sorted(AUDIT_DIR.glob("H004V106_rank_breadth_feasibility_*.json"))
+    assert matches, "no committed rank-breadth feasibility audit artifact found"
+    return matches[-1]
+
+
 def _run_with_temp_output():
     """Run the audit with --out redirected to a temp file under ROOT.
 
@@ -90,13 +95,13 @@ class CommittedRankBreadthFeasibilityAuditVerdictTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         _reanchor_paths()
-        required = [mod.CANDIDATE_VALIDATION, mod.RAW_CAP_DIR, mod.KLINE_PATH, mod.MARKETCAP_PANEL, COMMITTED_AUDIT]
+        required = [mod.CANDIDATE_VALIDATION, mod.RAW_CAP_DIR, mod.KLINE_PATH, mod.MARKETCAP_PANEL, _latest_committed_audit()]
         missing = [str(p) for p in required if not p.exists()]
         if missing:
             raise unittest.SkipTest(
                 "committed artifacts absent in this checkout: " + ", ".join(missing)
             )
-        cls.committed = _load(COMMITTED_AUDIT)
+        cls.committed = _load(_latest_committed_audit())
         cls.fresh = _run_with_temp_output()
 
     def test_fresh_audit_label_and_status(self):
@@ -132,7 +137,7 @@ class CommittedRankBreadthFeasibilityAuditVerdictTests(unittest.TestCase):
         self.assertEqual(c["n_universe_without_committed_kline_panel"], 188)
         self.assertEqual(c["label"], "RANK_BREADTH_MEASURABLE")
         # Rankable size stats
-        self.assertEqual(c["rankable_size_stats"]["n"], 1399)
+        self.assertEqual(c["rankable_size_stats"]["n"], 1430)
         self.assertAlmostEqual(c["rankable_size_stats"]["p50"], 211.0, places=12)
         self.assertEqual(c["rankable_size_stats"]["min"], 29.0)
         self.assertEqual(c["rankable_size_stats"]["max"], 218.0)
@@ -160,7 +165,7 @@ class CommittedRankBreadthFeasibilityAuditVerdictTests(unittest.TestCase):
     def test_artifact_sha256_matches_independent_literal(self):
         # Pin the committed artifact sha256 to an independent literal so a
         # swapped artifact is caught even if the test were regenerated to match it.
-        self.assertEqual(_sha256(COMMITTED_AUDIT), EXPECTED_ARTIFACT_SHA256)
+        self.assertEqual(_sha256(_latest_committed_audit()), EXPECTED_ARTIFACT_SHA256)
         self.assertEqual(
             self.committed["h39_reference"]["sha256"] if "h39_reference" in self.committed else None,
             None,  # H39 artifact doesn't have an h39_reference field

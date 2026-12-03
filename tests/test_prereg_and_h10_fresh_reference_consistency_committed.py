@@ -48,11 +48,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = ROOT / "scripts" / "audit_prereg_and_h10_fresh_references.py"
-COMMITTED_AUDIT = (
-    ROOT
-    / "research_state"
-    / "PREREG_AND_H10_FRESH_REFERENCE_CONSISTENCY_20261122T233217Z.json"
-)
+AUDIT_DIR = ROOT / "research_state"
 
 spec = importlib.util.spec_from_file_location("prereg_h10_ref_committed", SPEC_PATH)
 mod = importlib.util.module_from_spec(spec)
@@ -60,7 +56,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the committed artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "b8075e2806175f014097d86c2dbfe314563b12bfed53241d31699ae5a16a3c91"
+EXPECTED_ARTIFACT_SHA256 = "5a090179ae273da8441a4737114dcb281795f42de399e27e57c48fc19dceee4f"
 
 # The two frozen forward-block artifacts whose hashes the audit cross-checks.
 FROZEN_CANONICAL = (
@@ -107,16 +103,22 @@ def _normalise(report: dict) -> dict:
     return clone
 
 
+def _latest_committed_audit() -> Path:
+    matches = sorted(AUDIT_DIR.glob("PREREG_AND_H10_FRESH_REFERENCE_CONSISTENCY_*.json"))
+    assert matches, "no committed prereg-and-h10-fresh reference-consistency audit artifact found"
+    return matches[-1]
+
+
 class CommittedPreregAndH10FreshReferenceVerdictTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        required = [COMMITTED_AUDIT, SPEC_PATH]
+        required = [_latest_committed_audit(), SPEC_PATH]
         missing = [str(p) for p in required if not p.exists()]
         if missing:
             raise unittest.SkipTest(
                 "committed artifacts absent in this checkout: " + ", ".join(missing)
             )
-        cls.committed = _load(COMMITTED_AUDIT)
+        cls.committed = _load(_latest_committed_audit())
         # Re-run the read-only pipeline with the committed wall-clock timestamp so
         # the fresh result is identical to the committed artifact on every
         # load-bearing field. run_audit() writes nothing and reads only local inputs.

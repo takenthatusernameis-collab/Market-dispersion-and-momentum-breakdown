@@ -29,12 +29,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = ROOT / "scripts" / "pointintime_eligibility_audit.py"
-COMMITTED_AUDIT = (
+AUDIT_DIR = (
     ROOT
     / "artifacts"
     / "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-POINTINTIME-ELIG-001"
     / "integrity_audit"
-    / "H004V106_pointintime_eligibility_2026-11-22T04-55-46Z.json"
 )
 
 spec = importlib.util.spec_from_file_location("pit_elig_committed", SPEC_PATH)
@@ -56,16 +55,22 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def _latest_committed_audit() -> Path:
+    matches = sorted(AUDIT_DIR.glob("H004V106_pointintime_eligibility_*.json"))
+    assert matches, "no committed point-in-time eligibility audit artifact found"
+    return matches[-1]
+
+
 class CommittedPointInTimeEligibilityAuditVerdictTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        required = [mod.MARKETCAP_PANEL, COMMITTED_AUDIT]
+        required = [mod.MARKETCAP_PANEL, _latest_committed_audit()]
         missing = [str(p) for p in required if not p.exists()]
         if missing:
             raise unittest.SkipTest(
                 "committed artifacts absent in this checkout: " + ", ".join(missing)
             )
-        cls.committed = _load(COMMITTED_AUDIT)
+        cls.committed = _load(_latest_committed_audit())
         cls.fresh = mod.build_audit()
 
     def test_fresh_audit_label_and_status(self):

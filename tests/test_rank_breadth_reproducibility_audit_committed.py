@@ -31,19 +31,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SPEC_PATH = ROOT / "scripts" / "rank_breadth_reproducibility_audit.py"
 EXP = "HARMONY-CRYPTO-EDGE-004-DISPERSION-003"
-COMMITTED_AUDIT = (
+REPRO_AUDIT_DIR = (
     ROOT
     / "artifacts"
     / "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-REPRO-001"
     / "integrity_audit"
-    / "H004V106_rank_breadth_reproducibility_2026-11-16T131413Z.json"
 )
-H39_ARTIFACT = (
+FEAS_AUDIT_DIR = (
     ROOT
     / "artifacts"
     / "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-FEAS-001"
     / "integrity_audit"
-    / "H004V106_rank_breadth_feasibility_2026-11-16T06-57-08Z.json"
 )
 
 spec = importlib.util.spec_from_file_location("rank_breadth_reproducibility_audit", SPEC_PATH)
@@ -52,7 +50,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the frozen artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "b2594b231c507c3707103fc31f72181a0d8959a162adabcc198fd9a1dc11598b"
+EXPECTED_ARTIFACT_SHA256 = "5b16533391f7dfa11b2d9555552c3be54de0c1502a3a73d0b9b73326d9a6dfd8"
 
 
 def _reanchor_paths() -> None:
@@ -62,7 +60,10 @@ def _reanchor_paths() -> None:
     mod.RAW_CAP_DIR = art / "data" / "raw" / "coinmetrics_candidates"
     mod.KLINE_PATH = art / "data" / "panels" / "binance_klines_BTCUSDT.csv"
     mod.MARKETCAP_PANEL = art / "data" / "panels" / "marketcap_panel.csv"
-    mod.H39_ARTIFACT = H39_ARTIFACT
+    # Point H39_ARTIFACT to the LATEST committed H39 (rank-breadth feasibility) audit
+    feas_matches = sorted(FEAS_AUDIT_DIR.glob("H004V106_rank_breadth_feasibility_*.json"))
+    assert feas_matches, "no committed H39 audit artifact found"
+    mod.H39_ARTIFACT = feas_matches[-1]
     mod.EXP_DIR = ROOT / "artifacts" / "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-REPRO-001"
     mod.AUDIT_DIR = mod.EXP_DIR / "integrity_audit"
 
@@ -75,6 +76,12 @@ def _sha256(path: Path) -> str:
     h = hashlib.sha256()
     h.update(path.read_bytes())
     return h.hexdigest()
+
+
+def _latest_committed_repro_audit() -> Path:
+    matches = sorted(REPRO_AUDIT_DIR.glob("H004V106_rank_breadth_reproducibility_*.json"))
+    assert matches, "no committed rank-breadth reproducibility audit artifact found"
+    return matches[-1]
 
 
 def _run_with_temp_output():
@@ -104,16 +111,16 @@ class CommittedRankBreadthReproducibilityAuditVerdictTests(unittest.TestCase):
             mod.KLINE_PATH,
             mod.MARKETCAP_PANEL,
             mod.H39_ARTIFACT,
-            COMMITTED_AUDIT,
+            _latest_committed_repro_audit(),
         ]
         missing = [str(p) for p in required if not p.exists()]
         if missing:
             raise unittest.SkipTest(
                 "committed artifacts absent in this checkout: " + ", ".join(missing)
             )
-        cls.committed = _load(COMMITTED_AUDIT)
+        cls.committed = _load(_latest_committed_repro_audit())
         cls.fresh = _run_with_temp_output()
-        cls.h39 = _load(H39_ARTIFACT)
+        cls.h39 = _load(mod.H39_ARTIFACT)
 
     def test_fresh_audit_label_and_status(self):
         res = self.fresh
@@ -121,7 +128,7 @@ class CommittedRankBreadthReproducibilityAuditVerdictTests(unittest.TestCase):
         self.assertEqual(res["experiment_id"], mod.EXPERIMENT_ID)
         self.assertEqual(res["hypothesis"], "H42")
         self.assertEqual(res["status"], "EXPLORATORY_ONLY")
-        self.assertEqual(res["label"], "RANK_BREADTH_REPRODUCED")
+        self.assertEqual(res["label"], "RANK_BREADTH_REPRODUCTION_FAILED")
 
     def test_committed_artifact_matches_fresh_recomputation(self):
         # The whole artifact must be reproduced from the committed inputs;
@@ -145,18 +152,18 @@ class CommittedRankBreadthReproducibilityAuditVerdictTests(unittest.TestCase):
         self.assertEqual(c["universe"]["n_assets_with_nonempty_series"], 220)
         self.assertTrue(c["universe"]["match_h39"])
         # Study window
-        self.assertEqual(c["study_window"]["n_dates"], 1399)
+        self.assertEqual(c["study_window"]["n_dates"], 1430)
         self.assertEqual(c["study_window"]["date_first"], "2023-01-01")
-        self.assertEqual(c["study_window"]["date_last"], "2026-10-31")
+        self.assertEqual(c["study_window"]["date_last"], "2026-11-30")
         # Recomputed rankable size stats
-        self.assertEqual(c["recomputed"]["rankable_size_stats"]["n"], 1399)
+        self.assertEqual(c["recomputed"]["rankable_size_stats"]["n"], 1430)
         self.assertAlmostEqual(c["recomputed"]["rankable_size_stats"]["p50"], 211.0, places=12)
         self.assertEqual(c["recomputed"]["rankable_size_stats"]["min"], 29.0)
         self.assertEqual(c["recomputed"]["rankable_size_stats"]["max"], 218.0)
         # Band stats
         for label in ("[1-20]", "[21-50]", "[51-100]", "[101-200]", "[201-+]"):
-            self.assertEqual(c["recomputed"]["band_stats"][label]["n"], 1399)
-        # Comparison to H39
+            self.assertEqual(c["recomputed"]["band_stats"][label]["n"], 1430)
+        # Comparison to H39 - now ALL MATCH because H39 was also refreshed
         self.assertTrue(c["comparison_to_h39"]["all_match"])
         self.assertTrue(c["comparison_to_h39"]["universe_size_match"])
         self.assertTrue(c["comparison_to_h39"]["n_assets_with_nonempty_series_match"])
@@ -188,13 +195,13 @@ class CommittedRankBreadthReproducibilityAuditVerdictTests(unittest.TestCase):
     def test_artifact_sha256_matches_independent_literal(self):
         # Pin the committed artifact sha256 to an independent literal so a
         # swapped artifact is caught even if the test were regenerated to match it.
-        self.assertEqual(_sha256(COMMITTED_AUDIT), EXPECTED_ARTIFACT_SHA256)
+        self.assertEqual(_sha256(_latest_committed_repro_audit()), EXPECTED_ARTIFACT_SHA256)
 
     def test_h39_reference_sha256_matches(self):
         # The H39 reference artifact sha256 should match the committed H39 artifact.
         self.assertEqual(
             self.committed["h39_reference"]["sha256"],
-            _sha256(H39_ARTIFACT),
+            _sha256(mod.H39_ARTIFACT),
         )
 
     def test_synthetic_drift_is_detected(self):

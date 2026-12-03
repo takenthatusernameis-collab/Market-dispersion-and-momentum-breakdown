@@ -1,11 +1,11 @@
 {
   "artifact_sha256": {
     "grid_checkpoints/cell_checkpoint.json": "89bd70964fa17e8573b252351897cc59409b05b947fd7674ff9cc0822b233ecd",
-    "grid_result_ledger.json": "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c",
+    "grid_result_ledger.json": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
     "grid_summary.json": "d6c408142f118bba3e4c52143e9067385382e941febda370ed27e81617d181bd"
   },
   "audit_id": "H004V106_GRID_ANCHOR_CROSSCHECK_20261115",
-  "audit_utc": "2026-11-15T04:13:49Z",
+  "audit_utc": "2026-12-03T14:09:28Z",
   "audited_artifacts": [
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/grid_summary.json",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/grid_checkpoints/cell_checkpoint.json",

@@ -1,0 +1,140 @@
+{
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "hypothesis_id": "H5",
+  "status": "EXPLORATORY_ONLY",
+  "audit_id": "H004V106_EVAL_FORWARD_BLOCK_SOURCE_INTEGRITY",
+  "verdict": "PASS",
+  "audited_artifact": "scripts/eval_forward_block.py",
+  "source_sha256": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+  "committed_blob_sha256": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+  "checks": [
+    {
+      "check": "evaluator_file_exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_expected_blob",
+      "expected": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+      "actual": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_git_blob",
+      "expected": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+      "actual": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+      "passed": true
+    },
+    {
+      "check": "cost_base_cost_turn",
+      "expected": 0.0005,
+      "actual": 0.0005,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "cost_multiplier",
+      "expected": 2.0,
+      "actual": 2.0,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "cost_1x",
+      "expected": 0.001,
+      "actual": 0.001,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "net_assignment_present",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "cost_not_turnover_scaled",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "net_assignment_present": true,
+        "forbidden_tokens_present": {
+          "turnover": false,
+          "exposure": false,
+          "benchmark": false,
+          "fee": false,
+          "slippage": false
+        },
+        "note": "flat COST_1X constant; no turnover/exposure/benchmark computed"
+      }
+    },
+    {
+      "check": "economic_significance_threshold",
+      "expected": 0.05,
+      "actual": 0.05,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "min_assets_deciles",
+      "expected": 20,
+      "actual": 20,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "state_rule_is_trailing_outer_deciles",
+      "expected": "trailing_window_outer_deciles",
+      "actual": "trailing_window_outer_deciles",
+      "passed": true
+    },
+    {
+      "check": "writes_outside_integrity_audit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "checks_total": 12,
+  "checks_passed": 12,
+  "checks_failed": 0,
+  "findings": [
+    {
+      "id": "evaluator_source_integrity",
+      "detail": "scripts/eval_forward_block.py on disk is byte-identical to its committed git blob (sha256 aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff); no silent edit to the load-bearing evaluator is present. The cost model is the flat constant COST_1X=0.001 (BASE_COST_TURN=0.0005 x 2) subtracted from every formation's gross spread, with no turnover/exposure/benchmark/fee/slippage token, so the cost cancels in the high-minus-low difference. The confirmatory-gate constants are ECONOMIC_SIGNIFICANCE_THRESHOLD=0.05 and MIN_ASSETS_DECILES=20, and the state rule is trailing_window_outer_deciles.",
+      "disk_sha256": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+      "git_blob_sha256": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+      "cost_1x": 0.001,
+      "economic_significance_threshold": 0.05,
+      "min_assets_deciles": 20,
+      "dispersion_state_rule": "trailing_window_outer_deciles"
+    }
+  ],
+  "cost_model": {
+    "source": "scripts/eval_forward_block.py",
+    "base_cost_turn": 0.0005,
+    "cost_multiplier": 2.0,
+    "cost_1x": 0.001,
+    "net_assignment_present": true,
+    "forbidden_tokens_present": {
+      "turnover": false,
+      "exposure": false,
+      "benchmark": false,
+      "fee": false,
+      "slippage": false
+    }
+  },
+  "gate_constants": {
+    "economic_significance_threshold": 0.05,
+    "min_assets_deciles": 20,
+    "dispersion_state_rule": "trailing_window_outer_deciles"
+  },
+  "frozen_artifacts_modified": [],
+  "generated_utc": "2026-12-03T14:09:14Z",
+  "script": "scripts/eval_forward_block_source_integrity_audit.py",
+  "preregistration": "EXPLORATORY_ONLY measurement/feasibility audit; no separate preregistration file (the frozen method is this script's docstring). No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "interpretation": "Verified that scripts/eval_forward_block.py is byte-identical to its committed git blob and that its cost model and confirmatory-gate constants match the predeclared values. This is a source-integrity cross-check on committed sources and does not validate, replace or unlock any confirmatory track.",
+  "note": "EXPLORATORY_ONLY/measurement_feasibility: pins the eval_forward_block source to its committed blob and re-derives its cost/gate constants. Does not change any frozen artifact, the frozen H10 preregistration or the 2026-11-30 gate. No new hypothesis allocated (next_sequence_number remains 57)."
+}
