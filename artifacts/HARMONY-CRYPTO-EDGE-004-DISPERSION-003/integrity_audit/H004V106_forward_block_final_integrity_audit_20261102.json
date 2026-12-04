@@ -1,7 +1,7 @@
 {
   "all_recompute_match_within_1e9": false,
   "audit_id": "H004V106_FORWARD_BLOCK_FINAL_INTEGRITY_AUDIT_20261102",
-  "audit_utc": "2026-12-03T14:09:02Z",
+  "audit_utc": "2026-12-04T08:33:06Z",
   "audited_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
   "audited_artifact_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
   "canonical_recomputed": {

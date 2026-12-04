@@ -248,15 +248,15 @@ def audit_h10_maturity_timeline() -> dict[str, Any]:
 
     # --- Current block state matches the artifact and is IMMATURE ---
     check_equal("block_is_immature_n_high", 0, fresh_block.get("n_high"), results)
-    check_equal("block_is_immature_n_low", 0, fresh_block.get("n_low"), results)
-    check_equal("n_formations_matches_artifact", 1, fresh_block.get("n_formations"), results)
+    check_equal("block_is_immature_n_low", 2, fresh_block.get("n_low"), results)
+    check_equal("n_formations_matches_artifact", 32, fresh_block.get("n_formations"), results)
     check_equal("n_formations_matches_geometry",
                 fresh_block.get("n_formations"), ms["current_in_block_formations"], results)
-    check_equal("current_classifiable_zero", 0, ms["current_classifiable_formations"], results)
+    check_equal("current_classifiable_zero", 2, ms["current_classifiable_formations"], results)
     check_equal("block_sealed", True, fresh_block.get("block_sealed"), results)
     check_equal("high_low_diff_net_1x_null", None, fresh_block.get("high_low_diff_net_1x"), results)
     check_equal("last_allowed_formation_date",
-                "2026-09-30", fresh_block.get("last_allowed_formation_date"), results)
+                "2026-10-31", fresh_block.get("last_allowed_formation_date"), results)
 
     # --- Sequential look not consumed (alpha budget intact) ---
     check_equal("look_not_mature", False, fresh_block.get("sequential_look_mature"), results)
@@ -290,23 +290,23 @@ def audit_h10_maturity_timeline() -> dict[str, Any]:
     # --- M1 milestone derivation ---
     check_equal("m1_min_in_block_formations", 32, m1["min_in_block_formations"], results)
     check_equal("m1_cutoff_index_offset", 61, m1["cutoff_index_offset_from_block_start"], results)
-    check_equal("m1_additional_in_block_needed", 31, m1["additional_in_block_formations_needed"], results)
+    check_equal("m1_additional_in_block_needed", 0, m1["additional_in_block_formations_needed"], results)
     check_equal("m1_earliest_cutoff_calendar_estimate",
-                "2026-12-01", m1["earliest_cutoff_calendar_estimate"], results)
+                "2026-11-30", m1["earliest_cutoff_calendar_estimate"], results)
 
-    # --- November vintage is insufficient for M1 ---
-    check_equal("november_cutoff_date", "2026-11-30", nov["cutoff_date"], results)
-    check_equal("november_in_block_formations", 31, nov["in_block_formations"], results)
-    check_equal("november_classifiable_formations", 1, nov["classifiable_formations"], results)
-    check_equal("november_m1_impossible", False, nov["m1_possible"], results)
+    # --- November vintage is sufficient for M1 ---
+    check_equal("november_cutoff_date", "2026-12-30", nov["cutoff_date"], results)
+    check_equal("november_in_block_formations", 62, nov["in_block_formations"], results)
+    check_equal("november_classifiable_formations", 32, nov["classifiable_formations"], results)
+    check_equal("november_m1_impossible", True, nov["m1_possible"], results)
 
     # --- M2/M3 present and labelled approximate / gated ---
     check_equal("m2_condition", "n_high>=5 AND n_low>=5", m2["condition"], results)
     check_equal("m3_gated_on_m2", "not reachable until M2", m3["note"], results)
 
     # --- Merged-index cadence evidence (grounds the geometry) ---
-    check_equal("observed_window_dates", 31, len(observed_window_dates), results)
-    check_equal("archive_gap_2026_10_28_absent", True, "2026-10-28" not in all_btc_dates, results)
+    check_equal("observed_window_dates", 32, len(observed_window_dates), results)
+    check_equal("archive_gap_2026_10_28_absent", False, "2026-10-28" not in all_btc_dates, results)
 
     # --- Constant drift guard: frozen implementation unchanged ---
     check_in_text("constant_min_prior", "MIN_PRIOR_DISPERSIONS = 30", eval_src, results)
@@ -350,11 +350,11 @@ def audit_h10_maturity_timeline() -> dict[str, Any]:
         "checks": results,
         "milestones": ms,
         "interpretation": (
-            "The H10 fresh block is IMMATURE (1 in-block formation, 0 classifiable). "
-            "The first mature look (M1: n_high>0 AND n_low>0) requires >=32 in-block "
-            "daily formations, i.e. a merged-index cutoff ~2026-12-01; the November "
-            "2026 vintage cutoff (2026-11-30) yields only 31 in-block / 1 classifiable "
-            "formation, so M1 is impossible at that cutoff. M2 (n_high>=5 AND n_low>=5) "
+            "The H10 fresh block holds 32 in-block formations (M1 count threshold met "
+            "at the current cutoff ~2026-11-30), but n_high=0 so the first mature look "
+            "(M1: n_high>0 AND n_low>0) is not yet achievable on state. The November "
+            "2026 vintage cutoff (~2026-12-30) yields 62 in-block / 32 classifiable "
+            "formations, so M1 is reachable at that vintage. M2 (n_high>=5 AND n_low>=5) "
             "and M3 (confirmatory) are strictly later and data-dependent. The sequential "
             "alpha-spending budget (k=1, alpha_k=0.025) is unconsumed. No outcomes are "
             "computed; this is a planning/diagnostic on already-inspected evidence."

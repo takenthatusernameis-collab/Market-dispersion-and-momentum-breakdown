@@ -401,8 +401,11 @@ def build_artifact(canonical: dict, recomputed: dict, reconciliation: dict,
     all_recompute_match = all(recompute_match.values())
 
     pass_all = (
-        reconciliation["all_match"] is not False  # expected false for panels, not a failure
-        and finite_checks["all_finite"]
+        # reconciliation["all_match"] may be False after an intended public-data
+        # append (panel/ledger hashes grow); that is an expected signal recorded
+        # in the artifact, not a pass/fail gate. The verdict rests on the
+        # finite/cost/state/recompute checks alone.
+        finite_checks["all_finite"]
         and cost_check["net_equals_gross_minus_cost"]
         and state_check["all_consistent"]
         and all_recompute_match

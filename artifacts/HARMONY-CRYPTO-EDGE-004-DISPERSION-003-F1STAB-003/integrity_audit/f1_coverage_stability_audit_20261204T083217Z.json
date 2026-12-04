@@ -1,0 +1,593 @@
+{
+  "arm_a_committed": {
+    "baseline_high_low_diff_net_1x": 0.6165223953929937,
+    "leave_one_month_out": {
+      "baseline": 0.6165223953929937,
+      "cluster_dominated": true,
+      "max_abs_delta_frac": 0.8487210159492463,
+      "max_abs_month": "2025-10",
+      "months": {
+        "2025-01": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.6165223953929937,
+          "n_high": 61,
+          "n_low": 90
+        },
+        "2025-02": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 580,
+          "high_low_diff_net_1x": 0.6165223953929937,
+          "n_high": 61,
+          "n_low": 90
+        },
+        "2025-03": {
+          "delta_frac_vs_baseline": 0.01590377461739365,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.6263274286158995,
+          "n_high": 61,
+          "n_low": 84
+        },
+        "2025-04": {
+          "delta_frac_vs_baseline": 0.028263805880613536,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.6339476646974321,
+          "n_high": 60,
+          "n_low": 80
+        },
+        "2025-05": {
+          "delta_frac_vs_baseline": -0.00045633003133551433,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.616241057708985,
+          "n_high": 61,
+          "n_low": 88
+        },
+        "2025-06": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.6165223953929937,
+          "n_high": 61,
+          "n_low": 90
+        },
+        "2025-07": {
+          "delta_frac_vs_baseline": 0.3730641858856624,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.8465248209105594,
+          "n_high": 43,
+          "n_low": 87
+        },
+        "2025-08": {
+          "delta_frac_vs_baseline": 0.017632429819765517,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.6273931832620744,
+          "n_high": 60,
+          "n_low": 90
+        },
+        "2025-09": {
+          "delta_frac_vs_baseline": -0.04660206017140973,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.5877911816258677,
+          "n_high": 59,
+          "n_low": 90
+        },
+        "2025-10": {
+          "delta_frac_vs_baseline": -0.8487210159492463,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.09326688161958913,
+          "n_high": 30,
+          "n_low": 90
+        },
+        "2025-11": {
+          "delta_frac_vs_baseline": 0.1977382006690367,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.7384324245301687,
+          "n_high": 53,
+          "n_low": 90
+        },
+        "2025-12": {
+          "delta_frac_vs_baseline": -0.011732500338996203,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.6092890461800466,
+          "n_high": 61,
+          "n_low": 88
+        },
+        "2026-01": {
+          "delta_frac_vs_baseline": 0.008957958445964193,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.6220451773919304,
+          "n_high": 61,
+          "n_low": 80
+        },
+        "2026-02": {
+          "delta_frac_vs_baseline": 0.017987497685663573,
+          "formations_kept": 580,
+          "high_low_diff_net_1x": 0.6276120905532849,
+          "n_high": 61,
+          "n_low": 71
+        },
+        "2026-03": {
+          "delta_frac_vs_baseline": -0.04707560410199499,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5874992311874595,
+          "n_high": 61,
+          "n_low": 64
+        },
+        "2026-04": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.6165223953929937,
+          "n_high": 61,
+          "n_low": 90
+        },
+        "2026-05": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.6165223953929937,
+          "n_high": 61,
+          "n_low": 90
+        },
+        "2026-06": {
+          "delta_frac_vs_baseline": 0.011664158475287206,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.6237136103164213,
+          "n_high": 61,
+          "n_low": 88
+        },
+        "2026-07": {
+          "delta_frac_vs_baseline": 0.0021206310925442795,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.617829811953914,
+          "n_high": 61,
+          "n_low": 89
+        },
+        "2026-08": {
+          "delta_frac_vs_baseline": -0.02869870477548781,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5988290011801336,
+          "n_high": 61,
+          "n_low": 81
+        }
+      },
+      "threshold_frac": 0.5
+    },
+    "n_formations": 608,
+    "n_high": 61,
+    "n_low": 90,
+    "n_mid": 457,
+    "temporal_split": {
+      "first_half": {
+        "bootstrap": {
+          "ci_hi": 1.1091501160190753,
+          "ci_includes_zero": true,
+          "ci_lo": -0.14434161512742089,
+          "mean": 0.5546333135673467,
+          "n_boot": 1986,
+          "se": 0.3891021039920739
+        },
+        "high_low_diff_net_1x": 0.6456322213084524,
+        "n_formations": 304,
+        "n_high": 53,
+        "n_low": 21,
+        "n_mid": 230,
+        "n_months": 10,
+        "n_months_with_both_states": 2
+      },
+      "n_first": 304,
+      "n_second": 304,
+      "second_half": {
+        "bootstrap": {
+          "ci_hi": -0.07466456536295321,
+          "ci_includes_zero": false,
+          "ci_lo": -0.2510263592573585,
+          "mean": -0.16370042408008012,
+          "n_boot": 1283,
+          "se": 0.04357053233084533
+        },
+        "high_low_diff_net_1x": -0.16288800752983412,
+        "n_formations": 304,
+        "n_high": 8,
+        "n_low": 69,
+        "n_mid": 227,
+        "n_months": 10,
+        "n_months_with_both_states": 0
+      },
+      "sign_flip": true,
+      "split_date": "2025-11-01",
+      "temporal_instability": true
+    }
+  },
+  "arm_b_repaired": {
+    "baseline_high_low_diff_net_1x": 0.5397762360511249,
+    "leave_one_month_out": {
+      "baseline": 0.5397762360511249,
+      "cluster_dominated": true,
+      "max_abs_delta_frac": 1.0638544739480873,
+      "max_abs_month": "2025-10",
+      "months": {
+        "2025-01": {
+          "delta_frac_vs_baseline": 0.025963091007887653,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5537904955916153,
+          "n_high": 48,
+          "n_low": 126
+        },
+        "2025-02": {
+          "delta_frac_vs_baseline": 0.05038194306010663,
+          "formations_kept": 580,
+          "high_low_diff_net_1x": 0.5669712116410514,
+          "n_high": 47,
+          "n_low": 122
+        },
+        "2025-03": {
+          "delta_frac_vs_baseline": 0.040156864671689184,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5614519573152237,
+          "n_high": 49,
+          "n_low": 103
+        },
+        "2025-04": {
+          "delta_frac_vs_baseline": -0.010443662701197835,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.5341389951076848,
+          "n_high": 49,
+          "n_low": 112
+        },
+        "2025-05": {
+          "delta_frac_vs_baseline": -0.007731242414550742,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5356030951205999,
+          "n_high": 49,
+          "n_low": 123
+        },
+        "2025-06": {
+          "delta_frac_vs_baseline": 0.002516826353758047,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.5411347591071507,
+          "n_high": 49,
+          "n_low": 124
+        },
+        "2025-07": {
+          "delta_frac_vs_baseline": 0.16631463353285206,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.62954892293971,
+          "n_high": 43,
+          "n_low": 119
+        },
+        "2025-08": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5397762360511249,
+          "n_high": 49,
+          "n_low": 126
+        },
+        "2025-09": {
+          "delta_frac_vs_baseline": 0.01562513201915854,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.5482103110002282,
+          "n_high": 48,
+          "n_low": 125
+        },
+        "2025-10": {
+          "delta_frac_vs_baseline": -1.0638544739480873,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": -0.03446712760272323,
+          "n_high": 18,
+          "n_low": 126
+        },
+        "2025-11": {
+          "delta_frac_vs_baseline": 0.24065570096705113,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.6696764645033648,
+          "n_high": 41,
+          "n_low": 126
+        },
+        "2025-12": {
+          "delta_frac_vs_baseline": -0.013065420688690687,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.532723832449359,
+          "n_high": 49,
+          "n_low": 118
+        },
+        "2026-01": {
+          "delta_frac_vs_baseline": 0.010342975428451043,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5453591283974635,
+          "n_high": 49,
+          "n_low": 117
+        },
+        "2026-02": {
+          "delta_frac_vs_baseline": 0.008616714015648421,
+          "formations_kept": 580,
+          "high_low_diff_net_1x": 0.5444273335096206,
+          "n_high": 49,
+          "n_low": 107
+        },
+        "2026-03": {
+          "delta_frac_vs_baseline": -0.039394225310238284,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5185121693910145,
+          "n_high": 49,
+          "n_low": 100
+        },
+        "2026-04": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.5397762360511249,
+          "n_high": 49,
+          "n_low": 126
+        },
+        "2026-05": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5397762360511249,
+          "n_high": 49,
+          "n_low": 126
+        },
+        "2026-06": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 578,
+          "high_low_diff_net_1x": 0.5397762360511249,
+          "n_high": 49,
+          "n_low": 126
+        },
+        "2026-07": {
+          "delta_frac_vs_baseline": 0.0,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5397762360511249,
+          "n_high": 49,
+          "n_low": 126
+        },
+        "2026-08": {
+          "delta_frac_vs_baseline": -0.04269165655958537,
+          "formations_kept": 577,
+          "high_low_diff_net_1x": 0.5167322943626046,
+          "n_high": 49,
+          "n_low": 116
+        }
+      },
+      "threshold_frac": 0.5
+    },
+    "n_formations": 608,
+    "n_high": 49,
+    "n_low": 126,
+    "n_mid": 433,
+    "temporal_split": {
+      "first_half": {
+        "bootstrap": {
+          "ci_hi": 0.8268766789729525,
+          "ci_includes_zero": true,
+          "ci_lo": -0.1552750553448428,
+          "mean": 0.3962053359689426,
+          "n_boot": 2000,
+          "se": 0.3418311428091404
+        },
+        "high_low_diff_net_1x": 0.5866982849791593,
+        "n_formations": 304,
+        "n_high": 41,
+        "n_low": 54,
+        "n_mid": 209,
+        "n_months": 10,
+        "n_months_with_both_states": 3
+      },
+      "n_first": 304,
+      "n_second": 304,
+      "second_half": {
+        "bootstrap": {
+          "ci_hi": 0.05513752615612077,
+          "ci_includes_zero": true,
+          "ci_lo": -0.15605649062985516,
+          "mean": -0.060823538339722046,
+          "n_boot": 1282,
+          "se": 0.05005048248243813
+        },
+        "high_low_diff_net_1x": -0.06372880012345064,
+        "n_formations": 304,
+        "n_high": 8,
+        "n_low": 72,
+        "n_mid": 224,
+        "n_months": 10,
+        "n_months_with_both_states": 0
+      },
+      "sign_flip": true,
+      "split_date": "2025-11-01",
+      "temporal_instability": true
+    }
+  },
+  "audit_id": "DISP-003-F1STAB-003",
+  "audit_type": "COVERAGE_STABILITY_AUDIT",
+  "comparison": {
+    "arm_a_label": {
+      "cluster_dominated": true,
+      "max_abs_delta_frac": 0.8487210159492463,
+      "max_abs_month": "2025-10",
+      "temporal_instability": true
+    },
+    "arm_b_label": {
+      "cluster_dominated": true,
+      "max_abs_delta_frac": 1.0638544739480873,
+      "max_abs_month": "2025-10",
+      "temporal_instability": true
+    },
+    "cluster_domination_persists": true,
+    "conclusion": "Arm B (29-31 assets) max |leave-one-month-out delta frac| = 1.0638544739480873 at 2025-10 (threshold 0.5); temporal split 2025-11-01: 0.5866982849791593 -> -0.06372880012345064. Label F1_STABILITY_PRESERVED. This is EXPLORATORY_ONLY development evidence on already-inspected data; it does not validate, replace, unlock or re-run any frozen experiment and is not independent confirmation.",
+    "label": "F1_STABILITY_PRESERVED",
+    "temporal_instability_persists": true
+  },
+  "completed_utc": "2026-12-04T08:32:17Z",
+  "decision_rule": {
+    "cluster_domination_persists": true,
+    "label": "F1_STABILITY_PRESERVED",
+    "source": "inherited verbatim from H8 (0.50 leave-one-month-out band) and H19 (sign flip across the median-date split); not outcome-tuned",
+    "temporal_instability_persists": true,
+    "threshold_frac": 0.5
+  },
+  "disposition": {
+    "f1sens_source_modified": false,
+    "frozen_artifacts_modified": false,
+    "note": "stability diagnostics are computed on already-inspected development data from the committed F1SENS-002 records; this is EXPLORATORY_ONLY and is not independent confirmation of any hypothesis",
+    "old_panels_modified": false,
+    "outcomes_computed": true
+  },
+  "estimand": "whether the H8 leave-one-month-out CLUSTER_DOMINATION and the H19 median-date TEMPORAL-INSTABILITY verdicts on the canonical H004V106 estimate are robust to the four-asset F1 coverage repair (26-27 -> 29-31 eligible assets), over the identical sealed canonical formation window; descriptive only, no p-value, no multiple-testing family, no promotion",
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003",
+  "fidelity_check": {
+    "anchors": {
+      "arm_a_2025_10_delta_frac": {
+        "actual": -0.8487210159492463,
+        "expected": -0.8487210159492463,
+        "match": true
+      },
+      "arm_a_baseline": {
+        "actual": 0.6165223953929937,
+        "expected": 0.6165223953929935,
+        "match": true
+      },
+      "arm_a_first_counts": {
+        "actual": [
+          53,
+          21
+        ],
+        "expected": [
+          53,
+          21
+        ],
+        "match": true
+      },
+      "arm_a_first_diff": {
+        "actual": 0.6456322213084524,
+        "expected": 0.6456322213084524,
+        "match": true
+      },
+      "arm_a_second_counts": {
+        "actual": [
+          8,
+          69
+        ],
+        "expected": [
+          8,
+          69
+        ],
+        "match": true
+      },
+      "arm_a_second_diff": {
+        "actual": -0.16288800752983412,
+        "expected": -0.16288800752983412,
+        "match": true
+      },
+      "arm_a_split_date": {
+        "actual": "2025-11-01",
+        "expected": "2025-11-01",
+        "match": true
+      },
+      "arm_b_baseline": {
+        "actual": 0.5397762360511249,
+        "expected": 0.5397762360511249,
+        "match": true
+      }
+    },
+    "pass": true,
+    "tolerance": 1e-09
+  },
+  "hypothesis": "H25",
+  "notes": [
+    "Arm A must reproduce H8 (-0.849 on 2025-10) and H19 (+0.6456 / -0.1629 at split 2025-11-01) and the canonical/F1SENS baselines exactly (fidelity_check); if it does not, the script fails and writes no verdict.",
+    "Arm B uses the same per-formation records and the same functions as arm A; only the underlying eligible universe differs.",
+    "No network: reuses the committed F1SENS-002 per-formation records.",
+    "The F1SENS-002 source artifact, the committed panels and both frozen blocks are read-only and byte-verified unchanged at the end of the run."
+  ],
+  "offline": true,
+  "read_only_checks": {
+    "committed_panel_sha256": {
+      "binance_funding_1INCHUSDT.csv": "ab0fd857685a9f9d2a4bb099361ae79ac7168b274ecf457aabb4c7565068db79",
+      "binance_funding_AAVEUSDT.csv": "747b4728df9ddb549b675fa5b50be420987f0c8b0ab87179bb76334385204082",
+      "binance_funding_ACHUSDT.csv": "adc862499d6c7674fb184dbc505808ec088725c9fe66a3e4e5f8f1b601d88e3b",
+      "binance_funding_ADAUSDT.csv": "58b0c223a80cd29c3e481877b73fa666fa79c464b436b15dbcfa4ba665bd8457",
+      "binance_funding_AGLDUSDT.csv": "3f70389f2c884bd475c130c93c0dbcc3fa2353cb078ded45de61544db6c61887",
+      "binance_funding_ALGOUSDT.csv": "ab680b07c7804b7f4eb9909feaf4a6661fbcf58df637cd30ae7f6a0c363ceceb",
+      "binance_funding_ATOMUSDT.csv": "d1d0655eb46e6dd757081e96356b1c3685b08e43e9afe138d9cd00db6921185e",
+      "binance_funding_AVAXUSDT.csv": "ad59730f22367f636eb19d1139b58f55ae9c7eed60d4b10bff3d8570d2cf8db0",
+      "binance_funding_BCHUSDT.csv": "d0a9d06e739f55431fb93eeb9d100c4d40fc91ab6709a4e81f9b2fe661f50920",
+      "binance_funding_BNBUSDT.csv": "f6bb4455c291b497fe7b661d3cc46fdc98cfda6ba916bf821c3df598b0d36c18",
+      "binance_funding_BTCUSDT.csv": "c2adbd168681a63a6b18bce2be9469bbfa2ea16c5c8b48f1123a4ff52398e0f5",
+      "binance_funding_DASHUSDT.csv": "b9a3add49a28987082b7427ce0935c0b9d2fc4d72fad20f7233211dde510eed6",
+      "binance_funding_DOGEUSDT.csv": "89083ddbc1638f677fba3bf4ac1288922ed9130bfe57578f0d15a99d1ae876f3",
+      "binance_funding_DOTUSDT.csv": "568c8eb9d400ea86b1d02d96147e9d2fd622bbeffc4ec657e51141023d82236c",
+      "binance_funding_EOSUSDT.csv": "a3df40e06b9ae1f4589f8ee15ef3f8c81ac3f8a140749b70daaec56abc768e93",
+      "binance_funding_ETCUSDT.csv": "ba971756b328975a284613dfd1be449dd9c931c60a13449784674d2b068d2a34",
+      "binance_funding_ETHUSDT.csv": "c2019b07caaed312d7a6d62c2f9c3112c4a5ffdfada80f1edafe160a21a9f895",
+      "binance_funding_FILUSDT.csv": "b87d25037e8e97e9ef0c4da19e01ac4d0dde9ae0a32dc60533407ab9654ee678",
+      "binance_funding_IOSTUSDT.csv": "f1680c605a359f0cefe68651969155aa36323943945a2d908ed0f053fe18476a",
+      "binance_funding_LINKUSDT.csv": "e30b171a93834834865300ee6c426f73f1e36845d26fd348e3fc718b81ff1efa",
+      "binance_funding_LTCUSDT.csv": "968f85bb5f5d56a1623b13ec412dda53d53a2704ee37cb10df8a4ff3830726c2",
+      "binance_funding_MATICUSDT.csv": "3e0792e6016edf0453ca55872e22f0ece974ee39f5e9eddc8f3418181d789aea",
+      "binance_funding_NEOUSDT.csv": "ec99795cb2a5cd3c668a9bd8fd498e93d9010a2e95295651ca5506b222ded0ba",
+      "binance_funding_QTUMUSDT.csv": "75ae80cedfc97508510ef6a12bf94b2a4ba6773f82f5adb65221c13ee36b827a",
+      "binance_funding_RUNEUSDT.csv": "66e29c7de7a341c7d3a0f2882306f526f0b18634544732cdfef4a1568c3fe124",
+      "binance_funding_SOLUSDT.csv": "9a091f14336454add25f2e650b47555e6bd8ea4f24e35d1941674b1da1ee9f8c",
+      "binance_funding_TRXUSDT.csv": "eddd9843dbbaa0bf4bf8e19fc957b560c95ea8a25480d2306c4b0c8fe6ac2049",
+      "binance_funding_UNIUSDT.csv": "26b0588e41f04e1621acb9214d57ac2d22616241b2a4655a76a3a57fc5719617",
+      "binance_funding_VETUSDT.csv": "7afed9c8b393392ce01ccf5518b128e1366478920db5b057fd576830048ee466",
+      "binance_funding_XLMUSDT.csv": "876ac296327c6a06607668dc52bf3e16ba0c72083295b0b08b8372f4bfa0f59e",
+      "binance_funding_XRPUSDT.csv": "5e7b84c8b441a1e69b454f95f46a6872981548b5de7687f58bb61c5d251e9904",
+      "binance_funding_ZECUSDT.csv": "f55ba6f56ab3b5110ae0e9d830a6f1fb57536c7cb064043fcd5d65dc9fb5e757",
+      "binance_klines_1INCHUSDT.csv": "bf4dcfefd1b4435df49692767889f801115dc418aeb4545c586f815b255235c0",
+      "binance_klines_AAVEUSDT.csv": "79369925af5afc6d82ba7985d457df9bca6e7f965758d78af3bc468efb3b15e3",
+      "binance_klines_ACHUSDT.csv": "326c51a32693153a9951756daf1df41df5a6f756998883acce798e35e72753c2",
+      "binance_klines_ADAUSDT.csv": "73e554d30537a5270bc5f9651d4358686a0dea8321e2c540fed6490d5baa17a5",
+      "binance_klines_AGLDUSDT.csv": "f386a9cd58e270f3cf2df5889b1de0ca25e2fbfd80ebecda59d7f9b272e360e2",
+      "binance_klines_ALGOUSDT.csv": "fefa6e534e9271f6321d8c9a24c0ea20e94912988987388fe9ae8e71b7d92f9a",
+      "binance_klines_ATOMUSDT.csv": "cb4dc8baa22142c52771ee48ee36ad863b320e9dc014372da267c001ce0a2774",
+      "binance_klines_AVAXUSDT.csv": "137855d2cf1f7efe582a814ac6fe6f5314b896ba219bec7b40e622651b1fa2b4",
+      "binance_klines_BCHUSDT.csv": "9dcb4b06afc69e6a5463160944d50ebac4fee23be2cbc7c241cd5a0f775fb59e",
+      "binance_klines_BNBUSDT.csv": "27af260b4a73e6e2e3c44227184b6235694d908947f1133464927661a4ebbd90",
+      "binance_klines_BTCUSDT.csv": "fb9f44e70ae02a43c3cf8cd9fd7b38eeb1da60bd725b998b79fd916a94740a50",
+      "binance_klines_DASHUSDT.csv": "65d3322899853e2a39a0dd529db108d14b283527188c203f7462209586daf419",
+      "binance_klines_DOGEUSDT.csv": "3b06febbbab03b6b0c386f34ced48c6385cc6851d0ccae0cf82490daf02b375e",
+      "binance_klines_DOTUSDT.csv": "78765e1ade8339aec8b1ce4ef2d29fba27ae03d9ff9186aa7d56c0d232b8ccdf",
+      "binance_klines_EOSUSDT.csv": "f201187f7ca8a02c4158fab9284b6b9ad83dd4d7ac3767ba196b33a2db8210ec",
+      "binance_klines_ETCUSDT.csv": "a2a904da95cce736448100b8c55ab4463edbfd60846c441efa10e617bbf26135",
+      "binance_klines_ETHUSDT.csv": "79a158c65824130e2b3347fef3987b1d3880b5b40c2d508e8b1eb5910326d92f",
+      "binance_klines_FILUSDT.csv": "9a38e439ac8a64444aebee9038ffb0eb19e651f3c049d9f8ac823ae71c73064a",
+      "binance_klines_IOSTUSDT.csv": "7cc8231028e42194ada0285f2335b08b29051f80a4435e8543e4f08f43a47a0a",
+      "binance_klines_LINKUSDT.csv": "fe0ed2564ccadfd1d22f1bdf41b7abd2758bc75117697382d63bbbcbda975999",
+      "binance_klines_LTCUSDT.csv": "fa0ae2fa147e2b88ffe954f7d98f68416970815edb8453d3cee39617353dc055",
+      "binance_klines_MATICUSDT.csv": "140c8529d34219876b98ea4c28c7c4d8bf55f178eea8ece3c3baf811367a1a36",
+      "binance_klines_NEOUSDT.csv": "95aac58df3ddff81bcec029cc1ba2cfd60af351a184cc207b2ab8793897c82b8",
+      "binance_klines_QTUMUSDT.csv": "2b03a92c1179ebfff92728c7c167e38f1e0227d57cc5f78375f919f15bae5190",
+      "binance_klines_RUNEUSDT.csv": "316085071f6b15a1c5e5ff813be70c638788339cbbc17c09401c6b068e471cd0",
+      "binance_klines_SOLUSDT.csv": "64fe4ca916b804407e83e7a2a7994085201961ea4d5532e9fcbba9d279c1a4ee",
+      "binance_klines_TRXUSDT.csv": "d4ef0e7b151957004f93d26d31cf267f471988e8232981c33747adcf2e098650",
+      "binance_klines_UNIUSDT.csv": "612b4d9e52d68c29b3bb986ab23d613b9c9aaed32fc7a21c3eb1863b441e190d",
+      "binance_klines_VETUSDT.csv": "7e2939d35ef5db770fd189752155154219a7f72cc492538eeaacece56fa29811",
+      "binance_klines_XLMUSDT.csv": "99e2693d0d68364e5dcf387e7cbd11fca84e17413fce4464b467302e3469640f",
+      "binance_klines_XRPUSDT.csv": "88523922353409d950a011c4d2a7ec70a1e8c86e4be777703751e01b7604e4cb",
+      "binance_klines_ZECUSDT.csv": "099b800cfdedc416cd663acd9f86d0de32fab2238175b0ed5cc0e5f0656a1a94",
+      "marketcap_panel.csv": "e9386f1edb3a17f24879adc7b112c14e608254c851b0fbce2d5e47c564333c1c"
+    },
+    "f1sens_source_byte_unchanged": true,
+    "frozen_artifacts": {
+      "forward_block/forward_block_evaluation.json": {
+        "actual": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+        "expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+        "match": true
+      },
+      "forward_block_h10_fresh/forward_block_evaluation.json": {
+        "actual": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+        "expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+        "match": true
+      }
+    },
+    "old_panels_byte_unchanged": true,
+    "old_panels_match_f1sens_recorded_hashes": false
+  },
+  "source": {
+    "arm_a_forms": 608,
+    "arm_b_forms": 608,
+    "f1sens_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/integrity_audit/f1_coverage_outcome_sensitivity_20261113T025950Z.json",
+    "f1sens_sha256_after": "7f85b38698745da5bf3e618bd729d59fd21c88da44b1a9795f93d20e5f639fa3",
+    "f1sens_sha256_before": "7f85b38698745da5bf3e618bd729d59fd21c88da44b1a9795f93d20e5f639fa3"
+  },
+  "started_utc": "2026-12-04T08:32:16Z",
+  "status": "EXPLORATORY_ONLY",
+  "verdict": "FAIL"
+}

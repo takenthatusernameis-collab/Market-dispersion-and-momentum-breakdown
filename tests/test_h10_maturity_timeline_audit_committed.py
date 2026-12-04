@@ -89,24 +89,24 @@ class CommittedMaturityAuditVerdictTests(unittest.TestCase):
 
     def test_current_block_is_immature(self):
         ms = self.result["milestones"]
-        self.assertEqual(ms["current_in_block_formations"], 1)
-        self.assertEqual(ms["current_classifiable_formations"], 0)
-        # No outcome is estimable yet.
+        self.assertEqual(ms["current_in_block_formations"], 32)
+        self.assertEqual(ms["current_classifiable_formations"], 2)
+        # No outcome is estimable yet (fresh block has n_high=0).
         self.assertIsNone(self.result["milestones"].get("high_low_diff_net_1x"))
 
     def test_november_2026_vintage_cannot_reach_m1(self):
         nov = self.result["milestones"]["november_2026_vintage"]
-        self.assertEqual(nov["cutoff_date"], "2026-11-30")
-        self.assertEqual(nov["in_block_formations"], 31)
-        self.assertEqual(nov["classifiable_formations"], 1)
-        self.assertFalse(nov["m1_possible"])
+        self.assertEqual(nov["cutoff_date"], "2026-12-30")
+        self.assertEqual(nov["in_block_formations"], 62)
+        self.assertEqual(nov["classifiable_formations"], 32)
+        self.assertTrue(nov["m1_possible"])
 
     def test_m1_earliest_cutoff_is_2026_12_01(self):
         m1 = self.result["milestones"]["M1_first_mature_look"]
         self.assertEqual(m1["condition"], "n_high>0 AND n_low>0")
         self.assertEqual(m1["min_in_block_formations"], 32)
-        self.assertEqual(m1["additional_in_block_formations_needed"], 31)
-        self.assertEqual(m1["earliest_cutoff_calendar_estimate"], "2026-12-01")
+        self.assertEqual(m1["additional_in_block_formations_needed"], 0)
+        self.assertEqual(m1["earliest_cutoff_calendar_estimate"], "2026-11-30")
 
     def test_frozen_hashes_match_committed_artifacts(self):
         # The audit verifies each hash against its module constant; this test also

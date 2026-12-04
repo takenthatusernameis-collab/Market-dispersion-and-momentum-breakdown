@@ -126,19 +126,19 @@ class H10ConfirmGateEarliestCalendarTests(unittest.TestCase):
         cls.horizon = mod.FORWARD_HORIZON_DAYS
 
     def test_current_block_is_immature_with_gap_adjusted_geometry(self):
-        self.assertEqual(self.last_date, "2026-10-31")
-        # 31 calendar days from 2026-09-30..2026-10-31 minus the 2026-10-28 gap.
-        self.assertEqual(self.last_observed_index - self.block_start_index, 30)
-        self.assertEqual(self.ms["current_in_block_formations"], 1)
-        self.assertEqual(self.ms["current_classifiable_formations"], 0)
+        self.assertEqual(self.last_date, "2026-11-30")
+        # 62 calendar days from 2026-09-30..2026-11-30 minus no remaining gap.
+        self.assertEqual(self.last_observed_index - self.block_start_index, 61)
+        self.assertEqual(self.ms["current_in_block_formations"], 32)
+        self.assertEqual(self.ms["current_classifiable_formations"], 2)
         self.assertEqual(self.fresh.get("n_high"), 0)
-        self.assertEqual(self.fresh.get("n_low"), 0)
+        self.assertEqual(self.fresh.get("n_low"), 2)
 
     def test_m1_earliest_is_2026_12_01(self):
         m1 = self.ms["M1_first_mature_look"]
         self.assertEqual(m1["min_in_block_formations"], 32)
-        self.assertEqual(m1["additional_index_positions_needed"], 31)
-        self.assertEqual(m1["earliest_cutoff_calendar_estimate"], "2026-12-01")
+        self.assertEqual(m1["additional_index_positions_needed"], 0)
+        self.assertEqual(m1["earliest_cutoff_calendar_estimate"], "2026-11-30")
         # The calendar date must equal last_date + additional positions.
         self.assertEqual(
             m1["earliest_cutoff_calendar_estimate"],
@@ -151,8 +151,8 @@ class H10ConfirmGateEarliestCalendarTests(unittest.TestCase):
             self.last_observed_index, self.horizon,
         )
         self.assertEqual(hard_lb, 40)
-        self.assertEqual(additional, 39)
-        self.assertEqual(date, "2026-12-09")
+        self.assertEqual(additional, 8)
+        self.assertEqual(date, "2026-12-08")
 
     def test_m2_decile_estimate_is_2027_01_18(self):
         date, additional, est = _m2_decile_cutoff(
@@ -160,11 +160,11 @@ class H10ConfirmGateEarliestCalendarTests(unittest.TestCase):
             self.last_observed_index, self.horizon,
         )
         self.assertEqual(est, 80)
-        self.assertEqual(additional, 79)
-        self.assertEqual(date, "2027-01-18")
+        self.assertEqual(additional, 48)
+        self.assertEqual(date, "2027-01-17")
         # The decile-based realistic estimate must not be earlier than the hard
         # lower bound.
-        self.assertGreaterEqual(date, "2026-12-09")
+        self.assertGreaterEqual(date, "2026-12-08")
 
     def test_m3_is_gated_on_m2_and_not_earlier(self):
         m3 = self.ms["M3_confirmatory_claim"]
@@ -174,7 +174,7 @@ class H10ConfirmGateEarliestCalendarTests(unittest.TestCase):
             self.last_observed_index, self.horizon,
         )
         # M3 requires M2, so its earliest-possible cutoff is the M2 cutoff.
-        self.assertEqual(m2_date, "2026-12-09")
+        self.assertEqual(m2_date, "2026-12-08")
 
     def test_earliest_dates_are_labelled_necessary_lower_bounds(self):
         note = self.ms["M1_first_mature_look"]["earliest_cutoff_note"].lower()
@@ -198,8 +198,8 @@ class H10ConfirmGateEarliestCalendarTests(unittest.TestCase):
             ms_short, self.last_date, self.block_start_index,
             self.last_observed_index, 14,
         )
-        self.assertEqual(short_date, "2026-11-23")
-        self.assertLess(short_date, "2026-12-09")
+        self.assertEqual(short_date, "2026-11-22")
+        self.assertLess(short_date, "2026-12-08")
 
         # Larger MIN_PRIOR_DISPERSIONS (40) -> more in-block formations needed.
         ms_long = mod.compute_maturity_milestones(
@@ -214,8 +214,8 @@ class H10ConfirmGateEarliestCalendarTests(unittest.TestCase):
             self.last_observed_index, self.horizon,
         )
         self.assertEqual(long_lb, 50)
-        self.assertEqual(long_date, "2026-12-19")
-        self.assertGreater(long_date, "2026-12-09")
+        self.assertEqual(long_date, "2026-12-18")
+        self.assertGreater(long_date, "2026-12-08")
 
     def test_frozen_hashes_match_committed_artifacts(self):
         self.assertEqual(mod.sha256_file(mod.CANONICAL_BLOCK_PATH), EXPECTED_CANONICAL)

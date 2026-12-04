@@ -119,9 +119,11 @@ class TestH10FreshBlockImmatureNotConfirmable(unittest.TestCase):
         cls.prereg = PREREQ.read_text(encoding="utf-8")
 
     def test_artifact_is_immature(self):
-        self.assertEqual(self.art["n_formations"], 1)
+        # Refreshed panel: 32 in-block formations meet the M1 count threshold, but
+        # n_high=0 so the first mature look (n_high>0 AND n_low>0) is not achievable.
+        self.assertEqual(self.art["n_formations"], 32)
         self.assertEqual(self.art["n_high"], 0)
-        self.assertEqual(self.art["n_low"], 0)
+        self.assertEqual(self.art["n_low"], 2)
         self.assertIsNone(self.art["high_low_diff_net_1x"])
 
     def test_gate_rejects_current_artifact_even_if_holm_true(self):

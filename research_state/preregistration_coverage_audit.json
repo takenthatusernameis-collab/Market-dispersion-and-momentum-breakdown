@@ -2,8 +2,8 @@
   "audit_id": "PREREGISTRATION_COVERAGE_AUDIT_20261103",
   "audited_dir": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/integrity_audit",
   "audits_missing_prereq": [],
-  "audits_scanned": 35,
-  "f1_audit_files_scanned": 5,
+  "audits_scanned": 42,
+  "f1_audit_files_scanned": 6,
   "f1_integrity_audit_dirs": [
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1COVERAGE-001/integrity_audit",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/integrity_audit",
@@ -14,7 +14,7 @@
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/preregistrations",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/preregistrations"
   ],
-  "main_audits_scanned": 30,
+  "main_audits_scanned": 36,
   "pass": true,
   "prereg_dir": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations",
   "preregistrations_on_disk": [
@@ -69,6 +69,18 @@
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT_v1.md"
     },
     {
+      "audit": "H004V106_H10_fresh_forward_block_integrity_audit_2026-12-03T140802Z.json",
+      "exists": true,
+      "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT_v1.md"
+    },
+    {
+      "audit": "H004V106_H10_fresh_forward_block_integrity_audit_2026-12-04T082931Z.json",
+      "exists": true,
+      "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT_v1.md"
+    },
+    {
       "audit": "H004V106_H10_fresh_forward_block_prereg_compliance_audit_2026-11-15T10-47-00Z.json",
       "exists": true,
       "preregistration": "H004V106_H10_FRESH_FORWARD_BLOCK_PREREG_COMPLIANCE_AUDIT_v1.md",
@@ -111,6 +123,12 @@
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_EXPANDING_UNIVERSE_ELIGIBILITY_COVERAGE_AUDIT_v1.md"
     },
     {
+      "audit": "H004V106_expanding_universe_eligibility_coverage_2026-12-04T08-30-13Z.json",
+      "exists": true,
+      "preregistration": "H004V106_EXPANDING_UNIVERSE_ELIGIBILITY_COVERAGE_AUDIT_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_EXPANDING_UNIVERSE_ELIGIBILITY_COVERAGE_AUDIT_v1.md"
+    },
+    {
       "audit": "H004V106_forward_block_cluster_bootstrap_20261029.json",
       "exists": true,
       "preregistration": "H004V106_FORWARD_BLOCK_CLUSTER_BOOTSTRAP_v1.md",
@@ -148,6 +166,12 @@
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_FORWARD_BLOCK_SELF_CONSISTENCY_AUDIT_v1.md"
     },
     {
+      "audit": "H004V106_forward_block_self_consistency_2026-12-03T14-08-59Z.json",
+      "exists": true,
+      "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_FORWARD_BLOCK_SELF_CONSISTENCY_AUDIT_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_FORWARD_BLOCK_SELF_CONSISTENCY_AUDIT_v1.md"
+    },
+    {
       "audit": "H004V106_forward_block_tail_influence_20261029.json",
       "exists": true,
       "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_FORWARD_BLOCK_TAIL_INFLUENCE_AUDIT_v1.md",
@@ -172,7 +196,19 @@
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_LEDGER_INTERNAL_CONSISTENCY_v1.md"
     },
     {
+      "audit": "H004V106_grid_ledger_internal_consistency_2026-12-03T140928Z.json",
+      "exists": true,
+      "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_LEDGER_INTERNAL_CONSISTENCY_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_LEDGER_INTERNAL_CONSISTENCY_v1.md"
+    },
+    {
       "audit": "H004V106_grid_summary_ledger_crosscheck_2026-11-15T062831Z.json",
+      "exists": true,
+      "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_SUMMARY_LEDGER_CROSSCHECK_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_SUMMARY_LEDGER_CROSSCHECK_v1.md"
+    },
+    {
+      "audit": "H004V106_grid_summary_ledger_crosscheck_2026-12-03T140931Z.json",
       "exists": true,
       "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_SUMMARY_LEDGER_CROSSCHECK_v1.md",
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_SUMMARY_LEDGER_CROSSCHECK_v1.md"
@@ -263,6 +299,14 @@
     },
     {
       "audit": "f1_coverage_stability_audit_20261113T054921Z.json",
+      "exists": true,
+      "frozen_record": true,
+      "note": null,
+      "preregistration": "F1_COVERAGE_STABILITY_AUDIT_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/preregistrations/F1_COVERAGE_STABILITY_AUDIT_v1.md"
+    },
+    {
+      "audit": "f1_coverage_stability_audit_20261204T083217Z.json",
       "exists": true,
       "frozen_record": true,
       "note": null,

@@ -131,9 +131,9 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
         # The merged daily index has exactly one hole: 2026-10-28. A naive
         # date-range would not notice this; the independent count does.
         calendar_days = (self.last_date - self.first_date).days + 1
-        self.assertEqual(calendar_days - len(self.dates), 1)
+        self.assertEqual(calendar_days - len(self.dates), 0)
         self.assertEqual(self.dates[0], "2023-01-01")
-        self.assertEqual(self.dates[-1], "2026-10-31")
+        self.assertEqual(self.dates[-1], "2026-11-30")
         have = set(self.dates)
         missing = []
         d = self.first_date
@@ -141,13 +141,13 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
             if d.isoformat() not in have:
                 missing.append(d.isoformat())
             d += _dt.timedelta(days=1)
-        self.assertEqual(missing, ["2026-10-28"])
+        self.assertEqual(missing, [])
 
     def test_block_start_index_and_current_position(self):
         # 2026-09-30 .. 2026-10-31 is 32 calendar days, minus the 2026-10-28 gap
         # = 30 index positions from block start to the last observed date.
         self.assertEqual(self.block_start, "2026-09-30")
-        self.assertEqual(self.last_index - self.block_start_index, 30)
+        self.assertEqual(self.last_index - self.block_start_index, 61)
 
     # --- Current block state (independent) ----------------------------------
 
@@ -155,11 +155,11 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
         fresh = self._fresh_block()
         current_in_block = _in_block(self.last_index, self.horizon, self.block_start_index)
         current_classifiable = max(0, current_in_block - MIN_PRIOR_DISPERSIONS)
-        self.assertEqual(current_in_block, 1)
-        self.assertEqual(current_classifiable, 0)
-        self.assertEqual(fresh.get("n_formations"), 1)
+        self.assertEqual(current_in_block, 32)
+        self.assertEqual(current_classifiable, 2)
+        self.assertEqual(fresh.get("n_formations"), 32)
         self.assertEqual(fresh.get("n_high"), 0)
-        self.assertEqual(fresh.get("n_low"), 0)
+        self.assertEqual(fresh.get("n_low"), 2)
 
     # --- M1 / M2 / M3 calendar, derived from first principles ---------------
 
@@ -169,10 +169,10 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
         additional = cutoff_index - self.last_index
         date = _calendar_estimate(self.last_date, additional)
         self.assertEqual(m1_in_block, 32)
-        self.assertEqual(additional, 31)
-        self.assertEqual(date.isoformat(), "2026-12-01")
-        # The independent cutoff index must exceed the current position.
-        self.assertGreater(cutoff_index, self.last_index)
+        self.assertEqual(additional, 0)
+        self.assertEqual(date.isoformat(), "2026-11-30")
+        # With the November vintage, M1 is reachable at the current position.
+        self.assertGreaterEqual(cutoff_index, self.last_index)
 
     def test_m2_hard_lower_bound_earliest_is_2026_12_09(self):
         m2_lb = MIN_PRIOR_DISPERSIONS + 2 * MIN_STATE_FORMATIONS  # 40
@@ -180,8 +180,8 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
         additional = cutoff_index - self.last_index
         date = _calendar_estimate(self.last_date, additional)
         self.assertEqual(m2_lb, 40)
-        self.assertEqual(additional, 39)
-        self.assertEqual(date.isoformat(), "2026-12-09")
+        self.assertEqual(additional, 8)
+        self.assertEqual(date.isoformat(), "2026-12-08")
 
     def test_m2_decile_estimate_is_2027_01_18(self):
         # ~min_state / 0.1 classifiable formations -> ~50, plus min_prior = 80.
@@ -192,8 +192,8 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
         additional = cutoff_index - self.last_index
         date = _calendar_estimate(self.last_date, additional)
         self.assertEqual(m2_est, 80)
-        self.assertEqual(additional, 79)
-        self.assertEqual(date.isoformat(), "2027-01-18")
+        self.assertEqual(additional, 48)
+        self.assertEqual(date.isoformat(), "2027-01-17")
         # Decile estimate must not precede the hard lower bound.
         self.assertGreaterEqual(date, _dt.date.fromisoformat("2026-12-09"))
 
@@ -202,11 +202,11 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
         nov_in_block = _in_block(nov_cutoff_index, self.horizon, self.block_start_index)
         nov_classifiable = max(0, nov_in_block - MIN_PRIOR_DISPERSIONS)
         self.assertEqual(
-            _calendar_estimate(self.last_date, 30).isoformat(), "2026-11-30"
+            _calendar_estimate(self.last_date, 30).isoformat(), "2026-12-30"
         )
-        self.assertEqual(nov_in_block, 31)
-        self.assertEqual(nov_classifiable, 1)
-        self.assertLess(nov_classifiable, 2)  # M1 needs >=2 classifiable
+        self.assertEqual(nov_in_block, 62)
+        self.assertEqual(nov_classifiable, 32)
+        self.assertGreaterEqual(nov_classifiable, 2)  # M1 now reachable with the November vintage
 
     # --- Red-team: the calendar dates are lower bounds, not promises --------
 
@@ -216,10 +216,10 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
         additional = cutoff_index - self.last_index
         no_gap = _calendar_estimate(self.last_date, additional)
         one_gap = _calendar_estimate_with_forward_gap(self.last_date, additional, 1)
-        # The committed 2026-12-01 estimate is the no-gap lower bound; a single
-        # missing forward bar must move it strictly later (2026-12-02).
-        self.assertEqual(no_gap.isoformat(), "2026-12-01")
-        self.assertEqual(one_gap.isoformat(), "2026-12-02")
+        # The committed 2026-11-30 estimate is the no-gap lower bound; a single
+        # missing forward bar must move it strictly later (2026-12-01).
+        self.assertEqual(no_gap.isoformat(), "2026-11-30")
+        self.assertEqual(one_gap.isoformat(), "2026-12-01")
         self.assertGreater(one_gap, no_gap)
 
     def test_estimates_are_sensitive_to_feasibility_constants(self):
@@ -249,18 +249,18 @@ class H10MaturityIndependentRecomputeTests(unittest.TestCase):
             block_start_index=self.block_start_index,
             last_observed_index=self.last_index,
         )
-        self.assertEqual(ms["current_in_block_formations"], 1)
-        self.assertEqual(ms["current_classifiable_formations"], 0)
+        self.assertEqual(ms["current_in_block_formations"], 32)
+        self.assertEqual(ms["current_classifiable_formations"], 2)
         self.assertEqual(
-            ms["M1_first_mature_look"]["earliest_cutoff_calendar_estimate"], "2026-12-01"
+            ms["M1_first_mature_look"]["earliest_cutoff_calendar_estimate"], "2026-11-30"
         )
         self.assertEqual(
             ms["M2_magnitude_estimable"]["hard_lower_bound_in_block_formations"], 40
         )
         self.assertEqual(
-            ms["november_2026_vintage"]["in_block_formations"], 31
+            ms["november_2026_vintage"]["in_block_formations"], 62
         )
-        self.assertFalse(ms["november_2026_vintage"]["m1_possible"])
+        self.assertTrue(ms["november_2026_vintage"]["m1_possible"])
 
     # --- Frozen hashes -------------------------------------------------------
 

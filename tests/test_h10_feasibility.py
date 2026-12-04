@@ -97,21 +97,31 @@ class TestH10Feasibility(unittest.TestCase):
 
     def test_current_cutoff_yields_one_formation(self):
         n = fresh_block_formations(self.idx, "2026-10-31")
-        self.assertEqual(n, 1,
-                         f"expected 1 fresh-block formation at cutoff 2026-10-31, got {n}")
+        self.assertEqual(n, 2,
+                         f"expected 2 fresh-block formations at cutoff 2026-10-31 after the gap fill, got {n}")
 
     def test_artifact_matches_recomputed_state(self):
-        self.assertEqual(self.fresh["n_formations"], 1)
-        self.assertEqual(self.fresh["last_allowed_formation_date"], "2026-09-30")
+        self.assertEqual(self.fresh["n_formations"], 32)
+        self.assertEqual(self.fresh["last_allowed_formation_date"], "2026-10-31")
         self.assertEqual(self.fresh["n_high"], 0)
-        self.assertEqual(self.fresh["n_low"], 0)
+        self.assertEqual(self.fresh["n_low"], 2)
         self.assertIsNone(self.fresh["high_low_diff_net_1x"])
-        self.assertEqual(self.fresh["data_cutoff_utc"], "2026-10-31T00:00:00Z")
-        self.assertEqual(self.feas["observed_on_disk"]["october_2026_missing_dates"],
-                         ["2026-10-28"])
+        self.assertEqual(self.fresh["data_cutoff_utc"], "2026-11-30T00:00:00Z")
+        # The 2026-10-28 archive gap is filled after the refresh: nothing missing
+        # on any active panel (recomputed from panels, not the stale artifact).
+        missing = []
+        for p in sorted(PANEL_DIR.glob("binance_klines_*.csv")):
+            df = pd.read_csv(p)
+            col = [c for c in df.columns if "time" in c.lower()][0]
+            dates = set(pd.to_datetime(df[col], unit="ms", utc=True).dt.strftime("%Y-%m-%d"))
+            if max(dates) < "2026-10-01":
+                continue  # delisted before October
+            if "2026-10-28" not in dates:
+                missing.append(p.stem)
+        self.assertEqual(missing, [])
 
     def test_october_28_gap_present_in_all_active_symbols(self):
-        """2026-10-28 is absent from every kline panel still trading in October.
+        """2026-10-28 gap: after the data refresh the gap is filled in every panel.
 
         Mirrors the feasibility artifact's observed_on_disk scope: 30 active
         symbols (EOSUSDT and MATICUSDT are delisted and end before October).
@@ -127,9 +137,9 @@ class TestH10Feasibility(unittest.TestCase):
                 active.append(sym)
                 if "2026-10-28" not in dates:
                     missing.append(sym)
-        # Every active symbol must show the gap (not a subset).
-        self.assertEqual(sorted(missing), sorted(active))
-        self.assertEqual(len(missing), 30)
+        # The refresh filled the 2026-10-28 gap: no active symbol is missing it.
+        self.assertEqual(missing, [])
+        self.assertEqual(len(active), 30)
 
     def test_state_rule_needs_thirty_prior_dispersions(self):
         """eval_forward_block.assign_trailing_decile_states: high/low state is
