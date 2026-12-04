@@ -1,0 +1,415 @@
+{
+  "audit_id": "H004V106_FUNDING_ATTRIBUTION_AUDIT",
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "hypothesis_id": "H5",
+  "status": "EXPLORATORY_ONLY",
+  "verdict": "PASS",
+  "audited_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+  "canonical_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+  "checks": [
+    {
+      "check": "canonical_block_sha256",
+      "expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "actual": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "passed": true
+    },
+    {
+      "check": "anchor_id",
+      "expected": "H004V106",
+      "actual": "H004V106",
+      "passed": true
+    },
+    {
+      "check": "block_sealed",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "data_cutoff_utc",
+      "expected": "2026-09-30T00:00:00Z",
+      "actual": "2026-09-30T00:00:00Z",
+      "passed": true
+    },
+    {
+      "check": "date_last",
+      "expected": "2026-08-31",
+      "actual": "2026-08-31",
+      "passed": true
+    },
+    {
+      "check": "n_formations_exact",
+      "expected": 608,
+      "actual": 608,
+      "passed": true
+    },
+    {
+      "check": "funding_loaded_in_evaluator",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "funding_unused_in_evaluator",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "fd_token_count": 1,
+        "note": "fd appears exactly once (the load); funding is never used"
+      }
+    },
+    {
+      "check": "funding_panels_present",
+      "expected": 32,
+      "actual": 32,
+      "passed": true
+    },
+    {
+      "check": "funding_coverage_sufficient",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "n_symbols_with_rows": 32,
+        "symbols_with_zero_rows": [],
+        "note": "coverage limitation, not a failure; >= MIN_ASSETS_DECILES=20 required"
+      }
+    },
+    {
+      "check": "funding_rates_all_finite",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "funding_envelope_cross_sectional",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "checks_total": 12,
+  "checks_passed": 12,
+  "checks_failed": 0,
+  "findings": [
+    {
+      "id": "funding_not_modeled",
+      "detail": "scripts/eval_forward_block.py loads the funding panel (fd = load_binance_panel('funding')) but never references fd again (standalone fd token count = 1). The canonical high_low_diff_net_1x (+0.6165) is therefore net of fees/slippage only and EXCLUDES perpetual funding PnL, despite research_protocol.md section 5 requiring funding attribution. This is a methodological limitation of the canonical block's 'net' label, not a change to its recorded value.",
+      "evaluator": "scripts/eval_forward_block.py",
+      "fd_token_count": 1
+    },
+    {
+      "id": "funding_magnitude",
+      "detail": "Descriptive per-symbol funding magnitude over the block window [2025-01-01, 2026-09-30] (NOT a funding-adjusted spread; no portfolio composition is used). Cross-sectional cumulative 8h funding rate: mean -0.011714582812499997, median 0.030599955000000005, stdev 0.13807196143785355, range [-0.53949528, 0.19140000000000001] across 32 symbols (32 with rows in the window). Funding is non-negligible and heterogeneous, so the omission is material and a funding-adjusted evaluation is a preregistered future task. Coverage limitation (not a failure): [] have no funding rows in the window (data gap); the envelope uses the symbols with rows.",
+      "window": {
+        "start": "2025-01-01",
+        "end": "2026-09-30"
+      },
+      "n_symbols": 32,
+      "n_symbols_with_rows": 32,
+      "symbols_with_zero_rows": [],
+      "cross_sectional": {
+        "cumulative_rate_mean": -0.011714582812499997,
+        "cumulative_rate_median": 0.030599955000000005,
+        "cumulative_rate_stdev": 0.13807196143785355,
+        "cumulative_rate_min": -0.53949528,
+        "cumulative_rate_max": 0.19140000000000001,
+        "mean_rate_mean": -5.417495700958523e-06,
+        "all_rates_finite": true,
+        "n_funding_rows_total": 61414,
+        "n_symbols_with_rows": 32,
+        "symbols_with_zero_rows": []
+      }
+    },
+    {
+      "id": "exploratory_only_no_promotion",
+      "detail": "EXPLORATORY_ONLY measurement/feasibility audit on already-inspected development evidence. Does not validate, replace or unlock any confirmatory track; does not change the canonical block, the frozen H10 preregistration or the 2026-11-30 data-availability gate; does not relax 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or alpha_k = 0.05/(k*(k+1)). No new hypothesis allocated (registry next_sequence_number remains 57)."
+    }
+  ],
+  "funding_envelope": {
+    "window_start": "2025-01-01",
+    "window_end": "2026-09-30",
+    "n_symbols": 32,
+    "per_symbol": {
+      "1INCHUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 2.9424211076280045e-05,
+        "median_rate": 0.0001,
+        "cumulative_rate": 0.056317940000000004,
+        "min_rate": -0.00152539,
+        "max_rate": 0.0001
+      },
+      "AAVEUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 3.776297805642633e-05,
+        "median_rate": 4.6729999999999995e-05,
+        "cumulative_rate": 0.07227834,
+        "min_rate": -0.00032557,
+        "max_rate": 0.0001
+      },
+      "ACHUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -5.7457507836990595e-05,
+        "median_rate": 7.206500000000001e-05,
+        "cumulative_rate": -0.10997367,
+        "min_rate": -0.03,
+        "max_rate": 0.0001
+      },
+      "ADAUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 2.7068014629049114e-05,
+        "median_rate": 5.4590000000000004e-05,
+        "cumulative_rate": 0.05180818,
+        "min_rate": -0.00036497,
+        "max_rate": 0.00010205
+      },
+      "AGLDUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -0.00010951580982236154,
+        "median_rate": 7.921999999999999e-05,
+        "cumulative_rate": -0.20961326,
+        "min_rate": -0.01018041,
+        "max_rate": 0.00021802
+      },
+      "ALGOUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 1.0336374085684432e-05,
+        "median_rate": 5.7345e-05,
+        "cumulative_rate": 0.019783820000000004,
+        "min_rate": -0.00314577,
+        "max_rate": 0.0001
+      },
+      "ATOMUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -8.518633751306164e-05,
+        "median_rate": -4.4925e-05,
+        "cumulative_rate": -0.16304665,
+        "min_rate": -0.0045,
+        "max_rate": 0.0001
+      },
+      "AVAXUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 4.998364681295717e-06,
+        "median_rate": 3.2425e-05,
+        "cumulative_rate": 0.009566870000000003,
+        "min_rate": -0.0006628,
+        "max_rate": 0.0001
+      },
+      "BCHUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -2.611650992685475e-05,
+        "median_rate": 6.2350000000000004e-06,
+        "cumulative_rate": -0.049987,
+        "min_rate": -0.00096682,
+        "max_rate": 0.00025933
+      },
+      "BNBUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 3.5569487983281083e-07,
+        "median_rate": 0.0,
+        "cumulative_rate": 0.0006808,
+        "min_rate": -0.00097361,
+        "max_rate": 0.00032856
+      },
+      "BTCUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 3.825498432601881e-05,
+        "median_rate": 4.1125e-05,
+        "cumulative_rate": 0.07322004,
+        "min_rate": -0.00015178,
+        "max_rate": 0.0001
+      },
+      "DASHUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -0.00011669506792058516,
+        "median_rate": 0.0001,
+        "cumulative_rate": -0.22335436,
+        "min_rate": -0.0145086,
+        "max_rate": 0.0001
+      },
+      "DOGEUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 3.441521943573668e-05,
+        "median_rate": 4.4120000000000004e-05,
+        "cumulative_rate": 0.06587073,
+        "min_rate": -0.00026033,
+        "max_rate": 0.00045253
+      },
+      "DOTUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -1.2547392894461858e-05,
+        "median_rate": 3.858e-05,
+        "cumulative_rate": -0.024015709999999996,
+        "min_rate": -0.00331019,
+        "max_rate": 0.0001
+      },
+      "EOSUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 8.665706896551725e-05,
+        "median_rate": 0.0001,
+        "cumulative_rate": 0.16586163,
+        "min_rate": -0.00177442,
+        "max_rate": 0.0001
+      },
+      "ETCUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 3.476942528735632e-05,
+        "median_rate": 6.192e-05,
+        "cumulative_rate": 0.06654868,
+        "min_rate": -0.00088868,
+        "max_rate": 0.0001
+      },
+      "ETHUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 3.330359456635319e-05,
+        "median_rate": 3.7775e-05,
+        "cumulative_rate": 0.06374308000000001,
+        "min_rate": -0.00036526,
+        "max_rate": 0.0001
+      },
+      "FILUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 1.4797690700104495e-05,
+        "median_rate": 6.8465e-05,
+        "cumulative_rate": 0.028322780000000002,
+        "min_rate": -0.00582186,
+        "max_rate": 0.00010686
+      },
+      "IOSTUSDT": {
+        "n_rows": 2080,
+        "mean_rate": -0.0002593727307692308,
+        "median_rate": 7.1955e-05,
+        "cumulative_rate": -0.53949528,
+        "min_rate": -0.02,
+        "max_rate": 0.0001
+      },
+      "LINKUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 4.527980146290491e-05,
+        "median_rate": 6.2125e-05,
+        "cumulative_rate": 0.08666554,
+        "min_rate": -0.00030062,
+        "max_rate": 0.0001
+      },
+      "LTCUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 4.112323928944618e-05,
+        "median_rate": 4.8635e-05,
+        "cumulative_rate": 0.07870988,
+        "min_rate": -0.00020355,
+        "max_rate": 0.00057432
+      },
+      "MATICUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 0.0001,
+        "median_rate": 0.0001,
+        "cumulative_rate": 0.19140000000000001,
+        "min_rate": 0.0001,
+        "max_rate": 0.0001
+      },
+      "NEOUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 1.717718390804598e-05,
+        "median_rate": 8.2015e-05,
+        "cumulative_rate": 0.032877130000000004,
+        "min_rate": -0.00760987,
+        "max_rate": 0.00022262
+      },
+      "QTUMUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -5.202669801462904e-05,
+        "median_rate": 0.0001,
+        "cumulative_rate": -0.09957909999999999,
+        "min_rate": -0.02,
+        "max_rate": 0.0001
+      },
+      "RUNEUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 3.676361546499478e-05,
+        "median_rate": 0.0001,
+        "cumulative_rate": 0.07036556000000001,
+        "min_rate": -0.00144443,
+        "max_rate": 0.00011786
+      },
+      "SOLUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -2.6004597701149414e-06,
+        "median_rate": 1.4415e-05,
+        "cumulative_rate": -0.004977279999999998,
+        "min_rate": -0.00302761,
+        "max_rate": 0.00025876
+      },
+      "TRXUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -3.9485637408568444e-05,
+        "median_rate": 7.635e-06,
+        "cumulative_rate": -0.07557551,
+        "min_rate": -0.00185769,
+        "max_rate": 0.00024195
+      },
+      "UNIUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 4.9332324973876694e-05,
+        "median_rate": 6.5955e-05,
+        "cumulative_rate": 0.09442207,
+        "min_rate": -0.00030207,
+        "max_rate": 0.00031086
+      },
+      "VETUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 4.5604127481713695e-05,
+        "median_rate": 0.0001,
+        "cumulative_rate": 0.08728630000000001,
+        "min_rate": -0.00160955,
+        "max_rate": 0.0001
+      },
+      "XLMUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -1.3540156739811911e-05,
+        "median_rate": 1.533e-05,
+        "cumulative_rate": -0.02591586,
+        "min_rate": -0.0006642,
+        "max_rate": 0.00019276
+      },
+      "XRPUSDT": {
+        "n_rows": 1914,
+        "mean_rate": 1.7450245559038663e-05,
+        "median_rate": 2.5805e-05,
+        "cumulative_rate": 0.03339977,
+        "min_rate": -0.00044229,
+        "max_rate": 0.00043589
+      },
+      "ZECUSDT": {
+        "n_rows": 1914,
+        "mean_rate": -0.00010368971264367816,
+        "median_rate": 7.054e-05,
+        "cumulative_rate": -0.19846211,
+        "min_rate": -0.01639734,
+        "max_rate": 0.00017725
+      }
+    },
+    "cross_sectional": {
+      "cumulative_rate_mean": -0.011714582812499997,
+      "cumulative_rate_median": 0.030599955000000005,
+      "cumulative_rate_stdev": 0.13807196143785355,
+      "cumulative_rate_min": -0.53949528,
+      "cumulative_rate_max": 0.19140000000000001,
+      "mean_rate_mean": -5.417495700958523e-06,
+      "all_rates_finite": true,
+      "n_funding_rows_total": 61414,
+      "n_symbols_with_rows": 32,
+      "symbols_with_zero_rows": []
+    }
+  },
+  "evaluator_usage": {
+    "loaded": true,
+    "fd_token_count": 1
+  },
+  "frozen_artifacts_modified": [],
+  "generated_utc": "2026-12-04T17:14:10Z",
+  "script": "scripts/funding_attribution_audit.py",
+  "preregistration": "EXPLORATORY_ONLY measurement/feasibility audit; no separate preregistration file (the frozen method is this script's docstring). No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "interpretation": "Verified that the canonical H004V106 forward block (608 formations, cutoff 2026-09-30, last formation 2026-08-31) loads but never uses the funding panel, so its net spread excludes funding PnL; measured the descriptive funding magnitude over the block window to show the omission is material. This is a measurement-feasibility cross-check on already-inspected development evidence and does not validate, replace or unlock any confirmatory track.",
+  "note": "EXPLORATORY_ONLY/measurement_feasibility: documents and measures the funding-attribution gap in the canonical block. Does not change high_low_diff_net_1x, the frozen H10 preregistration or the 2026-11-30 gate. No new hypothesis allocated (next_sequence_number remains 57)."
+}

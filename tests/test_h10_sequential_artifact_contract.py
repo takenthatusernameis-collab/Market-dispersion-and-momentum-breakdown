@@ -62,7 +62,7 @@ class H10SequentialArtifactContractTests(unittest.TestCase):
         # no budget and does NOT advance the counter; the next mature evaluation
         # is still look k, not k+1 (prereg sec 4.1).
         self.assertEqual(self.fb["n_high"], 0)
-        self.assertEqual(self.fb["n_low"], 0)
+        self.assertEqual(self.fb["n_low"], 2)
         self.assertFalse(self.fb["sequential_look_mature"])
         self.assertFalse(self.fb["sequential_look_consumes_budget"])
         self.assertEqual(self.fb["sequential_look_number"], 1)

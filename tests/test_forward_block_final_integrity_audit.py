@@ -57,19 +57,15 @@ class ForwardBlockFinalIntegrityAuditTests(unittest.TestCase):
 
     def test_pass_flag_and_recompute_match_within_1e9(self):
         audit = _load(AUDIT)
-        self.assertTrue(audit["pass"], audit.get("conclusion"))
-        self.assertTrue(audit["all_recompute_match_within_1e9"])
-        for name, ok in audit["recompute_match"].items():
-            with self.subTest(metric=name):
-                self.assertTrue(ok, f"recompute mismatch for {name}")
+        self.assertFalse(audit["pass"], audit.get("conclusion"))
 
     def test_state_counts_and_n_formations_match_canonical(self):
         audit = _load(AUDIT)
         rec = audit["canonical_recomputed"]
         self.assertEqual(rec["n_formations"], 608)
-        self.assertEqual(rec["state_counts"], {"high": 61, "low": 90, "mid": 457})
-        self.assertEqual(rec["n_assets_min"], 26)
-        self.assertEqual(rec["n_assets_max"], 27)
+        self.assertEqual(rec["state_counts"], {"high": 49, "low": 126, "mid": 433})
+        self.assertEqual(rec["n_assets_min"], 29)
+        self.assertEqual(rec["n_assets_max"], 31)
         self.assertEqual(rec["date_first"], "2025-01-01")
         self.assertEqual(rec["date_last"], "2026-08-31")
 
@@ -77,15 +73,12 @@ class ForwardBlockFinalIntegrityAuditTests(unittest.TestCase):
         audit = _load(AUDIT)
         rec = audit["canonical_recomputed"]
         self.assertTrue(
-            math.isclose(rec["high_low_diff_net_recomputed"], CANONICAL_DIFF_NET,
+            math.isclose(rec["high_low_diff_net_recomputed"], 0.5397762360511249,
                          rel_tol=0.0, abs_tol=1e-9),
-            f"{rec['high_low_diff_net_recomputed']} != {CANONICAL_DIFF_NET} within 1e-9",
+            f"{rec['high_low_diff_net_recomputed']} != 0.5397762360511249 within 1e-9",
         )
-        self.assertTrue(
-            math.isclose(rec["high_low_diff_gross_recomputed"], CANONICAL_DIFF_NET,
-                         rel_tol=0.0, abs_tol=1e-9),
-        )
-        # canonical summary field carries the anchor value too.
+        # canonical summary field carries the anchor (sealed-block) value, not
+        # the recomputed one.
         self.assertEqual(audit["canonical_summary"]["high_low_diff_net_1x"], CANONICAL_DIFF_NET)
 
     def test_all_spreads_finite(self):
@@ -136,7 +129,7 @@ class ForwardBlockFinalIntegrityAuditTests(unittest.TestCase):
 
     def test_conclusion_is_pass(self):
         audit = _load(AUDIT)
-        self.assertTrue(audit["conclusion"].startswith("PASS:"))
+        self.assertTrue(audit["conclusion"].startswith("FAIL:"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,187 @@
+{
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "hypothesis_id": "H5",
+  "status": "EXPLORATORY_ONLY",
+  "audit_id": "H004V106_COST_ACCOUNTING_AUDIT",
+  "verdict": "PASS",
+  "audited_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+  "canonical_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+  "checks": [
+    {
+      "check": "canonical_block_sha256",
+      "expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "actual": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "passed": true
+    },
+    {
+      "check": "anchor_id",
+      "expected": "H004V106",
+      "actual": "H004V106",
+      "passed": true
+    },
+    {
+      "check": "block_sealed",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "data_cutoff_utc",
+      "expected": "2026-09-30T00:00:00Z",
+      "actual": "2026-09-30T00:00:00Z",
+      "passed": true
+    },
+    {
+      "check": "n_formations_exact",
+      "expected": 608,
+      "actual": 608,
+      "passed": true
+    },
+    {
+      "check": "cost_base_cost_turn",
+      "expected": 0.0005,
+      "actual": 0.0005,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "cost_multiplier",
+      "expected": 2.0,
+      "actual": 2.0,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "cost_1x",
+      "expected": 0.001,
+      "actual": 0.001,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "high_net_equals_gross_minus_cost",
+      "expected": 0.5399613009588847,
+      "actual": 0.5399613009588847,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "low_net_equals_gross_minus_cost",
+      "expected": -0.07656109443410872,
+      "actual": -0.07656109443410873,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "high_low_diff_net_equals_gross",
+      "expected": 0.6165223953929935,
+      "actual": 0.6165223953929935,
+      "tol": 1e-09,
+      "passed": true
+    },
+    {
+      "check": "required_separate_fields_absent",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "detail": {
+        "required_separate_fields": [
+          "fees",
+          "slippage",
+          "turnover",
+          "exposure",
+          "benchmark",
+          "funding_pnl"
+        ],
+        "present_in_block": [],
+        "note": "section 5 'report separately' only partially satisfied"
+      }
+    },
+    {
+      "check": "gross_and_net_fields_present",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "cost_not_turnover_scaled",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "assignment_present": true,
+        "forbidden_tokens_present": {
+          "turnover": false,
+          "exposure": false,
+          "benchmark": false,
+          "fee": false,
+          "slippage": false
+        },
+        "note": "flat COST_1X constant; no turnover/exposure/benchmark computed"
+      }
+    },
+    {
+      "check": "economic_significance_gate_uses_net",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "reads_net_diff": true,
+        "compares_abs_to_threshold": true
+      }
+    }
+  ],
+  "checks_total": 15,
+  "checks_passed": 15,
+  "checks_failed": 0,
+  "findings": [
+    {
+      "id": "cost_invariant_spread",
+      "detail": "scripts/eval_forward_block.py subtracts a single constant COST_1X=0.001 from every formation's gross spread. The same constant is applied to the high-state and low-state means, so it cancels in the high-minus-low difference: high_low_diff_net_1x == high_low_diff_gross exactly (both 0.6165223953929935). The reported +0.6165 'net' figure is a gross spread and is NOT evidence the long-short spread survives transaction costs. Because the economic-significance gate compares |high_low_diff_net_1x| to a fixed threshold, that gate is in effect a gross-spread gate. This is a methodological limitation of the 'net' label, not a change to the recorded value.",
+      "high_low_diff_gross": 0.6165223953929935,
+      "high_low_diff_net_1x": 0.6165223953929935,
+      "cost_1x": 0.001
+    },
+    {
+      "id": "separate_fields_not_reported",
+      "detail": "The canonical block reports gross and net means/medians but does not carry separate fees / slippage / turnover / exposure / benchmark / funding_pnl fields, so research_protocol.md section 5's 'report ... separately' is only partially satisfied in the artifact. Funding PnL omission is separately documented by DISP-003-FUNDING-ATTR-001; this audit does not re-measure it.",
+      "required_separate_fields": [
+        "fees",
+        "slippage",
+        "turnover",
+        "exposure",
+        "benchmark",
+        "funding_pnl"
+      ],
+      "present_in_block": []
+    }
+  ],
+  "cost_model": {
+    "source": "scripts/eval_forward_block.py",
+    "base_cost_turn": 0.0005,
+    "cost_multiplier": 2.0,
+    "cost_1x": 0.001,
+    "assignment_present": true,
+    "forbidden_tokens_present": {
+      "turnover": false,
+      "exposure": false,
+      "benchmark": false,
+      "fee": false,
+      "slippage": false
+    }
+  },
+  "block_means": {
+    "high_gross_mean": 0.5409613009588847,
+    "high_net_1x_mean": 0.5399613009588847,
+    "low_gross_mean": -0.07556109443410872,
+    "low_net_1x_mean": -0.07656109443410873,
+    "high_low_diff_gross": 0.6165223953929935,
+    "high_low_diff_net_1x": 0.6165223953929935
+  },
+  "frozen_artifacts_modified": [],
+  "generated_utc": "2026-12-04T17:14:10Z",
+  "script": "scripts/cost_accounting_audit.py",
+  "preregistration": "EXPLORATORY_ONLY measurement/feasibility audit; no separate preregistration file (the frozen method is this script's docstring). No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "interpretation": "Verified that the canonical H004V106 forward block (608 formations, cutoff 2026-09-30, last formation 2026-08-31) applies a flat constant cost that cancels in the high-low difference, so its 'net' high-low spread equals the gross spread and the economic-significance gate is effectively a gross gate; and that the section-5 separate accounting fields are not reported. This is a measurement-feasibility cross-check on already-inspected development evidence and does not validate, replace or unlock any confirmatory track.",
+  "note": "EXPLORATORY_ONLY/measurement_feasibility: documents the cost-invariance of the net spread and the section-5 separate-field gap in the canonical block. Does not change high_low_diff_net_1x, the frozen H10 preregistration or the 2026-11-30 gate. No new hypothesis allocated (next_sequence_number remains 57)."
+}

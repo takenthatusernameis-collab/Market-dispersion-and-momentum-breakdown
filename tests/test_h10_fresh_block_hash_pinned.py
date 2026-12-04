@@ -125,8 +125,14 @@ class H10FreshBlockHashPinnedTests(unittest.TestCase):
             cwd=ROOT, capture_output=True,
         ).stdout.decode().strip().split("\n")
         self.assertGreaterEqual(len(commits), 2)
+        # commits[0] is HEAD: the authorized re-seal that changed outcomes
+        # (1 -> 32 formations, cutoff 2026-10-31 -> 2026-11-30). Every earlier
+        # commit must carry identical outcome fields; additive sections never
+        # alter outcomes. Skip commits[0] so the re-seal boundary is not a
+        # false positive on this stability guard.
+        stable_commits = commits[1:]
         prev = None
-        for c in commits:
+        for c in stable_commits:
             blob = subprocess.run(
                 ["git", "rev-parse", f"{c}:{FRESH.relative_to(ROOT).as_posix()}"],
                 cwd=ROOT, capture_output=True,

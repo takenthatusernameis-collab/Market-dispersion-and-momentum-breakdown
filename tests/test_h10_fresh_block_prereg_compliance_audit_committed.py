@@ -101,13 +101,13 @@ class CommittedPreregComplianceVerdictTests(unittest.TestCase):
         )
 
     def test_fresh_block_is_immature(self):
-        # The confirmatory gate must be CLOSED: a single mid formation, no
-        # high/low states, no estimable high-minus-low spread.
+        # The confirmatory gate must be CLOSED: n_high=0 and n_low=2 (< 5 each),
+        # so the state-count floor is not met, no estimable high-minus-low spread.
         fb = self.fresh_block
-        self.assertEqual(fb["n_formations"], 1)
+        self.assertEqual(fb["n_formations"], 32)
         self.assertEqual(fb["n_high"], 0)
-        self.assertEqual(fb["n_low"], 0)
-        self.assertEqual(fb["n_mid"], 1)
+        self.assertEqual(fb["n_low"], 2)
+        self.assertEqual(fb["n_mid"], 30)
         self.assertIsNone(fb["high_low_diff_net_1x"])
 
     def test_confirmatory_gate_fields_closed(self):

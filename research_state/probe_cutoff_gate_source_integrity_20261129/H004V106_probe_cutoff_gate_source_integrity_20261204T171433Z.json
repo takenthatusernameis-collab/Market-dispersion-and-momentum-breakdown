@@ -1,0 +1,147 @@
+{
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "hypothesis_id": "H5",
+  "status": "EXPLORATORY_ONLY",
+  "audit_id": "H004V106_CUTOFF_GATE_SOURCE_INTEGRITY",
+  "verdict": "PASS",
+  "audited_artifact": "scripts/probe_cutoff_gate.py",
+  "source_sha256": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+  "committed_blob_sha256": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+  "checks": [
+    {
+      "check": "gate_file_exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_expected_blob",
+      "expected": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+      "actual": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_git_blob",
+      "expected": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+      "actual": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+      "passed": true
+    },
+    {
+      "check": "gate_date_is_2026_10_29",
+      "expected": "2026-10-29",
+      "actual": "2026-10-29",
+      "passed": true
+    },
+    {
+      "check": "control_month_is_2026_09",
+      "expected": "2026-09",
+      "actual": "2026-09",
+      "passed": true
+    },
+    {
+      "check": "gate_met_requires_month_on_or_after_2026_10",
+      "expected": "2026-10",
+      "actual": "2026-10",
+      "passed": true
+    },
+    {
+      "check": "monthly_published_requires_both_monthly_endpoints",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "final_gate_requires_all_three_conditions",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "exit_code_zero_only_when_unblocked",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "request_header_is_accept_only",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "accept_only_header_present": true
+      }
+    },
+    {
+      "check": "no_credential_header_tokens",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "forbidden_header_tokens_present": {
+          "authorization": false,
+          "bearer": false,
+          "api-key": false,
+          "apikey": false,
+          "x-api": false,
+          "secret": false,
+          "password": false,
+          "token": false
+        }
+      }
+    },
+    {
+      "check": "audit_writes_outside_integrity_audit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "checks_total": 12,
+  "checks_passed": 12,
+  "checks_failed": 0,
+  "findings": [
+    {
+      "id": "cutoff_gate_source_integrity",
+      "detail": "scripts/probe_cutoff_gate.py on disk is byte-identical to its committed git blob (sha256 cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1); no silent edit to the load-bearing cutoff gate is present. The hard date gate is GATE_DATE=2026-10-29 with control month 2026-09; monthly publication requires both the monthly klines and monthly fundingRate endpoints to be HTTP 200; the gate is UNBLOCKED only when target_published and archive_alive and gate_met_by_month_end (target >= 2026-10); and the process exits 0 only when UNBLOCKED, 1 otherwise. The request sends only the Accept header and carries no credential-bearing header token.",
+      "disk_sha256": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+      "git_blob_sha256": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+      "gate_date": "2026-10-29",
+      "control_month": "2026-09",
+      "gate_month_min": "2026-10",
+      "forbidden_header_tokens_present": {
+        "authorization": false,
+        "bearer": false,
+        "api-key": false,
+        "apikey": false,
+        "x-api": false,
+        "secret": false,
+        "password": false,
+        "token": false
+      }
+    }
+  ],
+  "gate_constants": {
+    "gate_date": "2026-10-29",
+    "control_month": "2026-09",
+    "gate_month_min": "2026-10"
+  },
+  "request_header": {
+    "accept_only_header_present": true
+  },
+  "forbidden_header_tokens_present": {
+    "authorization": false,
+    "bearer": false,
+    "api-key": false,
+    "apikey": false,
+    "x-api": false,
+    "secret": false,
+    "password": false,
+    "token": false
+  },
+  "frozen_artifacts_modified": [],
+  "generated_utc": "2026-12-04T17:14:33Z",
+  "script": "scripts/probe_cutoff_gate_source_integrity_audit.py",
+  "preregistration": "EXPLORATORY_ONLY measurement/feasibility audit; no separate preregistration file (the frozen method is this script's docstring). No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "interpretation": "Verified that scripts/probe_cutoff_gate.py is byte-identical to its committed git blob and that its date gate, control month, monthly-publication rule and exit-code contract match the predeclared values. This is a source-integrity cross-check on committed sources and does not validate, replace or unlock any confirmatory track.",
+  "note": "EXPLORATORY_ONLY/measurement_feasibility: pins the probe_cutoff_gate source to its committed blob and re-derives its gate/control constants. Does not change any frozen artifact, the frozen H10 preregistration or the 2026-11-30 gate. No new hypothesis allocated (next_sequence_number remains 57)."
+}

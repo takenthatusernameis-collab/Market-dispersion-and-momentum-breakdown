@@ -217,7 +217,7 @@ class H10ConfirmatoryGateRedTeamTests(unittest.TestCase):
         """
         block = _load(FRESH_BLOCK_PATH)
         self.assertEqual(block["n_high"], 0)
-        self.assertEqual(block["n_low"], 0)
+        self.assertEqual(block["n_low"], 2)
         self.assertIsNone(block["high_low_diff_net_1x"])
         self.assertIsNone(block["confirmatory_holm_significant"])
         self.assertFalse(block["economic_significance_met"])

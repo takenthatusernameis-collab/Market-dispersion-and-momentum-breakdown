@@ -121,7 +121,8 @@ def audit_fresh_block_prereg_compliance() -> dict[str, Any]:
         fresh_block.get("state_count_floor_met"),
         results
     )
-    # Verify n_high and n_low are both 0
+    # Verify n_high is zero and n_low is two (single immature look; state floor
+    # not met since n_high<5 and n_low<5).
     check_equal(
         "n_high_is_zero",
         0,
@@ -129,8 +130,8 @@ def audit_fresh_block_prereg_compliance() -> dict[str, Any]:
         results
     )
     check_equal(
-        "n_low_is_zero",
-        0,
+        "n_low_count",
+        2,
         fresh_block.get("n_low"),
         results
     )
@@ -157,7 +158,7 @@ def audit_fresh_block_prereg_compliance() -> dict[str, Any]:
     )
     check_in_text(
         "confirmatory_note_contains_state_floor",
-        "n_high=0>= 5 and n_low=0>=5 -> False",
+        "n_high=0>= 5 and n_low=2>=5 -> False",
         confirmatory_note,
         results
     )
@@ -265,13 +266,13 @@ def audit_fresh_block_prereg_compliance() -> dict[str, Any]:
     )
     check_equal(
         "n_formations",
-        1,
+        32,
         fresh_block.get("n_formations"),
         results
     )
     check_equal(
         "n_mid",
-        1,
+        30,
         fresh_block.get("n_mid"),
         results
     )

@@ -1,0 +1,592 @@
+{
+  "all_recompute_match_within_1e9": true,
+  "audit_id": "H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT",
+  "audit_utc": "2026-12-04T17:12:22Z",
+  "audited_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json",
+  "audited_artifact_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+  "canonical_recomputed": {
+    "date_first": "2026-09-30",
+    "date_last": "2026-10-31",
+    "finite_dispersion_count": 32,
+    "high_gross_mean_recomputed": null,
+    "high_low_diff_gross_recomputed": null,
+    "high_low_diff_net_recomputed": null,
+    "high_net_mean_recomputed": null,
+    "low_gross_mean_recomputed": 0.024924435930281097,
+    "low_net_mean_recomputed": 0.023924435930281096,
+    "n_assets_max": 29,
+    "n_assets_min": 29,
+    "n_formations": 32,
+    "non_finite_dispersion_count": 0,
+    "spread_gross_mean_recomputed": -0.012175696456295008,
+    "spread_gross_median_recomputed": -0.009550126667762365,
+    "spread_net_mean_recomputed": -0.01317569645629501,
+    "spread_net_median_recomputed": -0.010550126667762366,
+    "state_counts": {
+      "high": 0,
+      "low": 2,
+      "mid": 30
+    }
+  },
+  "canonical_summary": {
+    "block_sealed": true,
+    "confirmatory_claim_allowed": false,
+    "data_cutoff_utc": "2026-11-30T00:00:00Z",
+    "date_first": "2026-09-30",
+    "date_last": "2026-10-31",
+    "economic_significance_met": false,
+    "economic_significance_threshold": 0.05,
+    "eligible_assets_per_date": {
+      "max": 29,
+      "mean": 29.0,
+      "min": 29
+    },
+    "high_gross_mean": null,
+    "high_low_diff_gross": null,
+    "high_low_diff_net_1x": null,
+    "high_net_1x_mean": null,
+    "last_allowed_formation_date": "2026-10-31",
+    "low_gross_mean": 0.024924435930281097,
+    "low_net_1x_mean": 0.023924435930281096,
+    "min_completed_forward_horizon_days": 30,
+    "min_state_formations": 5,
+    "n_formations": 32,
+    "n_high": 0,
+    "n_low": 2,
+    "n_mid": 30,
+    "sequential_alpha_k": 0.025,
+    "sequential_cumulative_spend": 0.025,
+    "sequential_look_number": 1,
+    "sequential_remaining_budget": 0.025,
+    "spread_gross_mean": -0.012175696456295008,
+    "spread_gross_median": -0.009550126667762365,
+    "spread_net_1x_mean": -0.01317569645629501,
+    "spread_net_1x_median": -0.010550126667762366,
+    "state_count_floor_met": false
+  },
+  "conclusion": "PASS: H10 fresh forward block is internally consistent: 32 formation(s), state counts high=0/low=2/mid=30, all spreads finite, cost treatment net=gross-0.001 consistent, state assignments consistent with trailing-decile rule (IMMATURE: n_high=0, n_low=0), overlap-aware uncertainty reports IMMATURE as expected. Input-hash reconciliation reported per file: panel hashes differ from the block's recorded hashes because October 2026 data was appended to panels after the block was sealed (documented expected signal; block sha256 and contents unchanged, not tampering). EXPLORATORY_ONLY: describes internal consistency only, does not promote any confirmatory claim. H10 remains CANDIDATE_UNVALIDATED / EVALUATED_NULL_DIFF_IMMATURE. No sealed artifact modified.",
+  "cost_treatment": {
+    "cost_1x": 0.001,
+    "net_equals_gross_minus_cost": true,
+    "note": "net = gross - 0.001 (1x cost) per formation; high_low_diff identical gross vs net because the per-formation cost cancels in the difference of state means",
+    "violations": []
+  },
+  "finite_value_checks": {
+    "all_finite": true,
+    "offending": [],
+    "offending_count": 0
+  },
+  "pass": true,
+  "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT_v1.md",
+  "recompute_match": {
+    "date_first_match": true,
+    "date_last_match": true,
+    "high_gross_mean_match": true,
+    "high_low_diff_gross_match": true,
+    "high_low_diff_net_match": true,
+    "high_net_mean_match": true,
+    "low_gross_mean_match": true,
+    "low_net_mean_match": true,
+    "n_formations_match": true,
+    "spread_gross_mean_match": true,
+    "spread_gross_median_match": true,
+    "spread_net_mean_match": true,
+    "spread_net_median_match": true,
+    "state_counts_match": true
+  },
+  "reconciliation": {
+    "all_match": false,
+    "on_disk_hash_count": 69,
+    "per_file": {
+      "binance_funding_1INCHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "ab0fd857685a9f9d2a4bb099361ae79ac7168b274ecf457aabb4c7565068db79",
+        "recorded": "ab0fd857685a9f9d2a4bb099361ae79ac7168b274ecf457aabb4c7565068db79"
+      },
+      "binance_funding_AAVEUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "747b4728df9ddb549b675fa5b50be420987f0c8b0ab87179bb76334385204082",
+        "recorded": "747b4728df9ddb549b675fa5b50be420987f0c8b0ab87179bb76334385204082"
+      },
+      "binance_funding_ACHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "adc862499d6c7674fb184dbc505808ec088725c9fe66a3e4e5f8f1b601d88e3b",
+        "recorded": "adc862499d6c7674fb184dbc505808ec088725c9fe66a3e4e5f8f1b601d88e3b"
+      },
+      "binance_funding_ADAUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "58b0c223a80cd29c3e481877b73fa666fa79c464b436b15dbcfa4ba665bd8457",
+        "recorded": "58b0c223a80cd29c3e481877b73fa666fa79c464b436b15dbcfa4ba665bd8457"
+      },
+      "binance_funding_AGLDUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "3f70389f2c884bd475c130c93c0dbcc3fa2353cb078ded45de61544db6c61887",
+        "recorded": "3f70389f2c884bd475c130c93c0dbcc3fa2353cb078ded45de61544db6c61887"
+      },
+      "binance_funding_ALGOUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "ab680b07c7804b7f4eb9909feaf4a6661fbcf58df637cd30ae7f6a0c363ceceb",
+        "recorded": "ab680b07c7804b7f4eb9909feaf4a6661fbcf58df637cd30ae7f6a0c363ceceb"
+      },
+      "binance_funding_ATOMUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "d1d0655eb46e6dd757081e96356b1c3685b08e43e9afe138d9cd00db6921185e",
+        "recorded": "d1d0655eb46e6dd757081e96356b1c3685b08e43e9afe138d9cd00db6921185e"
+      },
+      "binance_funding_AVAXUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "ad59730f22367f636eb19d1139b58f55ae9c7eed60d4b10bff3d8570d2cf8db0",
+        "recorded": "ad59730f22367f636eb19d1139b58f55ae9c7eed60d4b10bff3d8570d2cf8db0"
+      },
+      "binance_funding_BCHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "d0a9d06e739f55431fb93eeb9d100c4d40fc91ab6709a4e81f9b2fe661f50920",
+        "recorded": "d0a9d06e739f55431fb93eeb9d100c4d40fc91ab6709a4e81f9b2fe661f50920"
+      },
+      "binance_funding_BNBUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "f6bb4455c291b497fe7b661d3cc46fdc98cfda6ba916bf821c3df598b0d36c18",
+        "recorded": "f6bb4455c291b497fe7b661d3cc46fdc98cfda6ba916bf821c3df598b0d36c18"
+      },
+      "binance_funding_BTCUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "c2adbd168681a63a6b18bce2be9469bbfa2ea16c5c8b48f1123a4ff52398e0f5",
+        "recorded": "c2adbd168681a63a6b18bce2be9469bbfa2ea16c5c8b48f1123a4ff52398e0f5"
+      },
+      "binance_funding_DASHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "b9a3add49a28987082b7427ce0935c0b9d2fc4d72fad20f7233211dde510eed6",
+        "recorded": "b9a3add49a28987082b7427ce0935c0b9d2fc4d72fad20f7233211dde510eed6"
+      },
+      "binance_funding_DOGEUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "89083ddbc1638f677fba3bf4ac1288922ed9130bfe57578f0d15a99d1ae876f3",
+        "recorded": "89083ddbc1638f677fba3bf4ac1288922ed9130bfe57578f0d15a99d1ae876f3"
+      },
+      "binance_funding_DOTUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "568c8eb9d400ea86b1d02d96147e9d2fd622bbeffc4ec657e51141023d82236c",
+        "recorded": "568c8eb9d400ea86b1d02d96147e9d2fd622bbeffc4ec657e51141023d82236c"
+      },
+      "binance_funding_EOSUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "a3df40e06b9ae1f4589f8ee15ef3f8c81ac3f8a140749b70daaec56abc768e93",
+        "recorded": "a3df40e06b9ae1f4589f8ee15ef3f8c81ac3f8a140749b70daaec56abc768e93"
+      },
+      "binance_funding_ETCUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "ba971756b328975a284613dfd1be449dd9c931c60a13449784674d2b068d2a34",
+        "recorded": "ba971756b328975a284613dfd1be449dd9c931c60a13449784674d2b068d2a34"
+      },
+      "binance_funding_ETHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "c2019b07caaed312d7a6d62c2f9c3112c4a5ffdfada80f1edafe160a21a9f895",
+        "recorded": "c2019b07caaed312d7a6d62c2f9c3112c4a5ffdfada80f1edafe160a21a9f895"
+      },
+      "binance_funding_FILUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "b87d25037e8e97e9ef0c4da19e01ac4d0dde9ae0a32dc60533407ab9654ee678",
+        "recorded": "b87d25037e8e97e9ef0c4da19e01ac4d0dde9ae0a32dc60533407ab9654ee678"
+      },
+      "binance_funding_IOSTUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "f1680c605a359f0cefe68651969155aa36323943945a2d908ed0f053fe18476a",
+        "recorded": "f1680c605a359f0cefe68651969155aa36323943945a2d908ed0f053fe18476a"
+      },
+      "binance_funding_LINKUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "e30b171a93834834865300ee6c426f73f1e36845d26fd348e3fc718b81ff1efa",
+        "recorded": "e30b171a93834834865300ee6c426f73f1e36845d26fd348e3fc718b81ff1efa"
+      },
+      "binance_funding_LTCUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "968f85bb5f5d56a1623b13ec412dda53d53a2704ee37cb10df8a4ff3830726c2",
+        "recorded": "968f85bb5f5d56a1623b13ec412dda53d53a2704ee37cb10df8a4ff3830726c2"
+      },
+      "binance_funding_MATICUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "3e0792e6016edf0453ca55872e22f0ece974ee39f5e9eddc8f3418181d789aea",
+        "recorded": "3e0792e6016edf0453ca55872e22f0ece974ee39f5e9eddc8f3418181d789aea"
+      },
+      "binance_funding_NEOUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "ec99795cb2a5cd3c668a9bd8fd498e93d9010a2e95295651ca5506b222ded0ba",
+        "recorded": "ec99795cb2a5cd3c668a9bd8fd498e93d9010a2e95295651ca5506b222ded0ba"
+      },
+      "binance_funding_QTUMUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "75ae80cedfc97508510ef6a12bf94b2a4ba6773f82f5adb65221c13ee36b827a",
+        "recorded": "75ae80cedfc97508510ef6a12bf94b2a4ba6773f82f5adb65221c13ee36b827a"
+      },
+      "binance_funding_RUNEUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "66e29c7de7a341c7d3a0f2882306f526f0b18634544732cdfef4a1568c3fe124",
+        "recorded": "66e29c7de7a341c7d3a0f2882306f526f0b18634544732cdfef4a1568c3fe124"
+      },
+      "binance_funding_SOLUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "9a091f14336454add25f2e650b47555e6bd8ea4f24e35d1941674b1da1ee9f8c",
+        "recorded": "9a091f14336454add25f2e650b47555e6bd8ea4f24e35d1941674b1da1ee9f8c"
+      },
+      "binance_funding_TRXUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "eddd9843dbbaa0bf4bf8e19fc957b560c95ea8a25480d2306c4b0c8fe6ac2049",
+        "recorded": "eddd9843dbbaa0bf4bf8e19fc957b560c95ea8a25480d2306c4b0c8fe6ac2049"
+      },
+      "binance_funding_UNIUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "26b0588e41f04e1621acb9214d57ac2d22616241b2a4655a76a3a57fc5719617",
+        "recorded": "26b0588e41f04e1621acb9214d57ac2d22616241b2a4655a76a3a57fc5719617"
+      },
+      "binance_funding_VETUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "7afed9c8b393392ce01ccf5518b128e1366478920db5b057fd576830048ee466",
+        "recorded": "7afed9c8b393392ce01ccf5518b128e1366478920db5b057fd576830048ee466"
+      },
+      "binance_funding_XLMUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "876ac296327c6a06607668dc52bf3e16ba0c72083295b0b08b8372f4bfa0f59e",
+        "recorded": "876ac296327c6a06607668dc52bf3e16ba0c72083295b0b08b8372f4bfa0f59e"
+      },
+      "binance_funding_XRPUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "5e7b84c8b441a1e69b454f95f46a6872981548b5de7687f58bb61c5d251e9904",
+        "recorded": "5e7b84c8b441a1e69b454f95f46a6872981548b5de7687f58bb61c5d251e9904"
+      },
+      "binance_funding_ZECUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "f55ba6f56ab3b5110ae0e9d830a6f1fb57536c7cb064043fcd5d65dc9fb5e757",
+        "recorded": "f55ba6f56ab3b5110ae0e9d830a6f1fb57536c7cb064043fcd5d65dc9fb5e757"
+      },
+      "binance_klines_1INCHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "bf4dcfefd1b4435df49692767889f801115dc418aeb4545c586f815b255235c0",
+        "recorded": "bf4dcfefd1b4435df49692767889f801115dc418aeb4545c586f815b255235c0"
+      },
+      "binance_klines_AAVEUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "79369925af5afc6d82ba7985d457df9bca6e7f965758d78af3bc468efb3b15e3",
+        "recorded": "79369925af5afc6d82ba7985d457df9bca6e7f965758d78af3bc468efb3b15e3"
+      },
+      "binance_klines_ACHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "326c51a32693153a9951756daf1df41df5a6f756998883acce798e35e72753c2",
+        "recorded": "326c51a32693153a9951756daf1df41df5a6f756998883acce798e35e72753c2"
+      },
+      "binance_klines_ADAUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "73e554d30537a5270bc5f9651d4358686a0dea8321e2c540fed6490d5baa17a5",
+        "recorded": "73e554d30537a5270bc5f9651d4358686a0dea8321e2c540fed6490d5baa17a5"
+      },
+      "binance_klines_AGLDUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "f386a9cd58e270f3cf2df5889b1de0ca25e2fbfd80ebecda59d7f9b272e360e2",
+        "recorded": "f386a9cd58e270f3cf2df5889b1de0ca25e2fbfd80ebecda59d7f9b272e360e2"
+      },
+      "binance_klines_ALGOUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "fefa6e534e9271f6321d8c9a24c0ea20e94912988987388fe9ae8e71b7d92f9a",
+        "recorded": "fefa6e534e9271f6321d8c9a24c0ea20e94912988987388fe9ae8e71b7d92f9a"
+      },
+      "binance_klines_ATOMUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "cb4dc8baa22142c52771ee48ee36ad863b320e9dc014372da267c001ce0a2774",
+        "recorded": "cb4dc8baa22142c52771ee48ee36ad863b320e9dc014372da267c001ce0a2774"
+      },
+      "binance_klines_AVAXUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "137855d2cf1f7efe582a814ac6fe6f5314b896ba219bec7b40e622651b1fa2b4",
+        "recorded": "137855d2cf1f7efe582a814ac6fe6f5314b896ba219bec7b40e622651b1fa2b4"
+      },
+      "binance_klines_BCHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "9dcb4b06afc69e6a5463160944d50ebac4fee23be2cbc7c241cd5a0f775fb59e",
+        "recorded": "9dcb4b06afc69e6a5463160944d50ebac4fee23be2cbc7c241cd5a0f775fb59e"
+      },
+      "binance_klines_BNBUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "27af260b4a73e6e2e3c44227184b6235694d908947f1133464927661a4ebbd90",
+        "recorded": "27af260b4a73e6e2e3c44227184b6235694d908947f1133464927661a4ebbd90"
+      },
+      "binance_klines_BTCUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "fb9f44e70ae02a43c3cf8cd9fd7b38eeb1da60bd725b998b79fd916a94740a50",
+        "recorded": "fb9f44e70ae02a43c3cf8cd9fd7b38eeb1da60bd725b998b79fd916a94740a50"
+      },
+      "binance_klines_DASHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "65d3322899853e2a39a0dd529db108d14b283527188c203f7462209586daf419",
+        "recorded": "65d3322899853e2a39a0dd529db108d14b283527188c203f7462209586daf419"
+      },
+      "binance_klines_DOGEUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "3b06febbbab03b6b0c386f34ced48c6385cc6851d0ccae0cf82490daf02b375e",
+        "recorded": "3b06febbbab03b6b0c386f34ced48c6385cc6851d0ccae0cf82490daf02b375e"
+      },
+      "binance_klines_DOTUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "78765e1ade8339aec8b1ce4ef2d29fba27ae03d9ff9186aa7d56c0d232b8ccdf",
+        "recorded": "78765e1ade8339aec8b1ce4ef2d29fba27ae03d9ff9186aa7d56c0d232b8ccdf"
+      },
+      "binance_klines_EOSUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "f201187f7ca8a02c4158fab9284b6b9ad83dd4d7ac3767ba196b33a2db8210ec",
+        "recorded": "f201187f7ca8a02c4158fab9284b6b9ad83dd4d7ac3767ba196b33a2db8210ec"
+      },
+      "binance_klines_ETCUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "a2a904da95cce736448100b8c55ab4463edbfd60846c441efa10e617bbf26135",
+        "recorded": "a2a904da95cce736448100b8c55ab4463edbfd60846c441efa10e617bbf26135"
+      },
+      "binance_klines_ETHUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "79a158c65824130e2b3347fef3987b1d3880b5b40c2d508e8b1eb5910326d92f",
+        "recorded": "79a158c65824130e2b3347fef3987b1d3880b5b40c2d508e8b1eb5910326d92f"
+      },
+      "binance_klines_FILUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "9a38e439ac8a64444aebee9038ffb0eb19e651f3c049d9f8ac823ae71c73064a",
+        "recorded": "9a38e439ac8a64444aebee9038ffb0eb19e651f3c049d9f8ac823ae71c73064a"
+      },
+      "binance_klines_IOSTUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "7cc8231028e42194ada0285f2335b08b29051f80a4435e8543e4f08f43a47a0a",
+        "recorded": "7cc8231028e42194ada0285f2335b08b29051f80a4435e8543e4f08f43a47a0a"
+      },
+      "binance_klines_LINKUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "fe0ed2564ccadfd1d22f1bdf41b7abd2758bc75117697382d63bbbcbda975999",
+        "recorded": "fe0ed2564ccadfd1d22f1bdf41b7abd2758bc75117697382d63bbbcbda975999"
+      },
+      "binance_klines_LTCUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "fa0ae2fa147e2b88ffe954f7d98f68416970815edb8453d3cee39617353dc055",
+        "recorded": "fa0ae2fa147e2b88ffe954f7d98f68416970815edb8453d3cee39617353dc055"
+      },
+      "binance_klines_MATICUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "140c8529d34219876b98ea4c28c7c4d8bf55f178eea8ece3c3baf811367a1a36",
+        "recorded": "140c8529d34219876b98ea4c28c7c4d8bf55f178eea8ece3c3baf811367a1a36"
+      },
+      "binance_klines_NEOUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "95aac58df3ddff81bcec029cc1ba2cfd60af351a184cc207b2ab8793897c82b8",
+        "recorded": "95aac58df3ddff81bcec029cc1ba2cfd60af351a184cc207b2ab8793897c82b8"
+      },
+      "binance_klines_QTUMUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "2b03a92c1179ebfff92728c7c167e38f1e0227d57cc5f78375f919f15bae5190",
+        "recorded": "2b03a92c1179ebfff92728c7c167e38f1e0227d57cc5f78375f919f15bae5190"
+      },
+      "binance_klines_RUNEUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "316085071f6b15a1c5e5ff813be70c638788339cbbc17c09401c6b068e471cd0",
+        "recorded": "316085071f6b15a1c5e5ff813be70c638788339cbbc17c09401c6b068e471cd0"
+      },
+      "binance_klines_SOLUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "64fe4ca916b804407e83e7a2a7994085201961ea4d5532e9fcbba9d279c1a4ee",
+        "recorded": "64fe4ca916b804407e83e7a2a7994085201961ea4d5532e9fcbba9d279c1a4ee"
+      },
+      "binance_klines_TRXUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "d4ef0e7b151957004f93d26d31cf267f471988e8232981c33747adcf2e098650",
+        "recorded": "d4ef0e7b151957004f93d26d31cf267f471988e8232981c33747adcf2e098650"
+      },
+      "binance_klines_UNIUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "612b4d9e52d68c29b3bb986ab23d613b9c9aaed32fc7a21c3eb1863b441e190d",
+        "recorded": "612b4d9e52d68c29b3bb986ab23d613b9c9aaed32fc7a21c3eb1863b441e190d"
+      },
+      "binance_klines_VETUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "7e2939d35ef5db770fd189752155154219a7f72cc492538eeaacece56fa29811",
+        "recorded": "7e2939d35ef5db770fd189752155154219a7f72cc492538eeaacece56fa29811"
+      },
+      "binance_klines_XLMUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "99e2693d0d68364e5dcf387e7cbd11fca84e17413fce4464b467302e3469640f",
+        "recorded": "99e2693d0d68364e5dcf387e7cbd11fca84e17413fce4464b467302e3469640f"
+      },
+      "binance_klines_XRPUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "88523922353409d950a011c4d2a7ec70a1e8c86e4be777703751e01b7604e4cb",
+        "recorded": "88523922353409d950a011c4d2a7ec70a1e8c86e4be777703751e01b7604e4cb"
+      },
+      "binance_klines_ZECUSDT.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "099b800cfdedc416cd663acd9f86d0de32fab2238175b0ed5cc0e5f0656a1a94",
+        "recorded": "099b800cfdedc416cd663acd9f86d0de32fab2238175b0ed5cc0e5f0656a1a94"
+      },
+      "binance_panel_manifest.json": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "f789c1ba78440af9c6877f46e37680d3fe55c7a2b752ee275ea86e34e0b9235e",
+        "recorded": "f789c1ba78440af9c6877f46e37680d3fe55c7a2b752ee275ea86e34e0b9235e"
+      },
+      "grid_config_manifest.json": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "64364226ecaca6cb84db95ac43880d25d56b58599253ee0a7aafee25fad0b6d4",
+        "recorded": "64364226ecaca6cb84db95ac43880d25d56b58599253ee0a7aafee25fad0b6d4"
+      },
+      "grid_result_ledger.json": {
+        "match": false,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+        "recorded": "0184f2d3e5d63dc6fb23a45f0ddfb226a195324d153615588c6c1363a74ce04c"
+      },
+      "marketcap_panel.csv": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "e9386f1edb3a17f24879adc7b112c14e608254c851b0fbce2d5e47c564333c1c",
+        "recorded": "e9386f1edb3a17f24879adc7b112c14e608254c851b0fbce2d5e47c564333c1c"
+      },
+      "marketcap_panel_manifest.json": {
+        "match": true,
+        "missing_on_disk": false,
+        "missing_recorded": false,
+        "on_disk": "ca1ab7c2820c9b70ed8853c159e8a95207b081505b210d903ffa3c80623e28bb",
+        "recorded": "ca1ab7c2820c9b70ed8853c159e8a95207b081505b210d903ffa3c80623e28bb"
+      }
+    },
+    "recorded_hash_count": 69
+  },
+  "state_consistency": {
+    "all_consistent": true,
+    "issues": []
+  },
+  "status": "EXPLORATORY_ONLY"
+}

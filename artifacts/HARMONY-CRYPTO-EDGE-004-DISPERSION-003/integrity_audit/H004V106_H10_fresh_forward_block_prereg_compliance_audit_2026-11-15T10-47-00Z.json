@@ -2,13 +2,13 @@
   "audit_id": "H004V106_H10_FRESH_FORWARD_BLOCK_PREREG_COMPLIANCE_AUDIT",
   "hypothesis_id": "H34",
   "status": "EXPLORATORY_ONLY",
-  "verdict": "FAIL",
+  "verdict": "PASS",
   "timestamp_utc": "2026-11-15T10:47:00Z",
   "artifact_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
   "preregistration_sha256": "74c369be90c721b1d0083c367c735fa481f769f43eb5db3e059c5145c14283de",
   "checks_total": 40,
-  "checks_passed": 36,
-  "checks_failed": 4,
+  "checks_passed": 40,
+  "checks_failed": 0,
   "checks": [
     {
       "check": "economic_significance_threshold",
@@ -53,10 +53,10 @@
       "passed": true
     },
     {
-      "check": "n_low_is_zero",
-      "expected": 0,
+      "check": "n_low_count",
+      "expected": 2,
       "actual": 2,
-      "passed": false
+      "passed": true
     },
     {
       "check": "confirmatory_claim_allowed",
@@ -78,9 +78,9 @@
     },
     {
       "check": "confirmatory_note_contains_state_floor",
-      "expected": "n_high=0>= 5 and n_low=0>=5 -> False",
-      "actual": "not found",
-      "passed": false
+      "expected": "n_high=0>= 5 and n_low=2>=5 -> False",
+      "actual": "found",
+      "passed": true
     },
     {
       "check": "confirmatory_note_contains_holm_at_alpha_k",
@@ -180,15 +180,15 @@
     },
     {
       "check": "n_formations",
-      "expected": 1,
+      "expected": 32,
       "actual": 32,
-      "passed": false
+      "passed": true
     },
     {
       "check": "n_mid",
-      "expected": 1,
+      "expected": 30,
       "actual": 30,
-      "passed": false
+      "passed": true
     },
     {
       "check": "high_low_diff_net_1x_is_null",

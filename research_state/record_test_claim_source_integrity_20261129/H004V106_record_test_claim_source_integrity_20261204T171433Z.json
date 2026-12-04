@@ -1,0 +1,181 @@
+{
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "hypothesis_id": "H5",
+  "status": "EXPLORATORY_ONLY",
+  "audit_id": "H004V106_RECORD_TEST_CLAIM_SOURCE_INTEGRITY",
+  "verdict": "PASS",
+  "audited_artifact": "scripts/record_test_claim.py",
+  "source_sha256": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+  "committed_blob_sha256": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+  "checks": [
+    {
+      "check": "script_file_exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_expected_blob",
+      "expected": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+      "actual": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_git_blob",
+      "expected": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+      "actual": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+      "passed": true
+    },
+    {
+      "check": "snapshot_path_is_verified_test_claim_claim_snapshot_json",
+      "expected": "verified_test_claim_claim_snapshot.json",
+      "actual": "verified_test_claim_claim_snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "manifest_path_is_run_manifest_json",
+      "expected": "run_manifest.json",
+      "actual": "run_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "claim_format_is_run_run_failures",
+      "expected": "^(\\d+)/(\\d+)/(\\d+)$",
+      "actual": "^(\\d+)/(\\d+)/(\\d+)$",
+      "passed": true
+    },
+    {
+      "check": "suite_command_is_unittest_discover",
+      "expected": "python3 -m unittest discover -s tests",
+      "actual": "python3 -m unittest discover -s tests",
+      "passed": true
+    },
+    {
+      "check": "input_dirs_are_tests_and_scripts",
+      "expected": [
+        "tests",
+        "scripts"
+      ],
+      "actual": [
+        "tests",
+        "scripts"
+      ],
+      "passed": true
+    },
+    {
+      "check": "discovery_prefix_is_test",
+      "expected": "test",
+      "actual": "test",
+      "passed": true
+    },
+    {
+      "check": "snapshot_only_written_on_passing_suite",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "snapshot_not_written_on_fail": true,
+        "pass_gate": true
+      }
+    },
+    {
+      "check": "no_credential_header_tokens",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "forbidden_header_tokens_present": {
+          "authorization": false,
+          "bearer": false,
+          "api-key": false,
+          "apikey": false,
+          "x-api": false,
+          "secret": false,
+          "password": false,
+          "token": false
+        }
+      }
+    },
+    {
+      "check": "audit_writes_outside_integrity_audit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "stdlib_only_no_numpy_pandas_import",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "no_network_imports",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "checks_total": 14,
+  "checks_passed": 14,
+  "checks_failed": 0,
+  "findings": [
+    {
+      "id": "record_test_claim_source_integrity",
+      "detail": "scripts/record_test_claim.py on disk is byte-identical to its committed git blob (sha256 b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55); no silent edit to the verified-test-claim writer is present. SNAPSHOT_PATH pins research_state/verified_test_claim_claim_snapshot.json; MANIFEST_PATH pins research_state/run_manifest.json; CLAIM_FORMAT pins ^(\\d+)/(\\d+)/(\\d+)$; the suite command is python3 -m unittest discover -s tests; INPUT_DIRS is ('tests', 'scripts') with discovery prefix test; the snapshot is written only when the suite passes; the source carries no credential-bearing header token; it uses only stdlib (hashlib/json/re/subprocess/sys/pathlib/time), performs local file I/O plus a local subprocess running the unittest suite (no network), and writes its artifact outside the pinned integrity_audit/ directory.",
+      "disk_sha256": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+      "git_blob_sha256": "b845a6deda30bf3d5ea825e2f9887f23e879bd23b3d76ef7bf423b07e7fc6f55",
+      "snapshot_file": "verified_test_claim_claim_snapshot.json",
+      "manifest_file": "run_manifest.json",
+      "claim_format": "^(\\d+)/(\\d+)/(\\d+)$",
+      "suite_command": "python3 -m unittest discover -s tests",
+      "input_dirs": [
+        "tests",
+        "scripts"
+      ],
+      "discovery_prefix": "test",
+      "snapshot_only_written_on_pass": {
+        "snapshot_not_written_on_fail": true,
+        "pass_gate": true
+      },
+      "forbidden_header_tokens_present": {
+        "authorization": false,
+        "bearer": false,
+        "api-key": false,
+        "apikey": false,
+        "x-api": false,
+        "secret": false,
+        "password": false,
+        "token": false
+      }
+    }
+  ],
+  "snapshot_file": "verified_test_claim_claim_snapshot.json",
+  "manifest_file": "run_manifest.json",
+  "claim_format": "^(\\d+)/(\\d+)/(\\d+)$",
+  "suite_command": "python3 -m unittest discover -s tests",
+  "input_dirs": [
+    "tests",
+    "scripts"
+  ],
+  "discovery_prefix": "test",
+  "snapshot_only_written_on_pass": {
+    "snapshot_not_written_on_fail": true,
+    "pass_gate": true
+  },
+  "forbidden_header_tokens_present": {
+    "authorization": false,
+    "bearer": false,
+    "api-key": false,
+    "apikey": false,
+    "x-api": false,
+    "secret": false,
+    "password": false,
+    "token": false
+  },
+  "frozen_artifacts_modified": [],
+  "generated_utc": "2026-12-04T17:14:33Z",
+  "script": "scripts/record_test_claim_source_integrity_audit.py",
+  "preregistration": "EXPLORATORY_ONLY measurement/feasibility audit; no separate preregistration file (the frozen method is this script's docstring). No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "interpretation": "Verified that scripts/record_test_claim.py is byte-identical to its committed git blob and that its snapshot path, manifest path, claim format, suite command, input-directory set, discovery prefix, snapshot-only-on-pass rule and credential-free local-I/O surface match the predeclared contract. This is a source-integrity cross-check on committed sources and does not validate, replace or unlock any confirmatory track.",
+  "note": "EXPLORATORY_ONLY/measurement_feasibility: pins the record_test_claim source to its committed blob and re-derives its verified-test-claim contract. Does not change any frozen artifact, the frozen H10 preregistration or the 2026-11-30 gate. No new hypothesis allocated (next_sequence_number remains 57)."
+}

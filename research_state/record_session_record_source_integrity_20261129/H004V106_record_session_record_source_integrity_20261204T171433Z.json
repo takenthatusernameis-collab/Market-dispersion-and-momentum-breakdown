@@ -1,0 +1,206 @@
+{
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "hypothesis_id": "H5",
+  "status": "EXPLORATORY_ONLY",
+  "audit_id": "H004V106_RECORD_SESSION_RECORD_SOURCE_INTEGRITY",
+  "verdict": "PASS",
+  "audited_artifact": "scripts/record_session_record.py",
+  "source_sha256": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+  "committed_blob_sha256": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+  "checks": [
+    {
+      "check": "script_file_exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_expected_blob",
+      "expected": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+      "actual": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+      "passed": true
+    },
+    {
+      "check": "disk_sha256_matches_git_blob",
+      "expected": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+      "actual": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+      "passed": true
+    },
+    {
+      "check": "required_fields_are_session_id_timestamp_action_outcome_verification",
+      "expected": [
+        "session_id",
+        "timestamp_utc",
+        "action",
+        "outcome",
+        "verification"
+      ],
+      "actual": [
+        "session_id",
+        "timestamp_utc",
+        "action",
+        "outcome",
+        "verification"
+      ],
+      "passed": true
+    },
+    {
+      "check": "session_id_prefix_enforced",
+      "expected": "session_",
+      "actual": "session_",
+      "passed": true
+    },
+    {
+      "check": "record_key_produces_session_record_stem_key",
+      "expected": "session_record_",
+      "actual": "session_record_",
+      "passed": true
+    },
+    {
+      "check": "manifest_path_is_research_state_run_manifest_json",
+      "expected": [
+        "research_state",
+        "run_manifest.json"
+      ],
+      "actual": [
+        "research_state",
+        "run_manifest.json"
+      ],
+      "passed": true
+    },
+    {
+      "check": "session_records_idempotent_append_and_sort",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "session_records_setdefault": true,
+        "idempotent_append": true,
+        "sorted_index": true
+      }
+    },
+    {
+      "check": "session_record_latest_and_last_updated_utc_updated",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "latest_repointed": true,
+        "last_updated_set": true
+      }
+    },
+    {
+      "check": "no_credential_header_tokens",
+      "expected": true,
+      "actual": true,
+      "passed": true,
+      "detail": {
+        "forbidden_header_tokens_present": {
+          "authorization": false,
+          "bearer": false,
+          "api-key": false,
+          "apikey": false,
+          "x-api": false,
+          "secret": false,
+          "password": false,
+          "token": false
+        }
+      }
+    },
+    {
+      "check": "audit_writes_outside_integrity_audit",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "stdlib_only_no_numpy_pandas_import",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "check": "no_network_imports",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "checks_total": 13,
+  "checks_passed": 13,
+  "checks_failed": 0,
+  "findings": [
+    {
+      "id": "record_session_record_source_integrity",
+      "detail": "scripts/record_session_record.py on disk is byte-identical to its committed git blob (sha256 739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013); no silent edit to the durable-state session-record writer is present. REQUIRED pins (session_id, timestamp_utc, action, outcome, verification); session_id must start with 'session_'; record_key produces a 'session_record_<stem>' manifest key; the manifest path is research_state/run_manifest.json; the script idempotently appends to session_records, sorts the index, repoints session_record_latest and sets last_updated_utc; it uses only stdlib (json/sys/pathlib), performs local file I/O only (no network, no credential-bearing header token), and writes its artifact outside the pinned integrity_audit/ directory.",
+      "disk_sha256": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+      "git_blob_sha256": "739c157de4d3075bf5a74139ecb4659662989273e9c9f1dd68397773b1181013",
+      "required_fields": [
+        "session_id",
+        "timestamp_utc",
+        "action",
+        "outcome",
+        "verification"
+      ],
+      "session_id_prefix": "session_",
+      "key_prefix": "session_record_",
+      "manifest_dir": "research_state",
+      "manifest_file": "run_manifest.json",
+      "session_records_append": {
+        "session_records_setdefault": true,
+        "idempotent_append": true,
+        "sorted_index": true
+      },
+      "latest_pointer": {
+        "latest_repointed": true,
+        "last_updated_set": true
+      },
+      "forbidden_header_tokens_present": {
+        "authorization": false,
+        "bearer": false,
+        "api-key": false,
+        "apikey": false,
+        "x-api": false,
+        "secret": false,
+        "password": false,
+        "token": false
+      }
+    }
+  ],
+  "required_fields": [
+    "session_id",
+    "timestamp_utc",
+    "action",
+    "outcome",
+    "verification"
+  ],
+  "session_id_prefix": "session_",
+  "key_prefix": "session_record_",
+  "manifest_dir": "research_state",
+  "manifest_file": "run_manifest.json",
+  "session_records_append": {
+    "session_records_setdefault": true,
+    "idempotent_append": true,
+    "sorted_index": true
+  },
+  "latest_pointer": {
+    "latest_repointed": true,
+    "last_updated_set": true
+  },
+  "forbidden_header_tokens_present": {
+    "authorization": false,
+    "bearer": false,
+    "api-key": false,
+    "apikey": false,
+    "x-api": false,
+    "secret": false,
+    "password": false,
+    "token": false
+  },
+  "frozen_artifacts_modified": [],
+  "generated_utc": "2026-12-04T17:14:33Z",
+  "script": "scripts/record_session_record_source_integrity_audit.py",
+  "preregistration": "EXPLORATORY_ONLY measurement/feasibility audit; no separate preregistration file (the frozen method is this script's docstring). No new hypothesis allocated (registry next_sequence_number remains 57).",
+  "interpretation": "Verified that scripts/record_session_record.py is byte-identical to its committed git blob and that its required fields, session_id prefix rule, manifest key shape, idempotent session_records indexing, latest-pointer repointing and last_updated_utc update match the predeclared contract. This is a source-integrity cross-check on committed sources and does not validate, replace or unlock any confirmatory track.",
+  "note": "EXPLORATORY_ONLY/measurement_feasibility: pins the record_session_record source to its committed blob and re-derives its durable-state contract. Does not change any frozen artifact, the frozen H10 preregistration or the 2026-11-30 gate. No new hypothesis allocated (next_sequence_number remains 57)."
+}
