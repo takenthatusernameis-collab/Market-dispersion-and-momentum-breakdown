@@ -1,4 +1,10 @@
-# Agent Handoff — 2026-12-05T04:47:24Z (current session)
+## Session summary — 2026-12-05T13:51:25Z (current session)
+- **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 1823 run, 75 failures, 49 errors, 60 skipped. NOT GREEN. Prior committed-audit regeneration is in the committed tree; remaining failures are pinned-value/verdict drift plus seam/durable-state/panel/f1-fidelity categories.
+- **Working tree:** clean (prior changes already committed).
+- **Next agent:** continue finishing committed-audit pinned-value updates → committed group green; then seam/f1/panel/durable-state; then GREEN; then record_test_claim; then commit; then re-quote suite count + probe census in agent_task_message.md and append to this handoff.
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`); fresh block IMMATURE at k=1; no confirmatory claim. Next real decision point 2026-12-09.
+
+
 
 ## Session summary — 2026-12-05T04:47:24Z (current session — IN PROGRESS / handed off)
 - **Frontier pin corrected:** disk/committed `universe_frontier.json` sha256 is `2219cb38…`, but ~30 scripts + ~20 tests still pinned the stale `6c3d4451…`. Updated all pinned literals to `2219cb38…` (scripts/ and tests/). This alone resolved ~24 of the post-refresh suite failures (expanding_universe, h10_maturity, prereg_compliance, frozen_tree frontier pins, panel_archive_probe, panel_wave_* normalizations/acquisitions).
