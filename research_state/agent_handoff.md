@@ -1,4 +1,29 @@
-## Session summary — 2026-12-05T13:51:25Z (current session)
+## Session summary — 2026-12-05T22:05:00Z (current session)
+- **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, **60 failures**, 7 skipped. NOT GREEN (down from 90 failures at session start).
+- **Committed-audit group — GREEN this session (9 modules):** `test_integrity_audit_reference_consistency(_committed)`, `test_preregistration_coverage_audit(_committed)`, `test_audit_f1_grid_execution_state_committed`, `test_pointintime_eligibility_audit_committed`, `test_panel_wave_b_quality_audit_committed`, `test_rank_breadth_reproducibility_audit_committed`, `test_funding_attribution_audit_committed`, `test_expanding_universe_eligibility_audit_committed`, `test_pre_gate_readiness_audit_committed` (+ its `_seams` and `_gate_flip` suites).
+- **What was done:**
+  1. Archived the 4 superseded pre-re-seal H10-fresh integrity audits (2026-11-15 ×3, 2026-11-29, which audited the 1-formation block `324ab1e6…`) to `artifacts/.../integrity_audit/superseded/` (preserved, not deleted) so the active reference-consistency scan legitimately passes (52 files, main 41, frozen 11, 0 errors); regenerated the committed artifact + pins.
+  2. Regenerated committed artifacts against the current vintage and updated pin literals: preregistration_coverage (35→52), f1_grid_execution_state (drift 3812→4136), pointintime (partial-klines now EOS/MATIC only), panel_wave_b (new sha), rank_breadth_reproducibility (now `RANK_BREADTH_REPRODUCED`, H39 refreshed, new sha).
+  3. pre_gate_readiness: probe census 420→421 (2026-11 now 150/1, newest 20261203), integrity_audit_count 30→41; November 2026 now published (gate 2026-11-30 reached) so the check flips to `november_2026_published` (script + committed + seam + gate_flip fixtures updated).
+  4. funding_attribution: all 32 symbols now carry funding rows (28→32, zero-row []); expanding_universe: eligible min 26→29, mean ~30.73.
+- **Commits this session:** `4d72c759` (archive superseded audits), `d58a1f1c` (prereg pins), `31325266` (regenerate f1_grid/pointintime/waveB/rank_breadth), `993785bd` (pre_gate/funding/EU pins), `dd002c48` (pre_gate seam fixtures). Working tree clean; frozen tree clean under artifacts/ and configs/.
+- **BLOCKER — real data-composition finding (do NOT paper over):** the 2026-12-03 data refresh extended the **marketcap panel to 32 assets** (added the 4 F1-repaired: 1INCH/AAVE/ACH/AGLD). The f1_coverage_outcome_sensitivity and f1_coverage_stability `evaluate()` "committed" arm now reproduces the 32-asset spread `0.5397…` instead of the frozen 28-asset canonical block `0.6165…`, so their fidelity check correctly FAILS. The committed artifacts for `f1_coverage_outcome_sensitivity`, `f1_coverage_stability`, `panel_breadth_arity_diagnostic` were intentionally NOT regenerated (left as historical records); their tests stay RED. This is a genuine finding, not a pin update. Resolution needs a decision: keep a 28-asset historical marketcap panel for canonical reproduction, OR accept the fidelity FAIL as a real finding and regenerate the committed artifacts + update tests to the honest FAIL state.
+- **Remaining 60 failures by category:**
+  - f1_sens / f1_stab / panel_breadth regression (~10): see BLOCKER above (`test_f1_coverage_outcome_sensitivity*`, `test_f1_coverage_stability_audit*`, `test_panel_breadth_arity_diagnostic_committed`).
+  - seam (~6): `test_h10_maturity_timeline_audit_seams` (2), `test_h10_fresh_block_prereg_compliance_audit_seams` (2), `test_forward_block_independent_recomputation_audit_seams` (1), `test_forward_block_hac_recomputation_audit_seams` (1).
+  - f1_grid_vintage_trim (2): `test_representative_cells_reproduce_committed_ledger`, `test_h004v002_tail_formation_matches_ledger_zero_spread`.
+  - panel (~4): `test_candidate_validation`, `test_panel_wave_a_acquisition`, `test_panel_wave_b_acquisition`, `test_refresh_provenance_boundaries`.
+  - rank_breadth non-committed (2): `test_rank_breadth_reproducibility_audit.CommittedArtifactTests`.
+  - durable-state (~28): `test_task_message_*`, `test_handoff_session_entries`, `test_verified_test_claim_guard`, `test_state_consistency`, `test_november_probe_summary_consistency`, `test_latest_probe_record_pinned`, `test_option_a_runbook_cli`, `test_cutoff_probe`, `test_h10_gate_vs_november_probe`, `test_task_message_artifact_counts`. These require a GREEN suite first (they quote the run count) + narrative refresh.
+- **Next agent (in order):**
+  1. Resolve the marketcap-panel BLOCKER (decision above) → fixes ~10 f1 tests.
+  2. Fix seam (6) + f1_grid_vintage_trim (2) + panel (4) + rank_breadth non-committed (2).
+  3. `python3 -m unittest discover -s tests` → GREEN.
+  4. `scripts/record_test_claim.py` (records 2214/2214/0).
+  5. Refresh durable narratives (suite count 2214, probe census 421 / 2026-11 150/1 / newest 20261203, integrity_audit count 41, gate date 2026-11-30, frontier `2219cb38…`); commit task message + handoff + snapshot + manifest.
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records: 2026-10 271/50, 2026-11 150/1); fresh block IMMATURE at k=1 (32 formations, high=0/low=2/mid=30); no confirmatory claim; next real decision point 2026-12-09.
+
+## Session summary — 2026-12-05T13:51:25Z (prior session — superseded)
 - **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 1823 run, 75 failures, 49 errors, 60 skipped. NOT GREEN. Prior committed-audit regeneration is in the committed tree; remaining failures are pinned-value/verdict drift plus seam/durable-state/panel/f1-fidelity categories.
 - **Working tree:** clean (prior changes already committed).
 - **Next agent:** continue finishing committed-audit pinned-value updates → committed group green; then seam/f1/panel/durable-state; then GREEN; then record_test_claim; then commit; then re-quote suite count + probe census in agent_task_message.md and append to this handoff.
