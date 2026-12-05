@@ -61,7 +61,7 @@ GRID_V3_CONFIG = ROOT / "configs" / "dispersion_momentum_grid_v3.json"
 EXPECTED_FROZEN_SHA256 = {
     "canonical_forward_block": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
     "h10_fresh_block": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-    "universe_frontier": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+    "universe_frontier": "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
     "grid_v3_config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
 }
 

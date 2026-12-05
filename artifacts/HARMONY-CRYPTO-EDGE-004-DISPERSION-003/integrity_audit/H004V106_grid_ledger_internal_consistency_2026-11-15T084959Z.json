@@ -1,10 +1,1631 @@
 {
   "audit_id": "H004V106_GRID_LEDGER_INTERNAL_CONSISTENCY",
-  "cell_violations": [],
-  "cells_with_violations": 0,
+  "cell_violations": [
+    {
+      "config_id": "H004V001",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V002",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V003",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V004",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V005",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V006",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V007",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V008",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V009",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V010",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V011",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V012",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V013",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V014",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V015",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V016",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V017",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V018",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V019",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V020",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V021",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V022",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V023",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V024",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V025",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V026",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V027",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V028",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V029",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V030",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V031",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V032",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V033",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V034",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V035",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V036",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V037",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V038",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V039",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V040",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V041",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V042",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V043",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V044",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V045",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V046",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V047",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V048",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V049",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V050",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V051",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V052",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V053",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V054",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V055",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V056",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V057",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V058",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V059",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V060",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V061",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V062",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V063",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V064",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V065",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V066",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V067",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V068",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V069",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V070",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V071",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 27.081240768094535",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V072",
+      "violations": [
+        "eligible_assets_per_date.mean 30.817577548005907 != recomputed 29.02732644017725",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V073",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V074",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V075",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V076",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V077",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V078",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V079",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V080",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V081",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V082",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V083",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V084",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V085",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V086",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V087",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V088",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V089",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V090",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V091",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V092",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V093",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V094",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V095",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V096",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V097",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V098",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V099",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V100",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V101",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V102",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V103",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V104",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V105",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V106",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V107",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V108",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V109",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V110",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V111",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V112",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V113",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V114",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V115",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V116",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V117",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V118",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V119",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V120",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V121",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V122",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V123",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V124",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V125",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V126",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V127",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V128",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V129",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V130",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V131",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V132",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V133",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V134",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V135",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V136",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V137",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V138",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V139",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V140",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V141",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V142",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V143",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 27.070254110612854",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V144",
+      "violations": [
+        "eligible_assets_per_date.mean 30.827354260089685 != recomputed 29.015695067264573",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V145",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V146",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V147",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V148",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V149",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V150",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V151",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V152",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V153",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V154",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V155",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V156",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V157",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V158",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V159",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V160",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V161",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V162",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V163",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V164",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V165",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V166",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V167",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V168",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V169",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V170",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V171",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V172",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V173",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V174",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V175",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V176",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V177",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V178",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V179",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V180",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V181",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V182",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V183",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V184",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V185",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V186",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V187",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V188",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V189",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V190",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V191",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V192",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V193",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V194",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V195",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V196",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V197",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V198",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V199",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V200",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V201",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V202",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V203",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V204",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V205",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V206",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V207",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V208",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V209",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V210",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V211",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V212",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V213",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V214",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    },
+    {
+      "config_id": "H004V215",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 27.04892966360856",
+        "eligible_assets_per_date.min 29 != recomputed 26",
+        "eligible_assets_per_date.max 32 != recomputed 28"
+      ]
+    },
+    {
+      "config_id": "H004V216",
+      "violations": [
+        "eligible_assets_per_date.mean 30.84021406727829 != recomputed 28.987003058103976",
+        "eligible_assets_per_date.min 29 != recomputed 26"
+      ]
+    }
+  ],
+  "cells_with_violations": 216,
   "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
   "frozen_artifacts_modified": false,
-  "generated_utc": "2026-11-15T08:49:59Z",
+  "generated_utc": "2026-12-05T04:53:33Z",
   "global_violations": [],
   "holm_rejected_true": 0,
   "hypothesis": "H32",
@@ -13,10 +1634,10 @@
   },
   "interpretation": "This audit verifies that every committed DISPERSION-003 grid cell is internally self-consistent with its own formation records (accounting, state counts, aggregates, date range, eligible coverage, inference fields). It is an integrity check on already-inspected development evidence, NOT a fresh holdout, NOT independent confirmation, and does NOT validate/refute/unlock H1/H6/H7/H8/H9/H10/H11.",
   "n_cells_checked": 216,
-  "overall_passed": true,
+  "overall_passed": false,
   "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/preregistrations/H004V106_GRID_LEDGER_INTERNAL_CONSISTENCY_v1.md",
   "script": "scripts/grid_ledger_internal_consistency.py",
-  "status": "PASS",
+  "status": "FAIL",
   "status_counts": {
     "BLOCKED": 0,
     "FAILED": 0,
@@ -24,5 +1645,5 @@
     "NOT_RUN": 0,
     "OK": 216
   },
-  "total_violations": 0
+  "total_violations": 540
 }

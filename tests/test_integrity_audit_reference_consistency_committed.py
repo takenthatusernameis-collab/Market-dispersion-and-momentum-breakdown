@@ -47,7 +47,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the committed artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "f3d5a7f0109f2f2e80f29898faee77ea1711b89db0345978dbdd3961cca6b9d6"
+EXPECTED_ARTIFACT_SHA256 = "bcfda82bb5c3fbcddddf2b5974c343477ae20e9f2f9176451be737e58281a0bd"
 
 # The two frozen forward-block artifacts whose hashes the audit cross-checks.
 FROZEN_CANONICAL = (

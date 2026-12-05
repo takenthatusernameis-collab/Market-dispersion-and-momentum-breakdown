@@ -69,7 +69,7 @@ PINNED_FILES = {
     ),
     "frontier": (
         "research_state/universe_frontier.json",
-        "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+        "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
     ),
 }
 

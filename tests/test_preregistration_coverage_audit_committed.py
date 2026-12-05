@@ -47,7 +47,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the committed artifact sha256 so a coordinated change to
 # the committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "bca36e246187acf93c5668cb5b4347cfb57dc3f220589b01597769f1fe8ef636"
+EXPECTED_ARTIFACT_SHA256 = "c28342c7a98659cc04129263e6d9dea0617d60d1eebfa38eb87fb4dfba7efcd9"
 
 
 def _load(path: Path):

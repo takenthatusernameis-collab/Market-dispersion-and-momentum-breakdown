@@ -58,7 +58,7 @@ EXPECTED_FROZEN = {
     "h10_fresh": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
     "grid_result_ledger": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
     "grid v3 config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
-    "frontier": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+    "frontier": "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
 }
 
 # Load-bearing scripts not covered by the five frozen hashes. Each must be

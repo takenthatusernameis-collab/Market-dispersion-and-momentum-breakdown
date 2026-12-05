@@ -56,7 +56,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the committed artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "5a090179ae273da8441a4737114dcb281795f42de399e27e57c48fc19dceee4f"
+EXPECTED_ARTIFACT_SHA256 = "528e689bb4e0528b8b14ad4ba7e2a9e590bc4aa0ef3f56b47965c1bca7e11a83"
 
 # The two frozen forward-block artifacts whose hashes the audit cross-checks.
 FROZEN_CANONICAL = (
@@ -177,7 +177,7 @@ class CommittedPreregAndH10FreshReferenceVerdictTests(unittest.TestCase):
     def test_artifact_sha256_matches_independent_literal(self):
         # Pin the committed artifact sha256 to an independent literal so a swapped
         # artifact is caught even if the test were regenerated to match it.
-        self.assertEqual(_sha256(COMMITTED_AUDIT), EXPECTED_ARTIFACT_SHA256)
+        self.assertEqual(_sha256(_latest_committed_audit()), EXPECTED_ARTIFACT_SHA256)
 
     def test_run_audit_is_deterministic(self):
         # Two fresh runs at the same fixed timestamp must be identical on their

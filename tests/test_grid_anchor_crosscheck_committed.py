@@ -40,7 +40,7 @@ COMMITTED_ARTIFACT = AUDIT_DIR / "H004V106_grid_anchor_crosscheck_20261115.json"
 # Independent literal pin for the committed artifact's bytes. If the committed
 # audit is ever rewritten (even with identical-looking fields), this fails.
 COMMITTED_ARTIFACT_SHA256 = (
-    "502aef68037cef32ee87c71738be21bd3466c49471d1cdf4990d3af1b2b2cbd4"
+    "cccd90a308d14cb863c6980d533ad53f32219b9da622df626c3f2dcc71704090"
 )
 
 

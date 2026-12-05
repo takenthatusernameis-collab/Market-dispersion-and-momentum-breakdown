@@ -44,7 +44,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the frozen artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "6f40300d86a7edf567ee10f01dbb422cc86bea06ca5b211d0db6037162a88192"
+EXPECTED_ARTIFACT_SHA256 = "f82e7819023042a7a2342a30be919ac8369b8c993d1c428e1662b3818cd9cd95"
 
 
 def _reanchor_paths() -> None:

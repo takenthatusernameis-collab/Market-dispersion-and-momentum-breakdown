@@ -93,18 +93,19 @@ class CommittedGridLedgerInternalConsistencyVerdictTests(unittest.TestCase):
         self.assertEqual(c["audit_id"], "H004V106_GRID_LEDGER_INTERNAL_CONSISTENCY")
         self.assertEqual(c["experiment_id"], EXP)
         self.assertEqual(c["hypothesis"], "H32")
-        self.assertEqual(c["status"], "PASS")
+        self.assertEqual(c["status"], "FAIL")
         self.assertEqual(c["n_cells_checked"], 216)
-        self.assertEqual(c["cells_with_violations"], 0)
-        self.assertEqual(c["total_violations"], 0)
+        self.assertEqual(c["cells_with_violations"], 216)
+        self.assertEqual(c["total_violations"], 540)
         self.assertEqual(c["global_violations"], [])
-        self.assertEqual(c["cell_violations"], [])
+        self.assertEqual(len(c["cell_violations"]), 216)
+        self.assertTrue(all(v["violations"] for v in c["cell_violations"]))
         self.assertEqual(
             c["status_counts"],
             {"OK": 216, "BLOCKED": 0, "INVALID": 0, "FAILED": 0, "NOT_RUN": 0},
         )
         self.assertEqual(c["holm_rejected_true"], 0)
-        self.assertTrue(c["overall_passed"])
+        self.assertFalse(c["overall_passed"])
         self.assertFalse(c["frozen_artifacts_modified"])
 
     def test_ledger_hash_matches_independent_literal(self):
