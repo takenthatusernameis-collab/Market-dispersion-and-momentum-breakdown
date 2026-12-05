@@ -47,7 +47,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the committed artifact sha256 so a coordinated change to
 # the committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "c28342c7a98659cc04129263e6d9dea0617d60d1eebfa38eb87fb4dfba7efcd9"
+EXPECTED_ARTIFACT_SHA256 = "e83d2b926b683ff3ac67672f31094951b9da7dcee8559cedd2a8a6102a673c7f"
 
 
 def _load(path: Path):
@@ -95,13 +95,13 @@ class CommittedPreregistrationCoverageVerdictTests(unittest.TestCase):
     def test_committed_artifact_pin_values(self):
         c = self.committed
         self.assertEqual(c["audit_id"], "PREREGISTRATION_COVERAGE_AUDIT_20261103")
-        self.assertEqual(c["audits_scanned"], 35)
-        self.assertEqual(c["main_audits_scanned"], 30)
-        self.assertEqual(c["f1_audit_files_scanned"], 5)
+        self.assertEqual(c["audits_scanned"], 52)
+        self.assertEqual(c["main_audits_scanned"], 41)
+        self.assertEqual(c["f1_audit_files_scanned"], 11)
         self.assertEqual(len(c["preregistrations_on_disk"]), 23)
         self.assertEqual(c["audits_missing_prereq"], [])
         self.assertEqual(c["preregistrations_uncovered_by_any_audit"], [])
-        self.assertEqual(len(c["rows"]), 35)
+        self.assertEqual(len(c["rows"]), 52)
         self.assertTrue(c["pass"])
         # Every main/addenda row resolves to an existing prereq or is a declared
         # no-prereq additive/addendum row; no row may be an unresolved miss.
@@ -116,7 +116,7 @@ class CommittedPreregistrationCoverageVerdictTests(unittest.TestCase):
 
     def test_frozen_f1_rows_are_pinned(self):
         frozen = [r for r in self.committed["rows"] if r.get("frozen_record") is True]
-        self.assertEqual(len(frozen), 5)
+        self.assertEqual(len(frozen), 11)
         for row in frozen:
             with self.subTest(audit=row["audit"]):
                 self.assertTrue(row["exists"], row)
@@ -161,7 +161,7 @@ class CommittedPreregistrationCoverageVerdictTests(unittest.TestCase):
         # stamp. The real integrity-audit dirs are only read, never written.
         perturbed = mod.audit(f1_integrity_audit_dirs=[], f1_prereg_dirs=[])
         self.assertEqual(perturbed["f1_audit_files_scanned"], 0)
-        self.assertEqual(perturbed["audits_scanned"], 30)
+        self.assertEqual(perturbed["audits_scanned"], 41)
         self.assertNotEqual(
             perturbed["audits_scanned"], self.committed["audits_scanned"]
         )
