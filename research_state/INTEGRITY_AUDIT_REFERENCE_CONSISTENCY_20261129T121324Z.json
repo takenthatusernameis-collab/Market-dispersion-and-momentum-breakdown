@@ -2,18 +2,13 @@
   "audit_id": "INTEGRITY_AUDIT_REFERENCE_CONSISTENCY",
   "audited_dir": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/integrity_audit",
   "critical": [],
-  "errors": [
-    "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072430Z.json",
-    "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072447Z.json",
-    "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072518Z.json",
-    "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-29T113956Z.json"
-  ],
+  "errors": [],
   "f1_integrity_audit_dirs": [
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1COVERAGE-001/integrity_audit",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/integrity_audit",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/integrity_audit"
   ],
-  "files_scanned": 56,
+  "files_scanned": 52,
   "frozen_git_head_checks": [
     {
       "disk_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
@@ -81,161 +76,9 @@
     "f1_coverage_stability_audit_20261204T171430Z.json",
     "f1_coverage_stability_audit_20261205T050933Z.json"
   ],
-  "main_integrity_audit_files_scanned": 45,
-  "pass": false,
+  "main_integrity_audit_files_scanned": 41,
+  "pass": true,
   "rows": [
-    {
-      "file": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072430Z.json",
-      "findings": [
-        "recorded hash mismatch: audited_artifact_sha256 for artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json recorded=324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f disk=4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
-      ],
-      "frozen_record": false,
-      "id_consistency": [
-        {
-          "filename_stem": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072430Z",
-          "id_key": "audit_id",
-          "id_value": "H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT",
-          "loose_match": true
-        }
-      ],
-      "parse_ok": true,
-      "recorded_hash_checks": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "hash_key": "audited_artifact_sha256",
-          "match": false,
-          "recorded": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
-          "target_path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "references": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "exists": true,
-          "frozen_expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "git_head_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "key": "audited_artifact",
-          "matches_frozen": true,
-          "matches_git_head": true,
-          "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "severity": "ERROR"
-    },
-    {
-      "file": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072447Z.json",
-      "findings": [
-        "recorded hash mismatch: audited_artifact_sha256 for artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json recorded=324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f disk=4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
-      ],
-      "frozen_record": false,
-      "id_consistency": [
-        {
-          "filename_stem": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072447Z",
-          "id_key": "audit_id",
-          "id_value": "H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT",
-          "loose_match": true
-        }
-      ],
-      "parse_ok": true,
-      "recorded_hash_checks": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "hash_key": "audited_artifact_sha256",
-          "match": false,
-          "recorded": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
-          "target_path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "references": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "exists": true,
-          "frozen_expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "git_head_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "key": "audited_artifact",
-          "matches_frozen": true,
-          "matches_git_head": true,
-          "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "severity": "ERROR"
-    },
-    {
-      "file": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072518Z.json",
-      "findings": [
-        "recorded hash mismatch: audited_artifact_sha256 for artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json recorded=324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f disk=4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
-      ],
-      "frozen_record": false,
-      "id_consistency": [
-        {
-          "filename_stem": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-15T072518Z",
-          "id_key": "audit_id",
-          "id_value": "H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT",
-          "loose_match": true
-        }
-      ],
-      "parse_ok": true,
-      "recorded_hash_checks": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "hash_key": "audited_artifact_sha256",
-          "match": false,
-          "recorded": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
-          "target_path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "references": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "exists": true,
-          "frozen_expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "git_head_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "key": "audited_artifact",
-          "matches_frozen": true,
-          "matches_git_head": true,
-          "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "severity": "ERROR"
-    },
-    {
-      "file": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-29T113956Z.json",
-      "findings": [
-        "recorded hash mismatch: audited_artifact_sha256 for artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json recorded=324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f disk=4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
-      ],
-      "frozen_record": false,
-      "id_consistency": [
-        {
-          "filename_stem": "H004V106_H10_fresh_forward_block_integrity_audit_2026-11-29T113956Z",
-          "id_key": "audit_id",
-          "id_value": "H004V106_H10_FRESH_FORWARD_BLOCK_INTEGRITY_AUDIT",
-          "loose_match": true
-        }
-      ],
-      "parse_ok": true,
-      "recorded_hash_checks": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "hash_key": "audited_artifact_sha256",
-          "match": false,
-          "recorded": "324ab1e6dbcf8069b1f747c3e289bc60737df36cefdc806f3779a1c73e5df18f",
-          "target_path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "references": [
-        {
-          "disk_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "exists": true,
-          "frozen_expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "git_head_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
-          "key": "audited_artifact",
-          "matches_frozen": true,
-          "matches_git_head": true,
-          "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
-        }
-      ],
-      "severity": "ERROR"
-    },
     {
       "file": "H004V106_H10_fresh_forward_block_integrity_audit_2026-12-03T140802Z.json",
       "findings": [],

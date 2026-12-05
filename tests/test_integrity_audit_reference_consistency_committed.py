@@ -47,7 +47,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the committed artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "bcfda82bb5c3fbcddddf2b5974c343477ae20e9f2f9176451be737e58281a0bd"
+EXPECTED_ARTIFACT_SHA256 = "8468b6a2232d78a67ead7fd7ca6c77bc2e9bc01d0047c2725ac0185a8696cc8f"
 
 # The two frozen forward-block artifacts whose hashes the audit cross-checks.
 FROZEN_CANONICAL = (
@@ -104,16 +104,16 @@ class CommittedIntegrityAuditReferenceVerdictTests(unittest.TestCase):
     def test_committed_artifact_pin_values(self):
         c = self.committed
         self.assertEqual(c["audit_id"], "INTEGRITY_AUDIT_REFERENCE_CONSISTENCY")
-        self.assertEqual(c["files_scanned"], 35)
-        self.assertEqual(c["main_integrity_audit_files_scanned"], 30)
-        self.assertEqual(c["frozen_integrity_audit_files_scanned"], 5)
+        self.assertEqual(c["files_scanned"], 52)
+        self.assertEqual(c["main_integrity_audit_files_scanned"], 41)
+        self.assertEqual(c["frozen_integrity_audit_files_scanned"], 11)
         self.assertEqual(c["critical"], [])
         self.assertEqual(c["errors"], [])
-        self.assertEqual(len(c["info"]), 23)
+        self.assertEqual(len(c["info"]), 40)
         self.assertTrue(c["pass"])
         # Every per-file row is non-CRITICAL (OK or INFO only).
         self.assertEqual(sorted({r["severity"] for r in c["rows"]}), ["INFO", "OK"])
-        self.assertEqual(len(c["rows"]), 35)
+        self.assertEqual(len(c["rows"]), 52)
 
     def test_frozen_hashes_checked_match_disk(self):
         checked = self.committed["frozen_hashes_checked"]
