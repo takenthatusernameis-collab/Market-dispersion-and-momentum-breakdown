@@ -6,7 +6,7 @@ READY verdict against the REAL committed sources on disk, so the consolidated
 pre-gate readiness finding cannot silently drift:
 
   - all five frozen-artifact sha256 values are byte-identical to disk AND the
-    committed git blob (canonical 7234fc4e..., h10_fresh 324ab1e6...,
+    committed git blob (canonical 7234fc4e..., h10_fresh 4da581d9...,
     grid_result_ledger 0184f2d3..., grid v3 config 1ff4c1f2..., frontier
     9ba08f3f...);
   - the three load-bearing scripts (probe_cutoff_gate.py, eval_forward_block.py,
@@ -58,11 +58,11 @@ EXPECTED_SRC = {
     "scripts/eval_forward_block.py": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
     "scripts/alpha_spending.py": "dbf82dadfbd8e733e4a6afb2d561b68f92d6980287671dedc25a9eab139b9940",
 }
-EXPECTED_PROBE_TOTAL = 420
-EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (149, 0)}
-EXPECTED_PROBE_NEWEST = "cutoff_probe_20261130T112422Z.json"
+EXPECTED_PROBE_TOTAL = 421
+EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (150, 1)}
+EXPECTED_PROBE_NEWEST = "cutoff_probe_20261203T124022Z.json"
 EXPECTED_SEQ = 57
-EXPECTED_INTEGRITY_AUDIT_COUNT = 30
+EXPECTED_INTEGRITY_AUDIT_COUNT = 41
 EXPECTED_MAIN_PREREG = 20
 EXPECTED_GATE_DATE = "2026-11-30"
 
@@ -133,7 +133,7 @@ class CommittedPreGateReadinessVerdictTests(unittest.TestCase):
         self.assertEqual(census["newest"], EXPECTED_PROBE_NEWEST)
         checks = {c["check"]: c for c in res["checks"]}
         self.assertTrue(checks["probe_census_matches_disk"]["passed"])
-        self.assertTrue(checks["november_2026_not_published"]["passed"])
+        self.assertTrue(checks["november_2026_published"]["passed"])
 
     def test_registry_integrity_and_prereg_counts(self):
         res = self.result
@@ -157,13 +157,13 @@ class CommittedPreGateReadinessVerdictTests(unittest.TestCase):
         self.assertIn("load_bearing_sources_match_git_blob", failed)
 
     def test_pin_is_a_real_constraint_wrong_probe_census_fails(self):
-        drifted = {"total_real": 1, "months": {"2026-11": (127, 5)}, "newest": "x.json"}
+        drifted = {"total_real": 1, "months": {"2026-11": (127, 0)}, "newest": "x.json"}
         with patch.object(mod, "probe_census", lambda: drifted):
             res = mod.audit_readiness()
         self.assertEqual(res["verdict"], "NOT_READY")
         failed = {c["check"] for c in res["checks"] if not c["passed"]}
         self.assertIn("probe_census_matches_disk", failed)
-        self.assertIn("november_2026_not_published", failed)
+        self.assertIn("november_2026_published", failed)
 
 
 if __name__ == "__main__":

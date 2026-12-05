@@ -138,10 +138,10 @@ class CommittedExpandingUniverseEligibilityAuditTests(unittest.TestCase):
     def test_eligible_stats_are_reasonable(self):
         stats = self.audit["eligible_stats"]
         self.assertGreaterEqual(stats["n_dates"], 1000)
-        self.assertEqual(stats["min"], 26)
+        self.assertEqual(stats["min"], 29)
         self.assertEqual(stats["max"], 32)
-        self.assertGreater(stats["mean"], 28.0)
-        self.assertLess(stats["mean"], 30.0)
+        self.assertGreater(stats["mean"], 30.0)
+        self.assertLess(stats["mean"], 31.0)
 
     def test_ledger_comparison_all_configs_consistent(self):
         for comp in self.audit["ledger_comparison"]:

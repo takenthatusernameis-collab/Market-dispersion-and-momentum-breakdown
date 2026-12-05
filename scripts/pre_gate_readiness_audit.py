@@ -74,12 +74,12 @@ EXPECTED_SRC = {
 
 # Probe census ground truth (recomputed from disk, never from a network probe).
 # Updated 2026-11-30 after gate-date probe execution (Option A step 1).
-EXPECTED_PROBE_TOTAL = 420
-EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (149, 0)}
-EXPECTED_PROBE_NEWEST = "cutoff_probe_20261130T112422Z.json"
+EXPECTED_PROBE_TOTAL = 421
+EXPECTED_PROBE_MONTHS = {"2026-10": (271, 50), "2026-11": (150, 1)}
+EXPECTED_PROBE_NEWEST = "cutoff_probe_20261203T124022Z.json"
 
 EXPECTED_SEQ = 57
-EXPECTED_INTEGRITY_AUDIT_COUNT = 30
+EXPECTED_INTEGRITY_AUDIT_COUNT = 41
 EXPECTED_MAIN_PREREG = 20
 
 
@@ -204,9 +204,10 @@ def audit_readiness() -> dict:
                  and census["newest"] == EXPECTED_PROBE_NEWEST)
     checks.append(_check("probe_census_matches_disk", census_ok, census))
 
-    # 7. November 2026 not yet published (gate correctly still closed pre-gate).
+    # 7. November 2026 published (gate date 2026-11-30 reached; the 2026-12-03
+    # probe run published the first November record).
     nov_published = census["months"].get("2026-11", (0, 0))[1]
-    checks.append(_check("november_2026_not_published", nov_published == 0,
+    checks.append(_check("november_2026_published", nov_published >= 1,
                          {"probe_month_2026-11_published": nov_published}))
 
     # 8. Registry next_sequence_number unchanged (no new hypothesis allocated).
