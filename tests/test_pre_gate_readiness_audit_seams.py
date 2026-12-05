@@ -46,9 +46,9 @@ ART_REL = "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003"
 
 
 def _write_probe_census(probe_dir: Path) -> None:
-    """Create the exact 420-file census the audit pins (271 Oct / 50 pub, 149 Nov / 0)."""
+    """Create the exact 421-file census the audit pins (271 Oct / 50 pub, 150 Nov / 1)."""
     probe_dir.mkdir(parents=True, exist_ok=True)
-    specs = [("2026-10", 271, 50), ("2026-11", 149, 0)]
+    specs = [("2026-10", 271, 50), ("2026-11", 150, 1)]
     idx = 0
     for month, count, published in specs:
         for i in range(count):
@@ -58,7 +58,7 @@ def _write_probe_census(probe_dir: Path) -> None:
                 "target_published": i < published,
                 "probe_utc": "2026-11-30T00:21:29Z",
             }
-            name = ("cutoff_probe_20261130T112422Z.json" if idx == 420
+            name = ("cutoff_probe_20261203T124022Z.json" if idx == 421
                     else f"cutoff_probe_{idx:04d}.json")
             (probe_dir / name).write_text(json.dumps(rec))
 
@@ -87,7 +87,7 @@ def _build_tree(td: Path) -> dict:
     art = root / ART_REL
     ia = art / "integrity_audit"
     ia.mkdir(parents=True, exist_ok=True)
-    for i in range(30):
+    for i in range(41):
         (ia / f"audit_{i:02d}.json").write_text("{}")
     pre = art / "preregistrations"
     pre.mkdir(parents=True, exist_ok=True)
@@ -121,8 +121,8 @@ class HelperSeamTests(unittest.TestCase):
             _write_probe_census(probe)
             with patch.object(mod, "STATE", Path(td)):
                 census = mod.probe_census()
-            self.assertEqual(census["total_real"], 420)
-            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (149, 0)})
+            self.assertEqual(census["total_real"], 421)
+            self.assertEqual(census["months"], {"2026-10": (271, 50), "2026-11": (150, 1)})
             self.assertTrue(census["newest"].startswith("cutoff_probe_"))
 
     def test_compile_ok_flags_a_syntax_error(self):
@@ -219,7 +219,7 @@ class AuditReadinessFixtureTests(unittest.TestCase):
                 "PROBE_GATE_REL": "scripts/probe_cutoff_gate.py",
                 "EVAL_REL": "scripts/eval_forward_block.py",
             }
-            drifted = {"total_real": 1, "months": {"2026-11": (127, 5)}, "newest": "x.json"}
+            drifted = {"total_real": 1, "months": {"2026-11": (127, 0)}, "newest": "x.json"}
             with patch.multiple(mod, **patches):
                 with patch.object(mod, "git_blob_sha256",
                                   lambda rel: mod.sha256_file(tree["root"] / rel)):
@@ -228,7 +228,7 @@ class AuditReadinessFixtureTests(unittest.TestCase):
         self.assertEqual(res["verdict"], "NOT_READY")
         failed = {c["check"] for c in res["checks"] if not c["passed"]}
         self.assertIn("probe_census_matches_disk", failed)
-        self.assertIn("november_2026_not_published", failed)
+        self.assertIn("november_2026_published", failed)
 
     def test_main_never_writes_into_integrity_audit(self):
         with tempfile.TemporaryDirectory() as td:
@@ -247,7 +247,7 @@ class AuditReadinessFixtureTests(unittest.TestCase):
                     rc = mod.main()
             self.assertEqual(rc, 0)
             self.assertTrue(any(tree["out_dir"].glob("pre_gate_readiness_audit_*.json")))
-            self.assertEqual(list((tree["art"] / "integrity_audit").glob("*.json")).__len__(), 30)
+            self.assertEqual(list((tree["art"] / "integrity_audit").glob("*.json")).__len__(), 41)
 
 
 if __name__ == "__main__":
