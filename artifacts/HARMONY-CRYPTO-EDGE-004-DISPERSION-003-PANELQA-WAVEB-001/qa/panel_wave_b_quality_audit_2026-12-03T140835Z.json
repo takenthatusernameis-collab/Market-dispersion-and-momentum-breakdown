@@ -3,7 +3,7 @@
   "audited_input_sha256": {
     "h53_audit_file": "fc95dfd7ea4fb2c036ac273d89750ac8c7c3331d0ea6100786ab4c7b6735587f"
   },
-  "computed_utc": "2026-12-03T14:08:35Z",
+  "computed_utc": "2026-12-05T21:51:42Z",
   "confirmatory_claim_allowed": false,
   "cross_panel": {
     "ark_only_days": 0,
@@ -31,8 +31,8 @@
         "match": true
       },
       "universe_frontier": {
-        "actual": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
-        "expected": "6c3d44513db4f5e38fff141abb9db506275cd512990ffa27e0cb6dc8cbbbec09",
+        "actual": "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
+        "expected": "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
         "match": true
       }
     }

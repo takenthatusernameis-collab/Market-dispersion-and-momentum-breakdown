@@ -105,7 +105,7 @@ class CommittedF1GridExecutionStateAuditVerdictTests(unittest.TestCase):
         self.assertEqual(res["status"], "BLOCKED_SPECIFICATION_GATE")
         self.assertFalse(res["fidelity"]["fidelity_passed"])
         self.assertEqual(res["fidelity"]["compared_cells"], 216)
-        self.assertEqual(res["fidelity"]["drift_count"], 3812)
+        self.assertEqual(res["fidelity"]["drift_count"], 4136)
 
     def test_committed_artifact_matches_fresh_recomputation(self):
         # The whole artifact must be reproduced from the committed checkpoint, ledger,
@@ -123,7 +123,7 @@ class CommittedF1GridExecutionStateAuditVerdictTests(unittest.TestCase):
         self.assertEqual(c["verdict"], "BLOCKED_FIDELITY_ANCHOR_UNSATISFIABLE")
         self.assertEqual(c["status"], "BLOCKED_SPECIFICATION_GATE")
         self.assertFalse(c["fidelity"]["fidelity_passed"])
-        self.assertEqual(c["fidelity"]["drift_count"], 3812)
+        self.assertEqual(c["fidelity"]["drift_count"], 4136)
         self.assertEqual(c["fidelity"]["compared_cells"], 216)
         self.assertEqual(c["fidelity"]["cells_with_different_date_last"], 216)
         self.assertEqual(c["fidelity"]["cells_with_different_n_formations"], 216)

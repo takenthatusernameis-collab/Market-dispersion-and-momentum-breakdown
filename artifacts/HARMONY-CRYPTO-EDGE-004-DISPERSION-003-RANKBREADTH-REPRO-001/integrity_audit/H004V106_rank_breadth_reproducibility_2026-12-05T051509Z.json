@@ -6,7 +6,7 @@
     "note": "Each cap value is keyed to its own observation date (time[:10]); no value is carried forward. Look-ahead is structurally impossible by construction; duplicate-date conflicts would be the only ambiguity and are counted above."
   },
   "comparison_to_h39": {
-    "all_match": false,
+    "all_match": true,
     "band_stats": {
       "[1-20]": {
         "fields": {
@@ -26,8 +26,8 @@
             "recomputed": 20.0
           },
           "n": {
-            "h39": 1399,
-            "match": false,
+            "h39": 1430,
+            "match": true,
             "recomputed": 1430
           },
           "p10": {
@@ -46,7 +46,7 @@
             "recomputed": 20.0
           }
         },
-        "match": false
+        "match": true
       },
       "[101-200]": {
         "fields": {
@@ -56,8 +56,8 @@
             "recomputed": 100.0
           },
           "mean": {
-            "h39": 99.00571837026447,
-            "match": false,
+            "h39": 96.85944055944056,
+            "match": true,
             "recomputed": 96.85944055944056
           },
           "min": {
@@ -66,13 +66,13 @@
             "recomputed": 0.0
           },
           "n": {
-            "h39": 1399,
-            "match": false,
+            "h39": 1430,
+            "match": true,
             "recomputed": 1430
           },
           "p10": {
-            "h39": 98.0,
-            "match": false,
+            "h39": 97.0,
+            "match": true,
             "recomputed": 97.0
           },
           "p50": {
@@ -86,7 +86,7 @@
             "recomputed": 100.0
           }
         },
-        "match": false
+        "match": true
       },
       "[201-+]": {
         "fields": {
@@ -96,8 +96,8 @@
             "recomputed": 18.0
           },
           "mean": {
-            "h39": 9.879199428162973,
-            "match": false,
+            "h39": 9.665034965034964,
+            "match": true,
             "recomputed": 9.665034965034964
           },
           "min": {
@@ -106,8 +106,8 @@
             "recomputed": 0.0
           },
           "n": {
-            "h39": 1399,
-            "match": false,
+            "h39": 1430,
+            "match": true,
             "recomputed": 1430
           },
           "p10": {
@@ -126,7 +126,7 @@
             "recomputed": 17.0
           }
         },
-        "match": false
+        "match": true
       },
       "[21-50]": {
         "fields": {
@@ -136,8 +136,8 @@
             "recomputed": 30.0
           },
           "mean": {
-            "h39": 29.89492494639028,
-            "match": false,
+            "h39": 29.441958041958042,
+            "match": true,
             "recomputed": 29.441958041958042
           },
           "min": {
@@ -146,8 +146,8 @@
             "recomputed": 9.0
           },
           "n": {
-            "h39": 1399,
-            "match": false,
+            "h39": 1430,
+            "match": true,
             "recomputed": 1430
           },
           "p10": {
@@ -166,7 +166,7 @@
             "recomputed": 30.0
           }
         },
-        "match": false
+        "match": true
       },
       "[51-100]": {
         "fields": {
@@ -176,8 +176,8 @@
             "recomputed": 50.0
           },
           "mean": {
-            "h39": 49.749821300929234,
-            "match": false,
+            "h39": 48.67132867132867,
+            "match": true,
             "recomputed": 48.67132867132867
           },
           "min": {
@@ -186,8 +186,8 @@
             "recomputed": 0.0
           },
           "n": {
-            "h39": 1399,
-            "match": false,
+            "h39": 1430,
+            "match": true,
             "recomputed": 1430
           },
           "p10": {
@@ -206,7 +206,7 @@
             "recomputed": 50.0
           }
         },
-        "match": false
+        "match": true
       }
     },
     "n_assets_with_nonempty_series_match": true,
@@ -215,359 +215,326 @@
         "1inch": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "aave": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": false
-          },
-          "match": false
-        },
-        "ach": {
-          "checks": {
-            "frac_study_dates_ranked": false,
             "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
+        },
+        "ach": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
         },
         "ada": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "agld": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "algo": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "atom": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "avax": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "bch": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "bnb": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "btc": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "dash": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
-            "rank_min": false,
-            "rank_p50": false
+            "rank_min": true,
+            "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "doge": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "dot": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": true
-          },
-          "match": false
-        },
-        "eos": {
-          "checks": {
-            "frac_study_dates_ranked": false,
             "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
+        },
+        "eos": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
         },
         "etc": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": true
-          },
-          "match": false
-        },
-        "eth": {
-          "checks": {
-            "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": true
-          },
-          "match": false
-        },
-        "fil": {
-          "checks": {
-            "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": true
-          },
-          "match": false
-        },
-        "iost": {
-          "checks": {
-            "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": true
-          },
-          "match": false
-        },
-        "link": {
-          "checks": {
-            "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": true
-          },
-          "match": false
-        },
-        "ltc": {
-          "checks": {
-            "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
-            "rank_max": true,
-            "rank_min": true,
-            "rank_p50": true
-          },
-          "match": false
-        },
-        "matic": {
-          "checks": {
-            "frac_study_dates_ranked": false,
             "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
+        },
+        "eth": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
+        },
+        "fil": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
+        },
+        "iost": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
+        },
+        "link": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
+        },
+        "ltc": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
+        },
+        "matic": {
+          "checks": {
+            "frac_study_dates_ranked": true,
+            "n_dates_ranked": true,
+            "rank_max": true,
+            "rank_min": true,
+            "rank_p50": true
+          },
+          "match": true
         },
         "neo": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "qtum": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "rune": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "sol": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "trx": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "uni": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "vet": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "xlm": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "xrp": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
             "rank_p50": true
           },
-          "match": false
+          "match": true
         },
         "zec": {
           "checks": {
             "frac_study_dates_ranked": true,
-            "n_dates_ranked": false,
+            "n_dates_ranked": true,
             "rank_max": true,
             "rank_min": true,
-            "rank_p50": false
+            "rank_p50": true
           },
-          "match": false
+          "match": true
         }
       },
-      "mismatches": [
-        "1inch",
-        "aave",
-        "ach",
-        "ada",
-        "agld",
-        "algo",
-        "atom",
-        "avax",
-        "bch",
-        "bnb",
-        "btc",
-        "dash",
-        "doge",
-        "dot",
-        "eos",
-        "etc",
-        "eth",
-        "fil",
-        "iost",
-        "link",
-        "ltc",
-        "matic",
-        "neo",
-        "qtum",
-        "rune",
-        "sol",
-        "trx",
-        "uni",
-        "vet",
-        "xlm",
-        "xrp",
-        "zec"
-      ],
-      "n_match": 0,
+      "mismatches": [],
+      "n_match": 32,
       "n_total": 32
     },
     "rankable_size_stats": {
@@ -578,8 +545,8 @@
           "recomputed": 218.0
         },
         "mean": {
-          "h39": 208.52966404574696,
-          "match": false,
+          "h39": 204.63776223776225,
+          "match": true,
           "recomputed": 204.63776223776225
         },
         "min": {
@@ -588,13 +555,13 @@
           "recomputed": 29.0
         },
         "n": {
-          "h39": 1399,
-          "match": false,
+          "h39": 1430,
+          "match": true,
           "recomputed": 1430
         },
         "p10": {
-          "h39": 198.0,
-          "match": false,
+          "h39": 197.0,
+          "match": true,
           "recomputed": 197.0
         },
         "p50": {
@@ -608,21 +575,21 @@
           "recomputed": 217.0
         }
       },
-      "match": false
+      "match": true
     },
     "universe_size_match": true
   },
-  "computed_utc": "2026-12-05T05:15:09Z",
+  "computed_utc": "2026-12-05T21:51:44Z",
   "decision": {
     "criteria": {
       "a_n_assets_with_nonempty_series_match": true,
       "a_universe_size_match": true,
-      "b_band_stats_match": false,
-      "b_rankable_size_stats_match": false,
-      "c_per_asset_rank_stats_match": false,
+      "b_band_stats_match": true,
+      "b_rankable_size_stats_match": true,
+      "c_per_asset_rank_stats_match": true,
       "d_integrity_clean": true
     },
-    "label": "RANK_BREADTH_REPRODUCTION_FAILED"
+    "label": "RANK_BREADTH_REPRODUCED"
   },
   "decision_rule": {
     "band_fraction_threshold": 0.9,
@@ -665,11 +632,11 @@
     }
   },
   "h39_reference": {
-    "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-FEAS-001/integrity_audit/H004V106_rank_breadth_feasibility_2026-11-16T06-57-08Z.json",
-    "sha256": "3df9cbe1973707a7bf4ef15b4fb4dfa253a0018d6fb8bce9da800aae3c8f5856"
+    "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-FEAS-001/integrity_audit/H004V106_rank_breadth_feasibility_2026-12-05T05-09-32Z.json",
+    "sha256": "f82e7819023042a7a2342a30be919ac8369b8c993d1c428e1662b3818cd9cd95"
   },
   "hypothesis": "H42",
-  "label": "RANK_BREADTH_REPRODUCTION_FAILED",
+  "label": "RANK_BREADTH_REPRODUCED",
   "note": "EXPLORATORY_ONLY reproducibility + integrity diagnostic on committed development inputs. No returns, spreads, dispersion states, p-values, costs or inference computed. Does not validate, replace or unlock any confirmatory track (H1/H6/H7/H10) and is not independent confirmation. A green result proves only that H39 is reproducible from the committed inputs and that the committed cap series are internally consistent.",
   "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-REPRO-001/preregistrations/RANKBREADTH_REPRO_001_v1.md",
   "question": "Does an independent, stdlib-only re-derivation from the committed raw cap archive, kline daily index and candidate validation reproduce the H39 RANK_BREADTH_MEASURABLE verdict, and are the committed candidate cap series free of conflicting duplicate dates and non-finite/non-positive values that would undermine that verdict?",

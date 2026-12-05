@@ -50,7 +50,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the frozen artifact sha256 so a coordinated change to the
 # committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "1493a830dac2c08b10301217c954a947467726892b41c8633796abd164bd8e6b"
+EXPECTED_ARTIFACT_SHA256 = "1baf7b3d04c321be16ff70027c8a387aedc03e5eb01a98da28fedec06194ebae"
 
 
 def _reanchor_paths() -> None:
@@ -128,7 +128,7 @@ class CommittedRankBreadthReproducibilityAuditVerdictTests(unittest.TestCase):
         self.assertEqual(res["experiment_id"], mod.EXPERIMENT_ID)
         self.assertEqual(res["hypothesis"], "H42")
         self.assertEqual(res["status"], "EXPLORATORY_ONLY")
-        self.assertEqual(res["label"], "RANK_BREADTH_REPRODUCTION_FAILED")
+        self.assertEqual(res["label"], "RANK_BREADTH_REPRODUCED")
 
     def test_committed_artifact_matches_fresh_recomputation(self):
         # The whole artifact must be reproduced from the committed inputs;

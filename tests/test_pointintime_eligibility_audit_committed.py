@@ -110,7 +110,7 @@ class CommittedPointInTimeEligibilityAuditVerdictTests(unittest.TestCase):
         self.assertEqual(c["inventory"]["snapshot_like_assets"], [])
         self.assertEqual(
             c["inventory"]["partial_klines_assets"],
-            ["1INCHUSDT", "AAVEUSDT", "ACHUSDT", "AGLDUSDT", "EOSUSDT", "MATICUSDT"],
+            ["EOSUSDT", "MATICUSDT"],
         )
         strict = c["summary"]["strict_breadth_stats"]
         asof = c["summary"]["asof_breadth_stats"]

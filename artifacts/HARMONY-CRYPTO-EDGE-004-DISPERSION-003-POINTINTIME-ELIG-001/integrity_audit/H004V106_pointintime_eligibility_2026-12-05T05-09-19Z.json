@@ -1,7 +1,7 @@
 {
   "all_frozen_hashes_match": true,
   "audit_id": "H004V106_POINTINTIME_ELIG_001",
-  "computed_utc": "2026-12-05T05:09:19Z",
+  "computed_utc": "2026-12-05T21:51:28Z",
   "confirmatory_claim_allowed": false,
   "decision": {
     "condition_all_assets_resolve_to_cap": {
