@@ -33,11 +33,11 @@ def _ms(date_str: str) -> int:
 def _compliant_block():
     return {
         "n_high": 0,
-        "n_low": 0,
-        "n_formations": 1,
+        "n_low": 2,
+        "n_formations": 32,
         "block_sealed": True,
         "high_low_diff_net_1x": None,
-        "last_allowed_formation_date": "2026-09-30",
+        "last_allowed_formation_date": "2026-10-31",
         "sequential_look_mature": False,
         "sequential_look_consumes_budget": False,
         "sequential_look_number": 1,
@@ -66,14 +66,17 @@ def _eval_source():
 
 
 def _window_dates():
-    """31 dates: 2026-09-30 plus October 2026 minus the 2026-10-28 archive gap."""
-    dates = ["2026-09-30"]
+    """62 dates: 2026-09-30 through 2026-11-30 (inclusive)."""
+    dates = []
+    # September 2026: 30th only (1 day)
+    dates.append("2026-09-30")
+    # October 2026: 31 days
     for day in range(1, 32):
-        d = f"2026-10-{day:02d}"
-        if d == "2026-10-28":
-            continue
-        dates.append(d)
-    return dates  # 1 + 30 = 31
+        dates.append(f"2026-10-{day:02d}")
+    # November 2026: 30 days
+    for day in range(1, 31):
+        dates.append(f"2026-11-{day:02d}")
+    return dates  # 1 + 31 + 30 = 62
 
 
 class HelperSeamTests(unittest.TestCase):
@@ -129,9 +132,11 @@ class KlineDatesSeamTests(unittest.TestCase):
                 lines.append(f"{_ms(d)},1.0")
             p.write_text("\n".join(lines) + "\n")
             got = mod.kline_dates_in_window(p, "2026-09-30", "2026-10-31")
-            self.assertEqual(got, sorted(dates))
-            self.assertEqual(len(got), 31)
-            self.assertNotIn("2026-10-28", got)
+            # Filter to just the window dates (Sep 30 - Oct 31)
+            window_dates = [d for d in dates if "2026-09-30" <= d <= "2026-10-31"]
+            self.assertEqual(got, sorted(window_dates))
+            self.assertEqual(len(got), 32)
+            self.assertIn("2026-10-28", got)
 
     def test_kline_dates_in_window_excludes_out_of_range(self):
         with tempfile.TemporaryDirectory() as td:

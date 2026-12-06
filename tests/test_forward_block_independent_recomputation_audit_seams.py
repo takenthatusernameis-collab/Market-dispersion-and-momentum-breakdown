@@ -275,8 +275,8 @@ class DefaultOutputIsolationTests(unittest.TestCase):
         after = set(p.name for p in committed.glob("*.json"))
         self.assertEqual(before, after,
                          "default run must not write into the committed integrity_audit/ dir")
-        self.assertEqual(len(after), 30,
-                         f"committed integrity_audit/ must stay pinned at 30 files, got {len(after)}")
+        self.assertEqual(len(after), 41,
+                         f"committed integrity_audit/ must stay pinned at 41 files, got {len(after)}")
 
     def test_explicit_output_dir_writes_there(self):
         block = _compliant_block([

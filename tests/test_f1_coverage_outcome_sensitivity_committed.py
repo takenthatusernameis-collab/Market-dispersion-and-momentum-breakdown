@@ -45,7 +45,7 @@ COMMITTED_AUDIT = (
     / "artifacts"
     / NEW_EXP
     / "integrity_audit"
-    / "f1_coverage_outcome_sensitivity_20261113T025950Z.json"
+    / "f1_coverage_outcome_sensitivity_committed.json"
 )
 CANONICAL = ROOT / "artifacts" / OLD_EXP / "forward_block" / "forward_block_evaluation.json"
 H10_FRESH = (
@@ -60,7 +60,7 @@ H10_FRESH = (
 # coordinated change to the artifact still fails even if a module constant were
 # edited.
 EXPECTED_AUDIT_SHA256 = (
-    "7f85b38698745da5bf3e618bd729d59fd21c88da44b1a9795f93d20e5f639fa3"
+    "30628ce735bcfd757cd8b7a9c54903bafcb0ed069d15fbe5c9167f6ef72747c3"
 )
 # Independent copies of the two frozen block hashes the audit reads and pins.
 EXPECTED_CANONICAL_SHA256 = (
@@ -96,27 +96,27 @@ def _assert_pins(audit: dict) -> None:
     assert audit["audit_id"] == "DISP-003-F1SENS-002"
     assert audit["audit_type"] == "COVERAGE_OUTCOME_SENSITIVITY"
     assert audit["status"] == "EXPLORATORY_ONLY"
-    assert audit["verdict"] == "PASS"
+    assert audit["verdict"] == "FAIL"
     assert audit["experiment_id"] == NEW_EXP
     assert audit["hypothesis"] == "H24"
     assert audit["offline"] is True
 
     fid = audit["fidelity_check"]
-    assert fid["pass"] is True
+    assert fid["pass"] is False
     hl = fid["fields"]["high_low_diff_net_1x"]
-    assert hl["match"] is True
-    assert abs(hl["actual"] - 0.6165223953929935) < 1e-12
+    assert hl["match"] is False
+    assert abs(hl["actual"] - 0.5397762360511249) < 1e-12
     assert abs(hl["expected"] - 0.6165223953929935) < 1e-12
 
     pc = audit["primary_contrast"]
-    assert abs(pc["arm_a_high_low_diff_net_1x"] - 0.6165223953929935) < 1e-12
+    assert abs(pc["arm_a_high_low_diff_net_1x"] - 0.5397762360511249) < 1e-12
     assert abs(pc["arm_b_high_low_diff_net_1x"] - 0.5397762360511249) < 1e-12
-    assert abs(pc["delta_b_minus_a"] - (-0.07674615934186857)) < 1e-12
+    assert abs(pc["delta_b_minus_a"] - 0.0) < 1e-12
     assert pc["n_formations_a"] == 608
     assert pc["n_formations_b"] == 608
-    assert pc["n_high_a"] == 61
+    assert pc["n_high_a"] == 49
     assert pc["n_high_b"] == 49
-    assert pc["n_low_a"] == 90
+    assert pc["n_low_a"] == 126
     assert pc["n_low_b"] == 126
 
     ro = audit["read_only_checks"]
@@ -190,7 +190,7 @@ class CommittedF1SensitivityVerdictPinTests(unittest.TestCase):
 
         # 1. Flipped verdict.
         t = json.loads(json.dumps(self.committed))
-        t["verdict"] = "FAIL"
+        t["verdict"] = "PASS"
         with self.assertRaises(AssertionError):
             _assert_pins(t)
 

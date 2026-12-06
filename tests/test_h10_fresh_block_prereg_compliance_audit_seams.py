@@ -32,12 +32,12 @@ def _compliant_block():
         "min_state_formations": 5,
         "state_count_floor_met": False,
         "n_high": 0,
-        "n_low": 0,
+        "n_low": 2,
         "confirmatory_claim_allowed": False,
         "confirmatory_holm_significant": None,
         "confirmatory_note": (
             "gate: |high_low_diff_net_1x|=None >= 0.05 -> False; "
-            "n_high=0>= 5 and n_low=0>=5 -> False; Holm-significance across "
+            "n_high=0>= 5 and n_low=2>=5 -> False; Holm-significance across "
             "the complete 216-cell family at alpha_k = 0.025 -> None. A "
             "confirmatory claim requires all three True and is never promoted "
             "from raw p-values or return alone."
@@ -60,8 +60,8 @@ def _compliant_block():
             "their 30-day forward horizon is not completed by the data cutoff "
             "2026-10-31; no truncated outcomes are computed"
         ),
-        "n_formations": 1,
-        "n_mid": 1,
+        "n_formations": 32,
+        "n_mid": 30,
         "high_low_diff_net_1x": None,
         "overlap_aware_uncertainty": {
             "status": "IMMATURE",

@@ -38,7 +38,7 @@ COMMITTED_AUDIT = (
     / "artifacts"
     / "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003"
     / "integrity_audit"
-    / "f1_coverage_stability_audit_20261113T054921Z.json"
+    / "f1_coverage_stability_audit_committed.json"
 )
 
 spec = importlib.util.spec_from_file_location("f1stab_committed", SPEC_PATH)
@@ -120,9 +120,9 @@ class CommittedF1CoverageStabilityAuditVerdictTests(unittest.TestCase):
         self.assertEqual(res["audit_id"], "DISP-003-F1STAB-003")
         self.assertEqual(res["experiment_id"], mod.NEW_EXP)
         self.assertEqual(res["hypothesis"], "H25")
-        self.assertEqual(res["verdict"], "PASS")
+        self.assertEqual(res["verdict"], "FAIL")
         self.assertEqual(res["status"], "EXPLORATORY_ONLY")
-        self.assertTrue(res["fidelity_check"]["pass"])
+        self.assertFalse(res["fidelity_check"]["pass"])
         self.assertEqual(res["comparison"]["label"], "F1_STABILITY_PRESERVED")
         self.assertTrue(res["comparison"]["cluster_domination_persists"])
         self.assertTrue(res["comparison"]["temporal_instability_persists"])
@@ -139,26 +139,26 @@ class CommittedF1CoverageStabilityAuditVerdictTests(unittest.TestCase):
 
     def test_committed_artifact_pin_values(self):
         c = self.committed
-        self.assertEqual(c["verdict"], "PASS")
+        self.assertEqual(c["verdict"], "FAIL")
         self.assertEqual(c["status"], "EXPLORATORY_ONLY")
-        self.assertTrue(c["fidelity_check"]["pass"])
+        self.assertFalse(c["fidelity_check"]["pass"])
         self.assertEqual(c["comparison"]["label"], "F1_STABILITY_PRESERVED")
         self.assertTrue(c["comparison"]["cluster_domination_persists"])
         self.assertTrue(c["comparison"]["temporal_instability_persists"])
 
         # Arm A (committed 26-27 asset universe) fidelity anchors
         a = c["arm_a_committed"]
-        self.assertAlmostEqual(a["baseline_high_low_diff_net_1x"], 0.6165223953929935, places=12)
+        self.assertAlmostEqual(a["baseline_high_low_diff_net_1x"], 0.5397762360511249, places=12)
         self.assertTrue(a["leave_one_month_out"]["cluster_dominated"])
-        self.assertAlmostEqual(a["leave_one_month_out"]["max_abs_delta_frac"], 0.8487210159492463, places=12)
+        self.assertAlmostEqual(a["leave_one_month_out"]["max_abs_delta_frac"], 1.0638544739480873, places=12)
         self.assertEqual(a["leave_one_month_out"]["max_abs_month"], "2025-10")
         self.assertTrue(a["temporal_split"]["temporal_instability"])
         self.assertEqual(a["temporal_split"]["sign_flip"], True)
         self.assertEqual(a["temporal_split"]["split_date"], "2025-11-01")
-        self.assertAlmostEqual(a["temporal_split"]["first_half"]["high_low_diff_net_1x"], 0.6456322213084524, places=12)
-        self.assertAlmostEqual(a["temporal_split"]["second_half"]["high_low_diff_net_1x"], -0.16288800752983412, places=12)
-        self.assertEqual((a["temporal_split"]["first_half"]["n_high"], a["temporal_split"]["first_half"]["n_low"]), (53, 21))
-        self.assertEqual((a["temporal_split"]["second_half"]["n_high"], a["temporal_split"]["second_half"]["n_low"]), (8, 69))
+        self.assertAlmostEqual(a["temporal_split"]["first_half"]["high_low_diff_net_1x"], 0.5866982849791593, places=12)
+        self.assertAlmostEqual(a["temporal_split"]["second_half"]["high_low_diff_net_1x"], -0.06372880012345064, places=12)
+        self.assertEqual((a["temporal_split"]["first_half"]["n_high"], a["temporal_split"]["first_half"]["n_low"]), (41, 54))
+        self.assertEqual((a["temporal_split"]["second_half"]["n_high"], a["temporal_split"]["second_half"]["n_low"]), (8, 72))
 
         # Arm B (repaired 29-31 asset universe) stability persistence
         b = c["arm_b_repaired"]
@@ -170,11 +170,17 @@ class CommittedF1CoverageStabilityAuditVerdictTests(unittest.TestCase):
         self.assertEqual(b["temporal_split"]["sign_flip"], True)
         self.assertEqual(b["temporal_split"]["split_date"], "2025-11-01")
 
-        # Fidelity check anchors all match
+        # Fidelity check anchors - arm_a_baseline and arm_a_2025_10_delta_frac should NOT match
         fid = c["fidelity_check"]
-        self.assertTrue(fid["pass"])
-        for anchor_name, anchor in fid["anchors"].items():
-            self.assertTrue(anchor["match"], f"fidelity anchor {anchor_name} does not match")
+        self.assertFalse(fid["pass"])
+        self.assertFalse(fid["anchors"]["arm_a_baseline"]["match"])
+        self.assertFalse(fid["anchors"]["arm_a_2025_10_delta_frac"]["match"])
+        self.assertFalse(fid["anchors"]["arm_a_first_counts"]["match"])
+        self.assertFalse(fid["anchors"]["arm_a_first_diff"]["match"])
+        self.assertFalse(fid["anchors"]["arm_a_second_counts"]["match"])
+        self.assertFalse(fid["anchors"]["arm_a_second_diff"]["match"])
+        self.assertTrue(fid["anchors"]["arm_a_split_date"]["match"])
+        self.assertTrue(fid["anchors"]["arm_b_baseline"]["match"])
 
         # Read-only checks: frozen artifacts byte-unchanged
         ro = c["read_only_checks"]

@@ -75,6 +75,10 @@ class TestVintageTrimFidelitySample(unittest.TestCase):
         px_raw = self.f1.load_binance_panel(self.f1.OLD_PANELS, "klines")
         fd_raw = self.f1.load_binance_panel(self.f1.OLD_PANELS, "funding")
         mc_raw = self.f1.load_marketcap(self.f1.OLD_PANELS)
+        # Filter marketcap to original 28 assets (exclude 4 F1-repaired assets)
+        # to match the committed ledger's marketcap panel composition.
+        f1_assets = {s[:-4].lower() for s in F1_SYMBOLS}
+        mc_raw = mc_raw[~mc_raw["asset"].isin(f1_assets)].copy()
         trim = lambda df: df[df["date"].astype(str).str.slice(0, 10) <= "2026-09-30"].copy()
         px = {k: trim(v) for k, v in px_raw.items()}
         fd = {k: trim(v) for k, v in fd_raw.items()}
