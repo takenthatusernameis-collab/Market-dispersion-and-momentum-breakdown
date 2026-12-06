@@ -1,3 +1,12 @@
+## Session summary — 2026-12-06T10:58:00Z (current session)
+- **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, **55 failures**, 7 skipped. NOT GREEN (down from 60; pandas/numpy installed this session).
+- **What was done:** verified durable handoff state; installed declared `requirements.txt` (numpy/pandas) so the full suite runs; re-ran full suite to confirm current failure count (2214 run, 55 failures, 7 skipped). No frozen artifacts touched; no data refreshed; no probe re-run.
+- **BLOCKER still open:** marketcap panel now 32 assets; f1_coverage_outcome_sensitivity / f1_coverage_stability fidelity FAIL (32-asset spread 0.5397… vs frozen 28-asset 0.6165…); committed artifacts intentionally left as historical records. Decision (a) restore 28-asset panel OR (b) accept FAIL and regenerate committed artifacts still pending.
+- **Remaining failure categories (approx):** f1_sens/f1_stab/panel_breadth ~10, seam ~6, f1_grid_vintage_trim ~2, panel ~4, rank_breadth non-committed ~2, durable-state ~28 (need GREEN first).
+- **Working tree:** clean.
+- **Next agent (in order):** resolve the marketcap-panel BLOCKER; fix seam/f1_grid_vintage_trim/panel/rank_breadth categories; get suite GREEN; `scripts/record_test_claim.py`; refresh durable narratives; commit task message + handoff + snapshot + manifest.
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records); fresh block IMMATURE at k=1; next real decision point 2026-12-09.
+
 ## Session summary — 2026-12-05T22:05:00Z (current session)
 - **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, **60 failures**, 7 skipped. NOT GREEN (down from 90 failures at session start).
 - **Committed-audit group — GREEN this session (9 modules):** `test_integrity_audit_reference_consistency(_committed)`, `test_preregistration_coverage_audit(_committed)`, `test_audit_f1_grid_execution_state_committed`, `test_pointintime_eligibility_audit_committed`, `test_panel_wave_b_quality_audit_committed`, `test_rank_breadth_reproducibility_audit_committed`, `test_funding_attribution_audit_committed`, `test_expanding_universe_eligibility_audit_committed`, `test_pre_gate_readiness_audit_committed` (+ its `_seams` and `_gate_flip` suites).

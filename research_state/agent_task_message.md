@@ -4,7 +4,7 @@
 ### Status (true current state)
 - November 2026 probe: **UNBLOCKED** (`target_published=true`, `cutoff_gate=UNBLOCKED`, newest `cutoff_probe_20261203T124022Z.json`; 421 real records: 2026-10 271/50, 2026-11 150/1). Hold confirmatory H10 track; fresh block IMMATURE at k=1 (32 formations, high=0/low=2/mid=30); no confirmatory claim can be made. Next real decision point 2026-12-09.
 - Working tree: **clean**; this session's changes are committed (`4d72c759`, `d58a1f1c`, `31325266`, `993785bd`, `dd002c48`). Frozen tree clean under artifacts/ and configs/.
-- **`python3 -m unittest discover -s tests` is NOT green:** 2214 run, **60 failures**, 7 skipped (down from 90 at session start).
+- **`python3 -m unittest discover -s tests` is NOT green:** 2214 run, **55 failures**, 7 skipped (down from 60 at prior session start).
 - **Committed-audit group is GREEN** for: integrity_audit_reference_consistency, preregistration_coverage, f1_grid_execution_state, pointintime_eligibility, panel_wave_b_quality, rank_breadth_reproducibility, funding_attribution, expanding_universe, pre_gate_readiness (+ seams + gate_flip).
 
 ### BLOCKER to resolve first (real data-composition finding — do NOT weaken)
