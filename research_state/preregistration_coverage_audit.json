@@ -344,7 +344,7 @@
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/preregistrations/F1_COVERAGE_OUTCOME_SENSITIVITY_v1.md"
     },
     {
-      "audit": "f1_coverage_outcome_sensitivity_20261205T051020Z.json",
+      "audit": "f1_coverage_outcome_sensitivity_committed.json",
       "exists": true,
       "frozen_record": true,
       "note": null,
@@ -376,7 +376,7 @@
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/preregistrations/F1_COVERAGE_STABILITY_AUDIT_v1.md"
     },
     {
-      "audit": "f1_coverage_stability_audit_20261205T050933Z.json",
+      "audit": "f1_coverage_stability_audit_committed.json",
       "exists": true,
       "frozen_record": true,
       "note": null,

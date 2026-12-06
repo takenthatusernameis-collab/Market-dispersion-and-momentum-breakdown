@@ -8,7 +8,7 @@
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/integrity_audit",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/integrity_audit"
   ],
-  "files_scanned": 52,
+  "files_scanned": 56,
   "frozen_git_head_checks": [
     {
       "disk_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
@@ -33,7 +33,7 @@
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
   },
-  "frozen_integrity_audit_files_scanned": 11,
+  "frozen_integrity_audit_files_scanned": 15,
   "info": [
     "H004V106_H10_maturity_timeline_2026-11-15T12-30-00Z.json",
     "H004V106_H10_post_2026_11_30_evaluation_sequence_2026-11-15T13-24-00Z.json",
@@ -71,10 +71,14 @@
     "f1_coverage_outcome_sensitivity_20261204T083234Z.json",
     "f1_coverage_outcome_sensitivity_20261204T171429Z.json",
     "f1_coverage_outcome_sensitivity_20261205T051020Z.json",
+    "f1_coverage_outcome_sensitivity_20261206T024911Z.json",
+    "f1_coverage_outcome_sensitivity_committed.json",
     "f1_coverage_stability_audit_20261113T054921Z.json",
     "f1_coverage_stability_audit_20261204T083217Z.json",
     "f1_coverage_stability_audit_20261204T171430Z.json",
-    "f1_coverage_stability_audit_20261205T050933Z.json"
+    "f1_coverage_stability_audit_20261205T050933Z.json",
+    "f1_coverage_stability_audit_20261206T024921Z.json",
+    "f1_coverage_stability_audit_committed.json"
   ],
   "main_integrity_audit_files_scanned": 41,
   "pass": true,
@@ -1498,6 +1502,58 @@
       "severity": "INFO"
     },
     {
+      "file": "f1_coverage_outcome_sensitivity_20261206T024911Z.json",
+      "findings": [
+        "ID/filename loose mismatch (informational): audit_id=DISP-003-F1SENS-002 vs f1_coverage_outcome_sensitivity_20261206T024911Z",
+        "ID/filename loose mismatch (informational): experiment_id=HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002 vs f1_coverage_outcome_sensitivity_20261206T024911Z"
+      ],
+      "frozen_record": true,
+      "id_consistency": [
+        {
+          "filename_stem": "f1_coverage_outcome_sensitivity_20261206T024911Z",
+          "id_key": "audit_id",
+          "id_value": "DISP-003-F1SENS-002",
+          "loose_match": false
+        },
+        {
+          "filename_stem": "f1_coverage_outcome_sensitivity_20261206T024911Z",
+          "id_key": "experiment_id",
+          "id_value": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002",
+          "loose_match": false
+        }
+      ],
+      "parse_ok": true,
+      "recorded_hash_checks": [],
+      "references": [],
+      "severity": "INFO"
+    },
+    {
+      "file": "f1_coverage_outcome_sensitivity_committed.json",
+      "findings": [
+        "ID/filename loose mismatch (informational): audit_id=DISP-003-F1SENS-002 vs f1_coverage_outcome_sensitivity_committed",
+        "ID/filename loose mismatch (informational): experiment_id=HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002 vs f1_coverage_outcome_sensitivity_committed"
+      ],
+      "frozen_record": true,
+      "id_consistency": [
+        {
+          "filename_stem": "f1_coverage_outcome_sensitivity_committed",
+          "id_key": "audit_id",
+          "id_value": "DISP-003-F1SENS-002",
+          "loose_match": false
+        },
+        {
+          "filename_stem": "f1_coverage_outcome_sensitivity_committed",
+          "id_key": "experiment_id",
+          "id_value": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002",
+          "loose_match": false
+        }
+      ],
+      "parse_ok": true,
+      "recorded_hash_checks": [],
+      "references": [],
+      "severity": "INFO"
+    },
+    {
       "file": "f1_coverage_stability_audit_20261113T054921Z.json",
       "findings": [
         "ID/filename loose mismatch (informational): audit_id=DISP-003-F1STAB-003 vs f1_coverage_stability_audit_20261113T054921Z",
@@ -1600,8 +1656,60 @@
       "recorded_hash_checks": [],
       "references": [],
       "severity": "INFO"
+    },
+    {
+      "file": "f1_coverage_stability_audit_20261206T024921Z.json",
+      "findings": [
+        "ID/filename loose mismatch (informational): audit_id=DISP-003-F1STAB-003 vs f1_coverage_stability_audit_20261206T024921Z",
+        "ID/filename loose mismatch (informational): experiment_id=HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003 vs f1_coverage_stability_audit_20261206T024921Z"
+      ],
+      "frozen_record": true,
+      "id_consistency": [
+        {
+          "filename_stem": "f1_coverage_stability_audit_20261206T024921Z",
+          "id_key": "audit_id",
+          "id_value": "DISP-003-F1STAB-003",
+          "loose_match": false
+        },
+        {
+          "filename_stem": "f1_coverage_stability_audit_20261206T024921Z",
+          "id_key": "experiment_id",
+          "id_value": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003",
+          "loose_match": false
+        }
+      ],
+      "parse_ok": true,
+      "recorded_hash_checks": [],
+      "references": [],
+      "severity": "INFO"
+    },
+    {
+      "file": "f1_coverage_stability_audit_committed.json",
+      "findings": [
+        "ID/filename loose mismatch (informational): audit_id=DISP-003-F1STAB-003 vs f1_coverage_stability_audit_committed",
+        "ID/filename loose mismatch (informational): experiment_id=HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003 vs f1_coverage_stability_audit_committed"
+      ],
+      "frozen_record": true,
+      "id_consistency": [
+        {
+          "filename_stem": "f1_coverage_stability_audit_committed",
+          "id_key": "audit_id",
+          "id_value": "DISP-003-F1STAB-003",
+          "loose_match": false
+        },
+        {
+          "filename_stem": "f1_coverage_stability_audit_committed",
+          "id_key": "experiment_id",
+          "id_value": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003",
+          "loose_match": false
+        }
+      ],
+      "parse_ok": true,
+      "recorded_hash_checks": [],
+      "references": [],
+      "severity": "INFO"
     }
   ],
   "scope_note": "Read-only consistency scan over integrity_audit JSONs plus frozen/git-HEAD cross-checks. The F1 sub-experiment integrity_audit dirs (F1COVERAGE-001, F1SENS-002, F1STAB-003) are scanned by default as frozen records: stale top-level path pointers surface as INFO (frozen_record_stale_pointer), never ERROR, and the frozen docs are never modified. INFO findings (e.g. ID/filename loose mismatch for addenda or legacy naming) are recorded but do not fail the audit. CRITICAL/ERROR indicate stale pointers or hash mismatches requiring investigation. Does not modify any existing artifact/config/result. Default output: research_state/.",
-  "timestamp_utc": "2026-11-30T13:29:30Z"
+  "timestamp_utc": "20261129T121324Z"
 }

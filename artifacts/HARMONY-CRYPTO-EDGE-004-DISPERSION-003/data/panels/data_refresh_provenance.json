@@ -18902,8 +18902,8 @@
     }
   },
   "coinmetrics": {
-    "date_first": "2023-01-01",
-    "date_last": "2026-12-02",
+ "date_first": "2023-01-01T00:00:00.000000000Z",
+ "date_last": "2026-12-02T00:00:00.000000000Z",
     "panel_path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/data/panels/marketcap_panel.csv",
     "panel_rows": 44837,
     "panel_sha256": "e9386f1edb3a17f24879adc7b112c14e608254c851b0fbce2d5e47c564333c1c"

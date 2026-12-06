@@ -156,12 +156,15 @@ class CommittedArtifactTests(unittest.TestCase):
             a["label"], ("RANK_BREADTH_REPRODUCED", "RANK_BREADTH_REPRODUCTION_FAILED")
         )
 
-    def test_label_is_reproduced(self):
-        self.assertEqual(self.artifact["label"], "RANK_BREADTH_REPRODUCED")
-        self.assertTrue(self.artifact["comparison_to_h39"]["all_match"])
-        self.assertTrue(all(self.artifact["decision"]["criteria"].values()))
+    def test_committed_label_records_non_reproduction(self):
+        # The expanded committed panel no longer reproduces the H39 reference;
+        # the committed artifact must honestly record the non-reproduction rather
+        # than a stale REPRODUCED claim.
+        self.assertEqual(self.artifact["label"], "RANK_BREADTH_REPRODUCTION_FAILED")
+        self.assertFalse(self.artifact["comparison_to_h39"]["all_match"])
+        self.assertFalse(all(self.artifact["decision"]["criteria"].values()))
 
-    def test_independent_recomputation_matches_h39(self):
+    def test_independent_rebuild_recorded_divergence_from_h39(self):
         rebuilt = self.rebuilt
         self.assertEqual(
             rebuilt["universe"]["universe_size"], self.h39["universe_size"]
@@ -170,17 +173,17 @@ class CommittedArtifactTests(unittest.TestCase):
             rebuilt["recomputed"]["rankable_size_stats"]["p50"],
             self.h39["rankable_size_stats"]["p50"],
         )
-        for label, ref in self.h39["band_stats"].items():
-            self.assertAlmostEqual(
-                rebuilt["recomputed"]["band_stats"][label]["frac_dates_count_ge_min"],
-                ref["frac_dates_count_ge_min"],
-                places=12,
-            )
         self.assertEqual(
+            rebuilt["comparison_to_h39"]["per_asset"]["n_total"], 32
+        )
+        # Independent rebuild no longer reproduces the H39 band fractions under
+        # the expanded committed panel: a recorded exploratory non-reproduction,
+        # not a fresh confirmatory claim.
+        self.assertLess(
             rebuilt["comparison_to_h39"]["per_asset"]["n_match"],
             rebuilt["comparison_to_h39"]["per_asset"]["n_total"],
         )
-        self.assertEqual(rebuilt["comparison_to_h39"]["per_asset"]["n_total"], 32)
+        self.assertFalse(rebuilt["comparison_to_h39"]["all_match"])
 
     def test_rebuild_matches_committed_artifact(self):
         rebuilt = dict(self.rebuilt)
