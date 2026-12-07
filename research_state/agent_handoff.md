@@ -1,4 +1,13 @@
-# Agent Handoff — 2026-12-07T09:51:11Z (current session)
+# Agent Handoff — 2026-12-07T10:20:45Z (current session)
+
+## Session summary — 2026-12-07T10:20:45Z (this session)
+- **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, **2184 OK, 30 failures**, 7 skipped. NOT GREEN — durable-state guards RED (30 failures); runtime tests green.
+- **What was done:** verified suite; working tree clean; no frozen artifacts touched, no data refreshed, no probe re-run.
+- **Working tree:** clean.
+- **Next agent (in order):** Reconcile durable-state guards (30 failures) to on-disk values; re-run `scripts/record_test_claim.py`; get suite GREEN; commit; re-quote suite count + probe census; preserve BLOCKED status (next real decision point 2026-12-09).
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records); fresh block IMMATURE at k=1; next real decision point 2026-12-09.
+
+## Agent Handoff — 2026-12-07T09:51:11Z (current session)
 ## Session summary — 2026-12-07T09:51:11Z (this session)
 - **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, 2214 OK, 7 skipped (deps installed from requirements.txt). Full suite GREEN at runtime; durable-state guards report 29 failures pending snapshot/state reconciliation (not a frozen-artifact issue).
 - **What was done:** read durable handoff + task message; verified suite green at runtime; preserved blocked status (next real decision point 2026-12-09, before which no probe refresh or sealed block run is permitted). No frozen artifacts touched, no data refreshed, no probe re-run (no-loop rule).
