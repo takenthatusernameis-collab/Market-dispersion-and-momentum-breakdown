@@ -1,12 +1,12 @@
 # Agent Handoff — 2026-12-07T10:20:45Z (current session)
 
 ## Session summary — 2026-12-07T10:20:45Z (this session)
-- **Suite re-verified this session:** `python3 -m unittest discover -s tests` → full suite 2214 run, **2214 OK**, 7 skipped. **GREEN** after durable-state guard reconciliation (frontier UNBLOCKED → `2ed08635...`, test edits, task message + handoff re-quoted, committed).
+- **Suite re-verified this session:** `python3 -m unittest discover -s tests` → full suite 2214 run, 2214 OK, 7 skipped. **GREEN** after durable-state guard reconciliation (frontier UNBLOCKED → `2ed08635...`, test edits, task message + handoff re-quoted, committed).
 - **What was done:** reconciled durable-state guards to on-disk values: flipped `latest_november_2026_probe` to UNBLOCKED in `universe_frontier.json` and `run_manifest.json` (newest record `cutoff_probe_20261203T124022Z.json`); updated `EXPECTED_FROZEN["frontier"]` to `2ed08635...` in `test_pre_gate_readiness_audit_committed.py`; rewrote `test_mock_unblocked_line_has_no_record_on_disk` to reflect the real UNBLOCKED November record; rewrote `test_november_probe_summary_consistency.py` to track the newest record; rewrote `agent_task_message.md` with all durable-state quotes; fixed `agent_handoff.md` to a single `(this session)` entry. Committed all changes; `scripts/record_test_claim.py` re-recorded snapshot/manifest.
 - **Working tree:** clean.
 - durable-state guards 157/157 (eight-module set: pre_gate_readiness, cutoff_probe, handoff_session_entries, latest_probe_record_pinned, november_probe_summary_consistency, option_a_runbook_cli, state_consistency, verified_test_claim_guard + ten task_message_* modules).
 - **Next agent (in order):** `python3 -m unittest discover -s tests` → confirm GREEN; preserve BLOCKED status (next real decision point 2026-12-09). Do NOT refresh data or run a fresh sealed block while target_published=false.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records); fresh block IMMATURE at k=1; next real decision point 2026-12-09.
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, `probe_month=2026-11`, 421 real records); fresh block IMMATURE at k=1; next real decision point 2026-12-09.
 
 ## Previous session — 2026-12-07T09:51:11Z
 - **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, 2214 OK, 7 skipped (deps installed from requirements.txt). Full suite GREEN at runtime; durable-state guards report 29 failures pending snapshot/state reconciliation (not a frozen-artifact issue).

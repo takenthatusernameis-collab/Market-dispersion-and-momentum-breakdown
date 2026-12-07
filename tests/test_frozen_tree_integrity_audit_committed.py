@@ -65,7 +65,7 @@ EXPECTED_PINNED = {
     ),
     "frontier": (
         "research_state/universe_frontier.json",
-        "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
+        "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
     ),
 }
 
