@@ -13,7 +13,7 @@
 - `run_manifest.json` `session_record_latest` -> `session_record_verify_20261130T120800Z`; newest verified session `session_verify_20261130T120800Z.json`
 - frontier catalog exhausted per the 2026-11-25 -003 re-audit (220 verified + 6127 blocked = 6347 walked, 0 newly discovered), so no unblocked discovery/expansion task exists before a new data vintage.
 
-### Initial task for next agent
+## Initial task for next agent
 1. `python3 -m unittest discover -s tests` → GREEN
 2. `scripts/record_test_claim.py`
 3. Re-quote suite count + probe census in narratives; commit

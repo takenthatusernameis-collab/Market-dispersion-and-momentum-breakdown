@@ -1,0 +1,199 @@
+{
+  "audit_id": "H004V106_PRE_GATE_READINESS",
+  "checks": [
+    {
+      "check": "five_frozen_hashes_match_disk_and_git_blob",
+      "detail": {
+        "canonical": {
+          "disk": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+          "expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+          "git_blob": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+          "match": true
+        },
+        "frontier": {
+          "disk": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
+          "expected": "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
+          "git_blob": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
+          "match": false
+        },
+        "grid v3 config": {
+          "disk": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+          "expected": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+          "git_blob": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+          "match": true
+        },
+        "grid_result_ledger": {
+          "disk": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+          "expected": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+          "git_blob": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+          "match": true
+        },
+        "h10_fresh": {
+          "disk": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+          "expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+          "git_blob": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+          "match": true
+        }
+      },
+      "passed": false
+    },
+    {
+      "check": "load_bearing_sources_match_git_blob",
+      "detail": {
+        "scripts/alpha_spending.py": {
+          "disk": "dbf82dadfbd8e733e4a6afb2d561b68f92d6980287671dedc25a9eab139b9940",
+          "expected": "dbf82dadfbd8e733e4a6afb2d561b68f92d6980287671dedc25a9eab139b9940",
+          "git_blob": "dbf82dadfbd8e733e4a6afb2d561b68f92d6980287671dedc25a9eab139b9940",
+          "match": true
+        },
+        "scripts/eval_forward_block.py": {
+          "disk": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+          "expected": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+          "git_blob": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+          "match": true
+        },
+        "scripts/probe_cutoff_gate.py": {
+          "disk": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+          "expected": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+          "git_blob": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1",
+          "match": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "probe_gate_constants_pinned",
+      "detail": {
+        "control_month": "2026-09",
+        "gate_date": "2026-10-29"
+      },
+      "passed": true
+    },
+    {
+      "check": "eval_constants_and_alpha_rule_pinned",
+      "detail": {
+        "econ_threshold": 0.05,
+        "min_assets_deciles": 20,
+        "state_rule": "trailing_window_outer_deciles"
+      },
+      "passed": true
+    },
+    {
+      "check": "alpha_spending_rule_arithmetic",
+      "detail": {
+        "alpha_1": 0.025,
+        "alpha_2": 0.008333333333333333,
+        "rule": "alpha_k = 0.05 / (k * (k + 1))"
+      },
+      "passed": true
+    },
+    {
+      "check": "probe_census_matches_disk",
+      "detail": {
+        "months": {
+          "2026-10": [
+            271,
+            50
+          ],
+          "2026-11": [
+            150,
+            1
+          ]
+        },
+        "newest": "cutoff_probe_20261203T124022Z.json",
+        "total_real": 421
+      },
+      "passed": true
+    },
+    {
+      "check": "november_2026_published",
+      "detail": {
+        "probe_month_2026-11_published": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "registry_next_sequence_number_57",
+      "detail": {
+        "next_sequence_number": 57
+      },
+      "passed": true
+    },
+    {
+      "check": "integrity_audit_count_29",
+      "detail": {
+        "integrity_audit_count": 41
+      },
+      "passed": true
+    },
+    {
+      "check": "main_preregistration_count_20",
+      "detail": {
+        "main_prereg_count": 20
+      },
+      "passed": true
+    },
+    {
+      "check": "scripts_and_tests_compile",
+      "detail": {
+        "failures": [],
+        "n_failures": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "audit_writes_outside_integrity_audit",
+      "detail": {
+        "out_dir": "/home/runner/work/Market-dispersion-and-momentum-breakdown/Market-dispersion-and-momentum-breakdown/research_state/pre_gate_readiness_audit_20261129"
+      },
+      "passed": true
+    }
+  ],
+  "checks_failed": 1,
+  "checks_passed": 11,
+  "checks_total": 12,
+  "confirmatory_claim_allowed": false,
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "frozen_artifacts_modified": [],
+  "frozen_hashes": {
+    "canonical": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+    "frontier": "2219cb38834fec3e1c996a772de3fc64011d436d90066f9059b1e2b9e99f1723",
+    "grid v3 config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+    "grid_result_ledger": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+    "h10_fresh": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
+  },
+  "gate_date": "2026-11-30",
+  "generated_utc": "2026-12-07T11:29:33Z",
+  "hypothesis_id": "H5",
+  "integrity_audit_count": 41,
+  "main_prereg_count": 20,
+  "network_io": "none",
+  "notes": "Read-only capstone: re-derives every Option-A precondition without re-probing the November 2026 archive, executing Option A, allocating a hypothesis or touching a frozen artifact. EXPLORATORY_ONLY; does not promote or replace the confirmatory H10 track.",
+  "phase": "GATE_REACHED",
+  "pre_gate": false,
+  "pre_gate_readiness": "NOT_READY",
+  "probe_census": {
+    "months": {
+      "2026-10": {
+        "count": 271,
+        "published": 50
+      },
+      "2026-11": {
+        "count": 150,
+        "published": 1
+      }
+    },
+    "newest": "cutoff_probe_20261203T124022Z.json",
+    "total_real": 421
+  },
+  "registry_next_sequence_number": 57,
+  "schema_version": 1,
+  "source_sha256": {
+    "scripts/alpha_spending.py": "dbf82dadfbd8e733e4a6afb2d561b68f92d6980287671dedc25a9eab139b9940",
+    "scripts/eval_forward_block.py": "aa25b3aebd4ed9519c38c6d9aab2d4058a46309746f908644a49bfa485506bff",
+    "scripts/probe_cutoff_gate.py": "cd671aedaed4578520cc39ac5d926a923b5dd2b46aafde7b389db9384a6709e1"
+  },
+  "status": "EXPLORATORY_ONLY",
+  "today_utc": "2026-12-07",
+  "verdict": "NOT_READY"
+}
