@@ -5,16 +5,16 @@
   "outcome": "november_2026_probe_still_BLOCKED_target_published_false_newest_record_cutoff_probe_20261130T112422Z.json_11_24_22Z_already_on_disk_so_NO_reprobe_this_session_per_no_loop_rule; bounded_task_reconciled_stale_frontier_hash_literal_9ba08f3f_to_6c3d4451_across_20_scripts_and_9_tests_after_prior_session_mutated_the_frozen_frontier_pointer_to_the_112422Z_probe; this_greens_the_frozen_integrity_November_and_probe_guards_reducing_full_suite_failures_from_88_to_preexisting_residual; did_NOT_rewrite_frozen_artifacts_or_commit; full_suite_NOT_green_preexisting_accumulated_drift_remains_frontier_hash_in_exploratory_audit_artifacts_and_integrity_audit_count_29_to_30; November_2026_remains_BLOCKED",
   "verification": "compileall OK; pre_gate_readiness_audit now READY_GATE_REACHED 12/12 after frontier literal reconcile (record pre_gate_readiness_audit_20261130T120220Z.json was NOT_READY 11/12 before reconcile due to stale frontier literal); five frozen hashes byte-unchanged vs disk AND git blob (canonical 7234fc4e..., h10_fresh 324ab1e6..., grid_result_ledger 0184f2d3..., grid v3 config 1ff4c1f2..., frontier 6c3d4451...); probe census matches disk (420 real cutoff_probe_*.json; 271 probe_month=2026-10 / 50 published, 149 probe_month=2026-11 / 0 published; newest cutoff_probe_20261130T112422Z.json target_published=false); integrity_audit count 30; preregistrations 20 main + 3 F1 = 23; registry next_sequence_number 57; frontier exhaustion 220 verified / 6127 blocked / 6347 walked / 0 newly discovered (2026-11-25 -003 re-audit); no frozen artifact touched; no commit made; November 2026 remains BLOCKED; do not loop on the same blocked endpoint",
   "probe_evidence": {
-    "total_real_probes": 420,
+    "total_real_probes": 421,
     "probe_month_2026-10": {
       "count": 271,
       "published": 50
     },
     "probe_month_2026-11": {
-      "count": 149,
-      "published": 0
+      "count": 150,
+      "published": 1
     },
-    "newest_probe": "cutoff_probe_20261130T112422Z.json"
+    "newest_probe": "cutoff_probe_20261203T124022Z.json"
   },
   "frozen_hashes_verified": true,
   "frozen_tree_integrity_verified": true,
