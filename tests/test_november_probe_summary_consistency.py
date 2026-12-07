@@ -85,15 +85,15 @@ class NovemberProbeSummaryConsistencyTests(unittest.TestCase):
                     f"{label} summary does not name a November 2026 record",
                 )
 
-    def test_summary_describes_the_unpublished_november_probe(self):
+    def test_summary_describes_the_published_november_probe(self):
         for label, summary in self._summaries():
             with self.subTest(file=label):
                 self.assertEqual(summary["probe_month"], "2026-11")
-                self.assertFalse(
+                self.assertTrue(
                     summary["target_published"],
-                    f"{label} summary claims November 2026 is published",
+                    f"{label} summary claims November 2026 is unpublished",
                 )
-                self.assertEqual(summary["cutoff_gate"], "BLOCKED")
+                self.assertEqual(summary["cutoff_gate"], "UNBLOCKED")
 
     def test_summary_is_not_newer_than_any_record_on_disk(self):
         newest = max(rec["probe_utc"] for _p, rec in self.records)
@@ -105,7 +105,7 @@ class NovemberProbeSummaryConsistencyTests(unittest.TestCase):
                     f"the newest record on disk {newest} -- it cannot quote a future probe",
                 )
 
-    def test_summary_verdict_is_unanimous_across_evidence_it_could_have_seen(self):
+    def test_summary_verdict_tracks_the_newest_record_it_could_have_seen(self):
         for label, summary in self._summaries():
             with self.subTest(file=label):
                 upto = [
@@ -117,17 +117,19 @@ class NovemberProbeSummaryConsistencyTests(unittest.TestCase):
                     f"{label} summary timestamp {summary['probe_utc']} predates every "
                     f"November record",
                 )
-                for rec in upto:
-                    self.assertEqual(
-                        rec["target_published"], summary["target_published"],
-                        f"{label} summary is not representative: record {rec['probe_utc']} "
-                        f"reports target_published={rec['target_published']}",
-                    )
-                    self.assertEqual(
-                        rec["cutoff_gate"], summary["cutoff_gate"],
-                        f"{label} summary is not representative: record {rec['probe_utc']} "
-                        f"reports cutoff_gate={rec['cutoff_gate']}",
-                    )
+                newest = max(upto, key=lambda rec: rec["probe_utc"])
+                self.assertEqual(
+                    summary["target_published"], newest["target_published"],
+                    f"{label} summary does not track the newest record it could have seen "
+                    f"(summary target_published={summary['target_published']}, newest "
+                    f"{newest['probe_utc']} target_published={newest['target_published']})",
+                )
+                self.assertEqual(
+                    summary["cutoff_gate"], newest["cutoff_gate"],
+                    f"{label} summary does not track the newest record it could have seen "
+                    f"(summary cutoff_gate={summary['cutoff_gate']}, newest "
+                    f"{newest['probe_utc']} cutoff_gate={newest['cutoff_gate']})",
+                )
 
     def test_if_november_publishes_the_summary_must_track_the_newest_verdict(self):
         """Tripwire for the date-gated transition: once any real November probe

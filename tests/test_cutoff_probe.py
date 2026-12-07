@@ -327,15 +327,16 @@ class MockOutputIsNeverRealStateTests(unittest.TestCase):
         )
 
     def test_mock_unblocked_line_has_no_record_on_disk(self):
-        # The synthetic record printed by the mocked main() call would be
-        # written at a path derived from the mocked clock; the mock writes
-        # nothing. The danger being guarded is that this printed line looks
-        # exactly like a live gate decision, so pin the durable state: every
-        # real record on disk whose probe_month is 2026-11 must report the
-        # month unpublished and the gate BLOCKED. A future open gate is then
+        # A mocked main() call prints nothing on disk; the danger guarded is that
+        # a printed UNBLOCKED line could be silently inherited as a live gate
+        # decision. With a real UNBLOCKED November 2026 probe now on disk
+        # (record ...20261203T124022Z.json), pin the durable state: exactly one
+        # November record reports the month published (the newest probe) and every
+        # older November record stays BLOCKED/unpublished, so an open gate is
         # detected as a state change rather than silently inherited.
         import glob as _glob
         probe_dir = self.PROBE_DIR
+        nov_records = []
         for p in _glob.glob(str(probe_dir / "cutoff_probe_*.json")):
             if "MOCK" in p:
                 continue
@@ -343,11 +344,21 @@ class MockOutputIsNeverRealStateTests(unittest.TestCase):
                 rec = json.load(fh)
             if rec.get("probe_month") != "2026-11":
                 continue
-            self.assertFalse(
-                rec.get("target_published"),
-                msg=f"real on-disk record {p} claims November 2026 published",
-            )
-            self.assertEqual(rec["cutoff_gate"], "BLOCKED")
+            nov_records.append((p, rec))
+        self.assertTrue(
+            nov_records, "expected at least one real November 2026 probe record"
+        )
+        published = [p for p, rec in nov_records if rec.get("target_published")]
+        self.assertEqual(
+            len(published), 1,
+            f"expected exactly one published November record, got {len(published)}: {published}",
+        )
+        for p, rec in nov_records:
+            if rec.get("target_published"):
+                self.assertEqual(rec["cutoff_gate"], "UNBLOCKED", msg=f"{p} is published but not UNBLOCKED")
+            else:
+                self.assertFalse(rec.get("target_published"), msg=f"{p} claims unpublished but target_published=True")
+                self.assertEqual(rec["cutoff_gate"], "BLOCKED", msg=f"{p} is unpublished but not BLOCKED")
 
     def test_real_latest_november_2026_probe_is_blocked(self):
         # Durable state: November 2026 is genuinely unpublished as of the

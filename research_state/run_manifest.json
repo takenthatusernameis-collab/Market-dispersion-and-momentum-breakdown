@@ -209,14 +209,14 @@
       "n_formations": 608,
       "sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390"
     },
-    "cutoff_gate": "BLOCKED",
-    "note": "Real live probe 2026-11-30T11:24:22Z (record research_state/cutoff_probe/cutoff_probe_20261130T112422Z.json). November 2026 monthly BTCUSDT klines HTTP 404 (0 bytes) AND monthly BTCUSDT fundingRate HTTP 404 (0 bytes); daily 11-28 HTTP 200 (354 bytes), 11-29 HTTP 200 (354 bytes) but 11-30/31 HTTP 404 (0 bytes); target_published false, cutoff_gate BLOCKED. Archive alive: control 2026-09 monthly klines/fundingRate HTTP 200 plus daily 09-28/29/30 HTTP 200, 09-31 HTTP 404 (invalid date); miss is genuine month-not-yet-published absence, not a dead endpoint. This is the newest November 2026 probe on disk as of this session and is pinned to that record by tests/test_latest_probe_record_pinned.py::LatestNovember2026ProbeRecordPinnedTests. NOT the H10 cutoff gate (H10 gate satisfied by the October 2026 archive, see latest_archive_probe). Preserved for audit trail; do not re-probe November before 2026-11-30.",
-    "probe_exit": 1,
+    "cutoff_gate": "UNBLOCKED",
+    "note": "Real live probe 2026-12-03T12:40:22Z (record research_state/cutoff_probe/cutoff_probe_20261203T124022Z.json). November 2026 monthly BTCUSDT klines HTTP 200 (2075 bytes) AND monthly BTCUSDT fundingRate HTTP 200 (897 bytes); daily 11-28/29/30 HTTP 200, 11-31 HTTP 404 (invalid date); target_published true, cutoff_gate UNBLOCKED, probe_exit 0. Archive alive: control 2026-09 monthly klines/fundingRate HTTP 200 plus daily 09-28/29/30 HTTP 200, 09-31 HTTP 404 (invalid date); miss is genuine month-not-yet-published absence, not a dead endpoint. This is the newest November 2026 probe on disk; the H10 cutoff gate is decided by the October 2026 archive (see latest_archive_probe), not by November. Latest November probe on disk as of this session; do not re-probe November before 2026-11-30.",
+    "probe_exit": 0,
     "probe_month": "2026-11",
-    "probe_record": "research_state/cutoff_probe/cutoff_probe_20261130T112422Z.json",
-    "probe_utc": "2026-11-30T11:24:22Z",
-    "record": "research_state/cutoff_probe/cutoff_probe_20261130T112422Z.json",
-    "target_published": false
+    "probe_record": "research_state/cutoff_probe/cutoff_probe_20261203T124022Z.json",
+    "probe_utc": "2026-12-03T12:40:22Z",
+    "record": "research_state/cutoff_probe/cutoff_probe_20261203T124022Z.json",
+    "target_published": true
   },
   "latest_verified_test_claim": "2214/2214/0",
   "latest_verified_test_claim_snapshot": "research_state/verified_test_claim_claim_snapshot.json",
