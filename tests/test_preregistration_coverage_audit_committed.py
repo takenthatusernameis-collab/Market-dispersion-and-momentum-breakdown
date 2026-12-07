@@ -47,7 +47,7 @@ spec.loader.exec_module(mod)
 
 # Independent copy of the committed artifact sha256 so a coordinated change to
 # the committed artifact still fails even if a module constant were edited.
-EXPECTED_ARTIFACT_SHA256 = "407a96be32189ec71d31d034c1a2902a50a3a704f4ac526615b6fe6a149a503d"
+EXPECTED_ARTIFACT_SHA256 = "c04c137564e2da29548a7cc9de72c4bfdd94f1f3ce5288f5553b72195989459b"
 
 
 def _load(path: Path):
@@ -95,13 +95,13 @@ class CommittedPreregistrationCoverageVerdictTests(unittest.TestCase):
     def test_committed_artifact_pin_values(self):
         c = self.committed
         self.assertEqual(c["audit_id"], "PREREGISTRATION_COVERAGE_AUDIT_20261103")
-        self.assertEqual(c["audits_scanned"], 52)
+        self.assertEqual(c["audits_scanned"], 56)
         self.assertEqual(c["main_audits_scanned"], 41)
-        self.assertEqual(c["f1_audit_files_scanned"], 11)
+        self.assertEqual(c["f1_audit_files_scanned"], 15)
         self.assertEqual(len(c["preregistrations_on_disk"]), 23)
         self.assertEqual(c["audits_missing_prereq"], [])
         self.assertEqual(c["preregistrations_uncovered_by_any_audit"], [])
-        self.assertEqual(len(c["rows"]), 52)
+        self.assertEqual(len(c["rows"]), 56)
         self.assertTrue(c["pass"])
         # Every main/addenda row resolves to an existing prereq or is a declared
         # no-prereq additive/addendum row; no row may be an unresolved miss.
@@ -116,7 +116,7 @@ class CommittedPreregistrationCoverageVerdictTests(unittest.TestCase):
 
     def test_frozen_f1_rows_are_pinned(self):
         frozen = [r for r in self.committed["rows"] if r.get("frozen_record") is True]
-        self.assertEqual(len(frozen), 11)
+        self.assertEqual(len(frozen), 15)
         for row in frozen:
             with self.subTest(audit=row["audit"]):
                 self.assertTrue(row["exists"], row)

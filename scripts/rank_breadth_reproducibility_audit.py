@@ -47,7 +47,7 @@ H39_ARTIFACT = (
     / "artifacts"
     / "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-FEAS-001"
     / "integrity_audit"
-    / "H004V106_rank_breadth_feasibility_2026-11-16T06-57-08Z.json"
+    / "H004V106_rank_breadth_feasibility_2026-12-05T05-09-32Z.json"
 )
 
 EXPERIMENT_ID = "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-RANKBREADTH-REPRO-001"

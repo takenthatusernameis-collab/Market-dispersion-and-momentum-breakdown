@@ -53,8 +53,8 @@ class PreregistrationCoverageAuditTests(unittest.TestCase):
         self.assertEqual(self.first["audits_missing_prereq"], [])
         self.assertEqual(self.first["preregistrations_uncovered_by_any_audit"], [])
         self.assertEqual(self.first["main_audits_scanned"], 41)
-        self.assertEqual(self.first["f1_audit_files_scanned"], 11)
-        self.assertEqual(self.first["audits_scanned"], 52)
+        self.assertEqual(self.first["f1_audit_files_scanned"], 15)
+        self.assertEqual(self.first["audits_scanned"], 56)
         self.assertEqual(len(self.first["preregistrations_on_disk"]), 23)
 
     def test_overlap_aware_audit_has_no_prereq_of_its_own(self):
@@ -75,7 +75,7 @@ class PreregistrationCoverageAuditTests(unittest.TestCase):
         F1STAB-003) are scanned by default as frozen records; their committed
         audit JSONs cannot hide outside the coverage check."""
         f1_rows = [r for r in self.first["rows"] if r.get("frozen_record") is True]
-        self.assertEqual(len(f1_rows), 11, self.first)
+        self.assertEqual(len(f1_rows), 15, self.first)
         scanned = {r["audit"] for r in f1_rows}
         expected = {
             "f1_panel_coverage_repair_20261112T172845Z.json",

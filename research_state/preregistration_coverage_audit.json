@@ -2,8 +2,8 @@
   "audit_id": "PREREGISTRATION_COVERAGE_AUDIT_20261103",
   "audited_dir": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/integrity_audit",
   "audits_missing_prereq": [],
-  "audits_scanned": 52,
-  "f1_audit_files_scanned": 11,
+  "audits_scanned": 56,
+  "f1_audit_files_scanned": 15,
   "f1_integrity_audit_dirs": [
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1COVERAGE-001/integrity_audit",
     "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/integrity_audit",
@@ -344,6 +344,22 @@
       "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/preregistrations/F1_COVERAGE_OUTCOME_SENSITIVITY_v1.md"
     },
     {
+      "audit": "f1_coverage_outcome_sensitivity_20261205T051020Z.json",
+      "exists": true,
+      "frozen_record": true,
+      "note": null,
+      "preregistration": "F1_COVERAGE_OUTCOME_SENSITIVITY_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/preregistrations/F1_COVERAGE_OUTCOME_SENSITIVITY_v1.md"
+    },
+    {
+      "audit": "f1_coverage_outcome_sensitivity_20261206T024911Z.json",
+      "exists": true,
+      "frozen_record": true,
+      "note": null,
+      "preregistration": "F1_COVERAGE_OUTCOME_SENSITIVITY_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1SENS-002/preregistrations/F1_COVERAGE_OUTCOME_SENSITIVITY_v1.md"
+    },
+    {
       "audit": "f1_coverage_outcome_sensitivity_committed.json",
       "exists": true,
       "frozen_record": true,
@@ -369,6 +385,22 @@
     },
     {
       "audit": "f1_coverage_stability_audit_20261204T171430Z.json",
+      "exists": true,
+      "frozen_record": true,
+      "note": null,
+      "preregistration": "F1_COVERAGE_STABILITY_AUDIT_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/preregistrations/F1_COVERAGE_STABILITY_AUDIT_v1.md"
+    },
+    {
+      "audit": "f1_coverage_stability_audit_20261205T050933Z.json",
+      "exists": true,
+      "frozen_record": true,
+      "note": null,
+      "preregistration": "F1_COVERAGE_STABILITY_AUDIT_v1.md",
+      "resolved": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-F1STAB-003/preregistrations/F1_COVERAGE_STABILITY_AUDIT_v1.md"
+    },
+    {
+      "audit": "f1_coverage_stability_audit_20261206T024921Z.json",
       "exists": true,
       "frozen_record": true,
       "note": null,
