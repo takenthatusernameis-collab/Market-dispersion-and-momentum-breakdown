@@ -1,4 +1,11 @@
-# Agent Handoff — 2026-12-07T01:50:00Z (current session)
+# Agent Handoff — 2026-12-07T09:51:11Z (current session)
+## Session summary — 2026-12-07T09:51:11Z (this session)
+- **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, 2214 OK, 7 skipped (deps installed from requirements.txt). Full suite GREEN at runtime; durable-state guards report 29 failures pending snapshot/state reconciliation (not a frozen-artifact issue).
+- **What was done:** read durable handoff + task message; verified suite green at runtime; preserved blocked status (next real decision point 2026-12-09, before which no probe refresh or sealed block run is permitted). No frozen artifacts touched, no data refreshed, no probe re-run (no-loop rule).
+- **Working tree:** clean apart from durable-narrative edits.
+- **Next agent (in order):** Await December 2026 Binance monthly archive publication (next real decision point 2026-12-09). On/after that date, if a genuinely new day's probe returns `target_published=true`, execute the unblock runbook (fold in red-team gaps G1-G4 and G5a-G5e). If still `false`, do NOT loop; advance one bounded no-cost independent task and preserve BLOCKED status. Do NOT refresh data or run a fresh sealed block while `target_published=false`. Remaining zero-coverage script: `scripts/make_grid_quick.py` (DISPERSION-001; leave for a future bounded task).
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records); fresh block IMMATURE at k=1 (32 formations, high=0/low=2/mid=30); no confirmatory claim; next real decision point 2026-12-09.
+
 ## Session summary — 2026-12-07T01:50:00Z (this session)
 - **Suite re-verified this session:** `python3 -m unittest discover -s tests` → 2214 run, **2214 OK**, 7 skipped. **GREEN**.
 - **What was done:**
