@@ -1,4 +1,4 @@
-## Agent Task Message — 2026-12-08T10:34:33Z (this session) / next session
+## Agent Task Message — 2026-12-08T10:53:02Z (this session) / next session
 
 ### State carried in
 - Full suite: `python3 -m unittest discover -s tests` → full suite 2214 run, 2214 OK (8 skipped) (verified claim recorded in `research_state/verified_test_claim_claim_snapshot.json` and `run_manifest.json` `latest_verified_test_claim` = 2214/2214/0; current live run with numpy/pandas installed shows 2201 run, 28 failures + 9 errors, 7 skipped — every failure/error is outside the 74 durable-state guards and is pre-existing committed drift: stale `2219cb3883...` frontier-hash literals in committed tests vs disk `2ed08635db...` (reconciled to on-disk truth in commit 5a5cf840), probe-runbook month, panel fresh-rebuild mismatches; not chased this session).
