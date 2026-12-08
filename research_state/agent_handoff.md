@@ -1,8 +1,16 @@
-# Agent Handoff — 2026-12-08T09:38:22Z (current session)
+# Agent Handoff — 2026-12-08T09:43:45Z (current session)
 
-## Session summary — 2026-12-08T09:38:22Z (this session)
+## Session summary — 2026-12-08T09:43:45Z (this session)
 - **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run shows failures outside durable-state guards, not chased this session per task message.
+- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run shows failures outside durable-state guards, not chased this session.
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
+- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility and not three failed attempts, so adaptive exploratory track not triggered.
+- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
+- Newest session verification: `session_verify_20261130T120800Z.json`.
+
+## Previous session — 2026-12-08T09:38:22Z
+- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
+- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run shows failures outside durable-state guards, not chased this session.
 - **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
 - **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility and not three failed attempts, so adaptive exploratory track not triggered.
 - **Fix:** Corrected task message heading `### Initial task for next agent` → `## Initial task for next agent` to satisfy `test_task_message_next_task_concrete` guard.
