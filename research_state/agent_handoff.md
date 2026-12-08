@@ -1,6 +1,14 @@
-# Agent Handoff — 2026-12-08T10:21:45Z (current session)
+# Agent Handoff — 2026-12-08T10:34:33Z (current session)
 
-## Session summary — 2026-12-08T10:21:45Z (this session)
+## Session summary — 2026-12-08T10:34:33Z (this session)
+- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
+- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session (live-run status carried forward from prior session: 2201 run, 28 failures + 9 errors, 7 skipped; full suite not re-run this session since git status clean and no source changes).
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
+- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
+- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
+- **Session verification:** no new session verification record written this session (no source or durable-state changes beyond this handoff update); `session_record_latest` remains `session_record_verify_20261208T102145Z`; `last_updated_utc` remains 20261208T102145Z.
+
+## Previous session — 2026-12-08T10:21:45Z
 - **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
 - **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session (live-run status carried forward from prior session: 2201 run, 28 failures + 9 errors, 7 skipped; full suite not re-run this session since git status clean and no source changes).
 - **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
