@@ -11,8 +11,9 @@
 - Registry `next_sequence_number` = 57 (no new hypothesis allocated).
 - integrity_audit count 41
 - preregistrations/ 20 main + 3 F1 = 23
-- `session_record_latest` -> `session_record_verify_20261208T110600Z`.
-- newest verified session `session_verify_20261208T110600Z.json`.
+- `session_record_latest` -> `session_record_verify_20261208T114114Z`.
+- newest verified session `session_verify_20261208T114114Z.json`.
+- Durable-state drift repaired this session: the prior entry claimed `session_verify_20261208T110600Z.json` was written and registered, but that file was never created on disk (manifest `session_record_latest` pointed at a nonexistent file's block). Narratives repointed to the real newest on-disk record and this session's `session_verify_20261208T114114Z.json` registered via `scripts/record_session_record.py`.
 
 ## Initial task for next agent
 1. Durable-state guards are GREEN (all 74 tests pass). Full suite has non-guard failures (28 failures + 9 errors); do NOT chase them this session.
