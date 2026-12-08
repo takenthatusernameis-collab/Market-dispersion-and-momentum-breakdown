@@ -181,7 +181,7 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "last_updated_utc": "20261208T140049Z",
+  "last_updated_utc": "20261208T204830Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -1242,7 +1242,7 @@
     "timestamp_utc": "2026-12-08T11:06:00Z",
     "verification": "compileall EXIT 0; durable-state guards 74/74; frozen hashes recomputed from disk all match; probe_evidence matches disk recomputation (421 real, 271 probe_month=2026-10 / 50 published, 150 probe_month=2026-11 / 1 published, newest cutoff_probe_20261203T124022Z.json); git status clean; handoff and agent_task_message refreshed to quote session_verify_20261208T110600Z.json"
   },
-  "session_record_latest": "session_record_verify_20261208T140049Z",
+  "session_record_latest": "session_record_verify_20261208T204830Z",
   "session_record_rsm_001": {
     "action": "test_action",
     "outcome": "test_outcome",
@@ -14667,7 +14667,8 @@
     "session_record_verify_20261208T123112Z",
     "session_record_verify_20261208T130200Z",
     "session_record_verify_20261208T132946Z",
-    "session_record_verify_20261208T140049Z"
+    "session_record_verify_20261208T140049Z",
+    "session_record_verify_20261208T204830Z"
   ],
   "session_reverification_20261108T2122Z": {
     "adaptive_gate_trigger": "NOT met. This pass performed only read-only verification and durable-state refresh (no new failed route to the H10 gate). The H10 gate has failed on exactly one route (November 2026 Binance monthly archive publication timing); that is not three materially distinct failed routes spanning two source families, so the exploratory track is NOT started.",
@@ -15465,6 +15466,22 @@
       "hard_date_gate": "2026-12-30",
       "current_date": "2026-12-08",
       "registry_next_sequence_number": 57
+    }
+  },
+  "session_record_verify_20261208T204830Z": {
+    "session_id": "session_verify_20261208T204830Z",
+    "timestamp_utc": "20261208T204830Z",
+    "action": "verify_and_handoff",
+    "outcome": "guards_green_blocked_preserved",
+    "verification": {
+      "durable_state_guards": "74/74_OK",
+      "frozen_tree_integrity": "PASS",
+      "full_suite_verified_claim": "2214_run_2214_OK_8_skipped",
+      "probe_status": "UNBLOCKED",
+      "probe_record": "cutoff_probe_20261208T204820Z.json",
+      "probe_counts": "424_real_records_272_oct_51_pub_150_nov_1_pub_2_dec_0_pub",
+      "hard_date_gate": "2026-12-30_NOT_REACHED",
+      "registry_next_sequence": 57
     }
   }
 }
