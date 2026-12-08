@@ -1,6 +1,13 @@
-# Agent Handoff — 2026-12-08T13:02:00Z (current session)
+# Agent Handoff — 2026-12-08T13:29:46Z (current session)
 
-## Session summary — 2026-12-08T13:02:00Z (this session)
+## Session summary — 2026-12-08T13:29:46Z (this session)
+- **durable-state guards 74/74 (fourteen-module set):** re-verified all pass; compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob; working tree clean; **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact (live run carries pre-existing non-guard failures outside the guards: 28 failures + 9 errors, not chased).
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261208T130122Z.json`, 424 real records; 272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 2 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`; December 2026 target_published=false per `cutoff_probe_20261208T130012Z.json`); fresh block IMMATURE at k=1.
+- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
+- **Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).**
+- **Session verification:** `session_verify_20261208T132946Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261208T132946Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261208T132946Z.
+
+## Previous session — 2026-12-08T13:02:00Z
 - **durable-state guards 74/74 (fourteen-module set):** re-verified all pass; compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob; working tree clean; **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact (live run carries pre-existing non-guard failures outside the guards: 28 failures + 9 errors, not chased).
 - **Probe:** UNBLOCKED (newest `cutoff_probe_20261208T130122Z.json`, 424 real records; 272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 2 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`; December 2026 target_published=false per `cutoff_probe_20261208T130012Z.json`); fresh block IMMATURE at k=1.
 - **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
