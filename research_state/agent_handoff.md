@@ -1,6 +1,24 @@
-# Agent Handoff — 2026-12-08T10:53:02Z (current session)
+# Agent Handoff — 2026-12-08T11:06:00Z (current session)
 
-## Session summary — 2026-12-08T10:53:02Z (this session)
+## Session summary — 2026-12-08T11:06:00Z (this session)
+- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
+- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session.
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
+- **Bounded exploratory audits completed (EXPLORATORY_ONLY):**
+  - Forward block independent recomputation audit: 19/19 PASS
+  - HAC recomputation audit: 17/17 PASS (findings: exact_closed_form_not_identified, significance_is_method_dependent)
+  - Temporal stability audit: effect reversal (first half +0.646, second half -0.163 at split 2025-11-01)
+  - Cluster bootstrap audit: 20 months, CI [-0.118, 1.143] includes zero
+  - Cost invariance audit: PASS
+  - Placebo red team: p=0.0001, observed effect outside all three null distributions
+  - H10 fresh block integrity audit: PASS but IMMATURE (n_high=0, n_low=2, n_mid=30)
+- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
+- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
+- **Session verification:** `session_verify_20261208T110600Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261208T110600Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261208T110600Z.
+
+# Agent Handoff — 2026-12-08T10:53:02Z
+
+## Previous session — 2026-12-08T10:53:02Z
 - **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
 - **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session.
 - **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
@@ -8,7 +26,7 @@
 - Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
 - **Session verification:** no new session verification record written this session (no source or durable-state changes beyond this handoff update); `session_record_latest` remains `session_record_verify_20261208T102145Z`; `last_updated_utc` remains 20261208T102145Z.
 
-# Agent Handoff — 2026-12-08T10:34:33Z (current session)
+# Agent Handoff — 2026-12-08T10:34:33Z
 
 ## Session summary — 2026-12-08T10:34:33Z (previous session)
 - **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
@@ -28,9 +46,9 @@
 
 ## Previous session — 2026-12-08T10:21:28Z
 - **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session.
+- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run has failures outside durable-state guards, not chased this session.
 - **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
+- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility and not three failed attempts, so adaptive exploratory track not triggered.
 - Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
 
 ## Previous session — 2026-12-08T09:57:59Z

@@ -1,0 +1,76 @@
+{
+  "audit_id": "H004V106_FORWARD_BLOCK_COST_INVARIANCE_AUDIT",
+  "audited_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+  "audited_artifact_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+  "breakeven_cost_multiple": {
+    "high_net_1x_mean": 540.9613009588877,
+    "note": "multiple of baseline per-leg cost c at which the level hits 0",
+    "spread_net_1x_mean": 100.62482788703501
+  },
+  "checks": {
+    "block_hash_matches_frozen": true,
+    "difference_is_cost_invariant": true,
+    "level_breakeven_is_finite": true,
+    "per_formation_cost_is_single_symmetric_constant": true,
+    "reproduces_recorded_headline_from_rows": true
+  },
+  "checks_passed": 5,
+  "checks_total": 5,
+  "computed_utc": "2026-12-08T11:02:12Z",
+  "conclusion": "PASS",
+  "confirmatory_claim_allowed": false,
+  "difference_cost_invariance_gap": 0.0,
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003",
+  "findings": {
+    "asymmetric_leg_cost_is_unmodelled_risk": true,
+    "difference_cost_invariant_under_symmetric_cost": true,
+    "interpretation": "Symmetric per-leg cost cancels in the high-minus-low difference, so symmetric 2x/3x cost stress leaves the 0.6165 headline unchanged; the traded LEVEL (mean spread / high-leg mean) has a finite breakeven multiple, and asymmetric high/low turnover is the unmodelled exposure.",
+    "level_breakeven_is_finite": true
+  },
+  "frozen_artifacts_modified": [],
+  "hypothesis_id": "H5",
+  "network_io": "none",
+  "notes": "Read-only cost-invariance/breakeven diagnostic. EXPLORATORY_ONLY; does not promote or replace the confirmatory H10 track, does not touch a frozen artifact, allocate a hypothesis, re-probe November 2026 or execute Option A.",
+  "per_formation_cost": {
+    "is_constant_symmetric": true,
+    "max": 0.0010000000000000009,
+    "mean": 0.0009999999999999946,
+    "min": 0.0009999999999998899
+  },
+  "recomputed": {
+    "high_gross_mean": 0.5409613009588848,
+    "high_low_diff_gross": 0.6165223953929936,
+    "high_low_diff_net_1x": 0.6165223953929936,
+    "high_net_1x_mean": 0.5399613009588848,
+    "low_gross_mean": -0.07556109443410872,
+    "low_net_1x_mean": -0.07656109443410872
+  },
+  "recorded": {
+    "high_low_diff_gross": 0.6165223953929935,
+    "high_low_diff_net_1x": 0.6165223953929935,
+    "high_net_1x_mean": 0.5399613009588847,
+    "low_net_1x_mean": -0.07656109443410873,
+    "n_high": 61,
+    "n_low": 90,
+    "n_mid": 457,
+    "spread_gross_mean": 0.10062482788703447,
+    "spread_net_1x_mean": 0.09962482788703451
+  },
+  "reproduce_gap": {
+    "high_low_diff_net_1x": 1.1102230246251565e-16
+  },
+  "schema_version": 1,
+  "status": "EXPLORATORY_ONLY",
+  "symmetric_stress": {
+    "2x": {
+      "high_low_diff_net_1x": 0.6165223953929935,
+      "high_net_1x_mean": 0.5389613009588848,
+      "spread_net_1x_mean": 0.09862482788703449
+    },
+    "3x": {
+      "high_low_diff_net_1x": 0.6165223953929935,
+      "high_net_1x_mean": 0.5379613009588848,
+      "spread_net_1x_mean": 0.09762482788703448
+    }
+  }
+}
