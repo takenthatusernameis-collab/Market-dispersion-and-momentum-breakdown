@@ -8,7 +8,7 @@
   "tests_failures": 0,
   "tests_skipped": 8,
   "claim": "2214/2214/0",
-  "input_fingerprint": "4b121d02083e49b0404c8137644fe08cff65b9238d0fa7a613bfc6a1f4cac970",
+  "input_fingerprint": "d0c8d4ddc96e2e917d5268ca0bdbb77691c5ef0080b999210932c1ee6f336668",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -184,7 +184,7 @@
     },
     {
       "path": "scripts/frozen_tree_integrity_audit.py",
-      "sha256": "edf0f35d8b8efa6c59b2c044008e49f8e6ce8ef84a4ab281f642459ccab45e76"
+      "sha256": "0717b8eb0e79b0afc9bf33996cf199c5c8a1188774ef09022e35cc0b42152609"
     },
     {
       "path": "scripts/funding_attribution_audit.py",
@@ -312,7 +312,7 @@
     },
     {
       "path": "scripts/pre_gate_readiness_audit.py",
-      "sha256": "96949c408fa3d477c71bcb77001834e7449dcd96159fd63d235b0fbdd869b69d"
+      "sha256": "42b1b6909a88d92f5f12024caefe4727a7fa81a6d936bfab1de71f2e45628931"
     },
     {
       "path": "scripts/probe_cutoff_gate.py",
@@ -476,7 +476,7 @@
     },
     {
       "path": "tests/test_cutoff_probe.py",
-      "sha256": "1da8ba309ddb7320bc53b7d8a3f2bafe3ba9bdc1c2a24bd7c9d48f9647e47e14"
+      "sha256": "b8b4dc2f24ef47c130732d41555ac6dae49f85ba8ee754413fb5a4225c1fa695"
     },
     {
       "path": "tests/test_data_pipeline.py",
@@ -720,7 +720,7 @@
     },
     {
       "path": "tests/test_frozen_tree_integrity_audit_committed.py",
-      "sha256": "262bb8d1fd29c8e405109f1af66178308bf21db3de422b4a67a690b4ac87a2cb"
+      "sha256": "a64ade104a9d888554ddc5c25ad022f84cb6a0535f0674592edb31a5eed5fcc7"
     },
     {
       "path": "tests/test_frozen_tree_integrity_audit_seams.py",
@@ -888,7 +888,7 @@
     },
     {
       "path": "tests/test_november_probe_summary_consistency.py",
-      "sha256": "91fd4d0e09c36a1dd89480398933c5c685e63888b5a5d850b928fa8281fe1488"
+      "sha256": "c56051729ea575f7a5904f4b606d5ad1a2b397468f252467fff040218dbce8a9"
     },
     {
       "path": "tests/test_option_a_runbook_cli.py",
@@ -988,7 +988,7 @@
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_committed.py",
-      "sha256": "65a7e5a1a5361d2b0506ae188276d83d7f257406fb357a38017bee99d2fd4281"
+      "sha256": "41544cf7ea4bc9754f64c4c39e81eb8236e198a0c39e7d4ce2135330f5ba1774"
     },
     {
       "path": "tests/test_pre_gate_readiness_audit_gate_flip.py",
