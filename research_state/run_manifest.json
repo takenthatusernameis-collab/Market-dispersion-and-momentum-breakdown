@@ -181,7 +181,7 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "last_updated_utc": "2026-12-02T14:56:29Z",
+  "last_updated_utc": "20261208T095759Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -1235,7 +1235,7 @@
     "timestamp_utc": "2026-11-17T08:26:31Z",
     "verification": "python3 -m compileall -q scripts tests EXIT 0; python3 -m unittest discover -s tests -> Ran 1144 tests, OK, skipped=2, EXIT=0; python3 scripts/record_test_claim.py -> claim 1144/1144/0, fingerprint eafa81346d0ce690..., 184 files; python3 -m unittest tests.test_task_message_probe_evidence tests.test_handoff_session_entries tests.test_state_consistency -> Ran 32 tests, OK"
   },
-  "session_record_latest": "session_record_verify_20261130T120800Z",
+  "session_record_latest": "session_record_verify_20261208T095759Z",
   "session_record_rsm_001": {
     "action": "test_action",
     "outcome": "test_outcome",
@@ -14650,7 +14650,8 @@
     "session_record_verify_20261130T053005Z",
     "session_record_verify_20261130T064338Z",
     "session_record_verify_20261130T112036Z",
-    "session_record_verify_20261130T120800Z"
+    "session_record_verify_20261130T120800Z",
+    "session_record_verify_20261208T095759Z"
   ],
   "session_reverification_20261108T2122Z": {
     "adaptive_gate_trigger": "NOT met. This pass performed only read-only verification and durable-state refresh (no new failed route to the H10 gate). The H10 gate has failed on exactly one route (November 2026 Binance monthly archive publication timing); that is not three materially distinct failed routes spanning two source families, so the exploratory track is NOT started.",
@@ -15291,5 +15292,30 @@
     "full_suite_green": false,
     "full_suite_residual": "pre-existing accumulated drift NOT introduced this session: (1) frontier hash 6c3d4451 not yet propagated into ~11 committed exploratory audit artifacts (rank_breadth x2, panel_acquisition_plan, panel_coverage_extension_feasibility, panel_wave_b_quality, panel_breadth_arity, panel_wave_a/b_acquisition, pointintime_eligibility) and their independent sha256 pins; (2) integrity_audit file count moved 29->30 on 2026-11-29 (new H004V106_H10_fresh_forward_block_integrity_audit_2026-11-29T113956Z.json) but 5 test files and 2 committed artifacts (prereg, integrity) still pin 29; (3) verified_test_claim snapshot input_fingerprint stale vs edited .py inventory. These require regenerating the exploratory audit artifacts + updating independent sha pins + reconciling 29->30, then re-running record_test_claim.py and committing.",
     "next_action": "regenerate_the_11_exploratory_audit_artifacts_to_frontier_6c3d4451_and_update_their_independent_sha256_literals; reconcile_integrity_audit_count_29_to_30_in_the_5_test_files_and_regenerate_the_prereg_and_integrity_committed_artifacts; re-run_record_test_claim_py; then_full_suite_green_and_commit. November_2026_stays_BLOCKED_do_not_reprobe."
+  },
+  "session_record_verify_20261208T095759Z": {
+    "session_id": "session_verify_20261208T095759Z",
+    "timestamp_utc": "20261208T095759Z",
+    "action": "read_prior_agent_task_from_durable_handoff_verified_state_preserved_BLOCKED_no_data_refresh_no_sealed_block_run_wrote_next_session_handoff_and_task_message",
+    "outcome": "durable_state_guards_74_OF_74_GREEN_FROZEN_TREE_INTEGRITY_AUDIT_PASS_working_tree_clean_full_suite_live_run_2201_run_28_failures_9_errors_7_skipped_all_outside_durable_state_guards_pre_existing_committed_drift_stale_2219cb38_frontier_hash_literals_in_committed_tests_vs_disk_2ed08635_reconciled_in_commit_5a5cf840_probe_runbook_month_panel_scripts_returning_nonzero_not_chased_per_handoff_BLOCKED_preserved_hard_date_gate_2026_12_30_not_reached_current_date_2026_12_08_no_data_refresh_no_fresh_sealed_block_run_frozen_hashes_unchanged_canonical_7234fc4e_h10_fresh_4da581d9_grid_result_ledger_9af51294_grid_v3_config_1ff4c1f2_frontier_2ed08635_registry_next_sequence_number_57",
+    "verification": "python3 -m unittest tests.test_handoff_session_entries tests.test_task_message_gate_date tests.test_task_message_frozen_hashes tests.test_task_message_probe_evidence tests.test_task_message_next_sequence_number tests.test_task_message_guard_count tests.test_task_message_artifact_counts tests.test_task_message_next_task_concrete tests.test_task_message_hard_constraint_literals tests.test_task_message_suite_count tests.test_task_message_manifest_latest tests.test_verified_test_claim_guard tests.test_frozen_tree_integrity_audit_committed tests.test_task_message_frontier_exhaustion -> Ran 74 tests OK; FROZEN_TREE_INTEGRITY_AUDIT json artifact written with tree_ids artifacts DISPERSION-001/002/003 configs; python3 -m pip install --disable-pip-version-check --no-input -r requirements.txt (numpy 2.5.5, pandas 3.1.2) to clear ModuleNotFoundError scatter; python3 -m unittest discover -s tests -> Ran 2201 tests FAILED (failures=28, errors=9, skipped=7); failures are outside the 74 durable-state guards (stale frontier-hash literals 2219cb38 vs disk 2ed08635 in committed tests after commit 5a5cf840 reconciled guards to on-disk truth; test_option_a_runbook_cli probe-month 2026-11 vs 2026-12; panel_acquisition_plan/panel_coverage_extension_feasibility/panel_normalization_plan/panel_wave_b_quality/pointintime_eligibility/rank_breadth fresh-rebuild mismatches; expanding_universe_eligibility_audit_committed main nonzero; h10 verdicts FAIL vs pinned PASS), all pre-existing committed drift, not chased this session; git status clean; sha256sum research_state/universe_frontier.json = 2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb matches task message frontier quote",
+    "probe_evidence": {
+      "total_real_probes": 421,
+      "probe_month_2026-10": {
+        "count": 271,
+        "published": 50
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "newest_probe": "cutoff_probe_20261203T124022Z.json",
+      "target_published": true
+    },
+    "frozen_hashes_verified": true,
+    "frozen_tree_integrity_verified": true,
+    "full_suite_green": false,
+    "full_suite_residual": "pre-existing committed drift NOT introduced this session and NOT chased: (1) committed tests still pin stale frontier hash 2219cb3883... while disk/task-message truth is 2ed08635db... (commit 5a5cf840 reconciled guards to disk but left ~12 committed audit artifacts and their sha pins stale); (2) test_option_a_runbook_cli expects --probe-month 2026-11 while the message/cli carry 2026-12; (3) panel_acquisition_plan, panel_coverage_extension_feasibility, panel_normalization_plan, panel_wave_b_quality_audit_committed, pointintime_eligibility_audit_committed fresh rebuilds disagree with committed artifacts; (4) h10_fresh_block_prereg_compliance_audit_committed and h10_maturity_timeline_audit_committed verdicts FAIL vs pinned PASS; (5) expanding_universe_eligibility_audit_committed main returns 1. None of these are durable-state guards; per handoff they are not chased before the 2026-12-30 hard date gate.",
+    "next_action": "hold_BLOCKED_until_on_or_after_2026_12_30_then_probe_december_2026_archive_python3_scripts_probe_cutoff_gate_py_--probe-month_2026-12_if_target_published_true_refresh_free_public_data_python3_scripts_refresh_free_data_py_--price-end_2026-12-31_--cap-end_2026-12-31_rerun_full_suite_verify_H004V106_unchanged_vs_git_show_HEAD_then_run_fresh_sealed_block_python3_scripts_eval_forward_block_py_--forward-block-start_2026-09-30_--data-cutoff_2026-12-31_--output-dir_artifacts_HARMONY-CRYPTO-EDGE-004-DISPERSION-003_forward_block_h10_fresh_require_n_high_gt_0_AND_n_low_gt_0_then_economic_significance_after_costs_plus_Holm_across_complete_216_cell_family_before_any_confirmatory_claim_or_run_bounded_exploratory_tasks_per_adaptive_research_gate_policy"
   }
 }
