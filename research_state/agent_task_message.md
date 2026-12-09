@@ -2,17 +2,17 @@
 
 ### State carried in
 - Full suite: `python3 -m unittest discover -s tests` → full suite 2214 run, 2214 OK (8 skipped) (verified claim recorded in `research_state/verified_test_claim_claim_snapshot.json` and `run_manifest.json` `latest_verified_test_claim` = 2214/2214/0; current live run with numpy/pandas installed shows 2201 run, 27 failures + 57 errors, 60 skipped — every failure/error is outside the 74 durable-state guards and is pre-existing committed drift; not chased this session).
-- Probe: UNBLOCKED (newest `cutoff_probe_20261209T054033Z.json`, 426 real records; 272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 4 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`; December 2026 target_published=false per `cutoff_probe_20261209T054033Z.json`); fresh block IMMATURE at k=1; hard date gate 2026-12-30; on/after 2026-12-30.
+- Probe: UNBLOCKED (newest `cutoff_probe_20261209T055044Z.json`, 427 real records; 272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 5 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`; December 2026 target_published=false per `cutoff_probe_20261209T055044Z.json`); fresh block IMMATURE at k=1; hard date gate 2026-12-30; on/after 2026-12-30.
 - Frozen hashes: canonical `7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390`; h10_fresh `4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d`; grid_result_ledger `9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1`; grid v3 config `1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176`; frontier `2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb`
 - durable-state guards `tests.test_handoff_session_entries` + `tests.test_task_message_gate_date` + `tests.test_task_message_frozen_hashes` + `tests.test_task_message_probe_evidence` + `tests.test_task_message_next_sequence_number` + `tests.test_task_message_guard_count` + `tests.test_task_message_artifact_counts` + `tests.test_task_message_next_task_concrete` + `tests.test_task_message_hard_constraint_literals` + `tests.test_task_message_suite_count` + `tests.test_task_message_manifest_latest` + `tests.test_verified_test_claim_guard` + `tests.test_frozen_tree_integrity_audit_committed` + `tests.test_task_message_frontier_exhaustion` -> 74/74 OK
 - Frontier exhaustion claim: `frontier catalog exhausted per the 2026-11-25 -003 re-audit (220 verified + 6127 blocked = 6347 walked, 0 newly discovered)`, so no unblocked discovery/expansion task exists before a new data vintage; the only remaining confirmatory dependency is the 2026-12-30 hard date gate.
-- Probe evidence (disk): 426 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 4 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261209T054033Z.json`.
-- Recompute probe counts from disk: 426 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 4 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261209T054033Z.json`.
+- Probe evidence (disk): 427 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 5 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261209T055044Z.json`.
+- Recompute probe counts from disk: 427 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 5 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261209T055044Z.json`.
 - Registry `next_sequence_number` = 57 (no new hypothesis allocated).
 - integrity_audit count 41
 - preregistrations/ 20 main + 3 F1 = 23
-- `session_record_latest` -> `session_record_verify_20261209T054134Z`.
-- newest verified session `session_verify_20261209T054134Z.json`.
+- `session_record_latest` -> `session_record_verify_20261209T052616Z`.
+- newest verified session `session_verify_20261209T052616Z.json`.
 
 ## Initial task for next agent
 1. Durable-state guards are GREEN (all 74 tests pass). Full suite has non-guard failures (27 failures + 57 errors); do NOT chase them this session.
