@@ -1,0 +1,77 @@
+{
+  "audit_id": "DISP-003-FROZEN-TREE-INTEGRITY-001",
+  "audit_type": "READ_ONLY_FROZEN_RECORD_AUDIT",
+  "checks": {
+    "frozen_tree_ids": {
+      "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-001": "e3eef4e88a13a0004789bfe80ffcc47d58475cfe",
+      "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-002": "8cc8570abca43b66013b102a4118aad7d3f03f6e",
+      "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003": "b49467500854677eb29ae7c995a6d6aa1f7b9f8e",
+      "configs": "c233181e5dd2ee7ae774a441dd49ca7bf935bd6f"
+    },
+    "pinned_files": {
+      "canonical": {
+        "disk": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+        "disk_matches": true,
+        "expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+        "git_blob": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+        "git_blob_matches": true,
+        "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json"
+      },
+      "frontier": {
+        "disk": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
+        "disk_matches": true,
+        "expected": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
+        "git_blob": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
+        "git_blob_matches": true,
+        "path": "research_state/universe_frontier.json"
+      },
+      "grid_result_ledger": {
+        "disk": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+        "disk_matches": true,
+        "expected": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+        "git_blob": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+        "git_blob_matches": true,
+        "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/grid_result_ledger.json"
+      },
+      "grid_v3_config": {
+        "disk": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+        "disk_matches": true,
+        "expected": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+        "git_blob": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+        "git_blob_matches": true,
+        "path": "configs/dispersion_momentum_grid_v3.json"
+      },
+      "h10_fresh": {
+        "disk": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+        "disk_matches": true,
+        "expected": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+        "git_blob": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+        "git_blob_matches": true,
+        "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json"
+      }
+    },
+    "tracked_diff_empty": true,
+    "tracked_diff_files": [],
+    "tracked_file_counts": {
+      "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-001": 3333,
+      "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-002": 75,
+      "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003": 4130,
+      "configs": 4
+    },
+    "untracked_empty": true,
+    "untracked_files": []
+  },
+  "failures": [],
+  "frozen_artifacts_untouched": true,
+  "method": "git rev-parse HEAD:<dir> for aggregate content-hashed tree ids; git diff --name-only HEAD / git ls-files --others for cleanliness; sha256 of on-disk bytes and of git show HEAD:<path> for the five pins; git ls-files counts per directory.",
+  "notes": [
+    "Aggregate git tree ids cover every committed byte under each frozen directory (~7,300 files), a strictly stronger guarantee than the five single-file pins alone.",
+    "DISPERSION-001/002 configs, inputs, artifacts and findings are byte-unchanged: their aggregate tree ids are recorded above and the working tree has zero tracked/untracked drift under artifacts/ and configs/.",
+    "Read-only: no frozen artifact, config, grid, frontier, panel or decision rule was modified; only this dated audit artifact is written."
+  ],
+  "program_id": "HARMONY-CRYPTO-EDGE-004",
+  "schema_version": 1.0,
+  "scope": "Whole-tree frozen-artifact integrity: aggregate git tree ids for DISPERSION-001/002/003 + configs, working-tree cleanliness, and five pinned file hashes vs disk AND git blob. No file modified.",
+  "timestamp_utc": "20261210T115050Z",
+  "verdict": "PASS"
+}
