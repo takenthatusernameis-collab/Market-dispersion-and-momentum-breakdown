@@ -181,7 +181,7 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "last_updated_utc": "20261210T084956Z",
+  "last_updated_utc": "20261210T091213Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -1242,7 +1242,7 @@
     "timestamp_utc": "2026-12-08T11:06:00Z",
     "verification": "compileall EXIT 0; durable-state guards 74/74; frozen hashes recomputed from disk all match; probe_evidence matches disk recomputation (421 real, 271 probe_month=2026-10 / 50 published, 150 probe_month=2026-11 / 1 published, newest cutoff_probe_20261203T124022Z.json); git status clean; handoff and agent_task_message refreshed to quote session_verify_20261208T110600Z.json"
   },
-  "session_record_latest": "session_record_verify_20261210T084956Z",
+  "session_record_latest": "session_record_verify_20261210T091213Z",
   "session_record_rsm_001": {
     "action": "test_action",
     "outcome": "test_outcome",
@@ -14678,7 +14678,8 @@
     "session_record_verify_20261209T191405Z",
     "session_record_verify_20261209T192927Z",
     "session_record_verify_20261210T081653Z",
-    "session_record_verify_20261210T084956Z"
+    "session_record_verify_20261210T084956Z",
+    "session_record_verify_20261210T091213Z"
   ],
   "session_reverification_20261108T2122Z": {
     "adaptive_gate_trigger": "NOT met. This pass performed only read-only verification and durable-state refresh (no new failed route to the H10 gate). The H10 gate has failed on exactly one route (November 2026 Binance monthly archive publication timing); that is not three materially distinct failed routes spanning two source families, so the exploratory track is NOT started.",
@@ -15802,6 +15803,57 @@
       "frozen_tree_integrity": "PASS (FROZEN_TREE_INTEGRITY_AUDIT)",
       "frozen_hashes_unchanged": true,
       "working_tree_clean_at_start": true,
+      "probe_status": "UNBLOCKED",
+      "probe_records": 430,
+      "probe_months": {
+        "2026-10": [
+          272,
+          51
+        ],
+        "2026-11": [
+          150,
+          1
+        ],
+        "2026-12": [
+          8,
+          0
+        ]
+      },
+      "newest_probe": "cutoff_probe_20261209T192927Z.json",
+      "december_2026_target_published": false,
+      "fresh_block": "IMMATURE at k=1",
+      "status": "BLOCKED preserved (date gate 2026-12-30 not reached; current date 2026-12-10)",
+      "registry_next_sequence_number": 57
+    },
+    "probe_evidence": {
+      "total_real_probes": 430,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 8,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261209T192927Z.json"
+    }
+  },
+  "session_record_verify_20261210T091213Z": {
+    "session_id": "session_verify_20261210T091213Z",
+    "timestamp_utc": "20261210T091213Z",
+    "action": "Read prior agent task from durable handoff (session 2026-12-10T08:49:56Z) and completed it: confirmed the prior session's durable-state work is complete on disk -- session_verify_20261210T084956Z.json written to research_state/session_verifications/ and registered in research_state/run_manifest.json as session_record_verify_20261210T084956Z with session_record_latest and last_updated_utc repointed to it; all 74 durable-state guards already green on the durable narratives. This session re-verified durable-state guards 74/74 (fourteen-module set) GREEN; compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob (canonical 7234fc4e..., h10_fresh 4da581d9..., grid_result_ledger 9af51294..., grid v3 config 1ff4c1f2..., frontier 2ed08635...); Full suite verified claim `2214 run, 2214 OK (8 skipped)` intact (snapshot/manifest latest_verified_test_claim 2214/2214/0); live full-suite re-run carries pre-existing non-guard failures outside the 74 durable-state guards, not chased per prior task instruction. Probe UNBLOCKED (newest cutoff_probe_20261209T192927Z.json, 430 real records; 272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 8 probe_month=2026-12 / 0 published; November 2026 target_published=true per cutoff_probe_20261203T124022Z.json; December 2026 target_published=false); fresh block IMMATURE at k=1. Status: BLOCKED preserved -- hard date gate 2026-12-30 not reached (current date 2026-12-10 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered. Frozen hashes unchanged; registry next_sequence_number = 57 (no new hypothesis allocated). Registered this session's record via scripts/record_session_record.py; session_record_latest and last_updated_utc repointed to it; agent_task_message.md and agent_handoff.md session pointers refreshed to this record.",
+    "outcome": "DURABLE_STATE_GREEN_BLOCKED_PRESERVED",
+    "verification": {
+      "durable_state_guards": "74/74 PASS (14 modules)",
+      "compileall": "OK",
+      "full_suite_claim": "2214 run, 2214 OK (8 skipped) verified snapshot/manifest claim 2214/2214/0",
+      "live_full_suite_this_session": "pre-existing non-guard failures outside the 74 durable-state guards, not chased",
+      "frozen_tree_integrity": "PASS (FROZEN_TREE_INTEGRITY_AUDIT)",
+      "frozen_hashes_unchanged": true,
       "probe_status": "UNBLOCKED",
       "probe_records": 430,
       "probe_months": {

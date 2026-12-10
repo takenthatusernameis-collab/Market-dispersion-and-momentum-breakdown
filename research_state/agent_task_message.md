@@ -11,8 +11,8 @@
 - Registry `next_sequence_number` = 57 (no new hypothesis allocated).
 - integrity_audit count 41
 - preregistrations/ 20 main + 3 F1 = 23
-- `session_record_latest` -> `session_record_verify_20261210T084956Z`.
-- newest verified session `session_verify_20261210T084956Z.json`.
+- `session_record_latest` -> `session_record_verify_20261210T091213Z`.
+- newest verified session `session_verify_20261210T091213Z.json`.
 
 ## Initial task for next agent
 1. Durable-state guards are GREEN (all 74 tests pass). Full suite has non-guard failures (live: Ran 2201 tests, failures=37, errors=9, skipped=7); do NOT chase them this session.
