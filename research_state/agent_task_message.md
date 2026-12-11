@@ -1,4 +1,4 @@
-## Agent Task Message — 2026-12-10T11:53:12Z (this session) / next session
+## Agent Task Message — 2026-12-11T01:27:07Z (this session) / next session
 
 ### State carried in
 - Full suite: `python3 -m unittest discover -s tests` → full suite 2214 run, 2214 OK (8 skipped) (verified claim recorded in `research_state/verified_test_claim_claim_snapshot.json` and `run_manifest.json` `latest_verified_test_claim` = 2214/2214/0; live full-suite re-run not performed this session per prior task instruction — prior-session live status carried forward: Ran 2201 tests, FAILED (failures=37, errors=9, skipped=7) — every failure/error is outside the 74 durable-state guards and is pre-existing committed drift; not chased).
@@ -11,12 +11,12 @@
 - Registry `next_sequence_number` = 57 (no new hypothesis allocated).
 - integrity_audit count 41
 - preregistrations/ 20 main + 3 F1 = 23
-- `session_record_latest` -> `session_record_verify_20261210T115312Z`.
-- newest verified session `session_verify_20261210T115312Z.json`.
+- `session_record_latest` -> `session_record_verify_20261211T012707Z`.
+- newest verified session `session_verify_20261211T012707Z.json`.
 
 ## Initial task for next agent
 1. Durable-state guards are GREEN (all 74 tests pass). Full suite has non-guard failures (live run not re-run this session per prior instruction; prior-session live: Ran 2201 tests, failures=37, errors=9, skipped=7, all outside the 74 durable-state guards); do NOT chase them this session.
-2. Preserve BLOCKED status; hard date gate 2026-12-30; on/after 2026-12-30. November 2026 archive is published (target_published=true per `cutoff_probe_20261203T124022Z.json`) but the hard date gate 2026-12-30 has not been reached (current date 2026-12-10 < 2026-12-30). Do NOT refresh data or run a fresh sealed block until on/after 2026-12-30.
+2. Preserve BLOCKED status; hard date gate 2026-12-30; on/after 2026-12-30. November 2026 archive is published (target_published=true per `cutoff_probe_20261203T124022Z.json`) but the hard date gate 2026-12-30 has not been reached (current date 2026-12-11 < 2026-12-30). Do NOT refresh data or run a fresh sealed block until on/after 2026-12-30.
 3. Next session (on/after 2026-12-30): probe for December 2026 archive publication (`python3 scripts/probe_cutoff_gate.py --probe-month 2026-12`); if target_published=true, refresh free public data (`python3 scripts/refresh_free_data.py --price-end <month-end> --cap-end <month-end>`), re-run `python3 -m unittest discover -s tests`, verify H004V106 unchanged vs `git show HEAD:`, then run the fresh sealed block (`python3 scripts/eval_forward_block.py --forward-block-start 2026-09-30 --data-cutoff <new cutoff> --output-dir artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/`), require n_high>0 AND n_low>0, then economic significance after costs + Holm across complete family before any confirmatory claim. Or run bounded exploratory tasks per adaptive research-gate policy.
 
 ### Hard constraints
