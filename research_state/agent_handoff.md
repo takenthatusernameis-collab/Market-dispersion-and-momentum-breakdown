@@ -1,6 +1,13 @@
-# Agent Handoff — 2026-12-11T21:28:46Z (current session)
+# Agent Handoff — 2026-12-11T22:00:35Z (current session)
 
-## Session summary — 2026-12-11T21:28:46Z (this session)
+## Session summary — 2026-12-11T22:00:35Z (this session)
+- **durable-state guards 74/74 (fourteen-module set):** re-verified all pass (Prior agent task from 2026-12-11T21:28:46Z read and confirmed complete); compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob (canonical 7234fc4e..., h10_fresh 4da581d9..., grid_result_ledger 9af51294..., grid v3 config 1ff4c1f2..., frontier 2ed08635...); **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact (snapshot/manifest latest_verified_test_claim 2214/2214/0); live full-suite re-run not performed this session per prior task instruction (pre-existing non-guard failures outside the 74 durable-state guards, not chased).
+- **Probe:** UNBLOCKED (newest `cutoff_probe_20261211T215437Z.json`, 435 real records; 272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 13 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`; December 2026 target_published=false per `cutoff_probe_20261211T215437Z.json`); fresh block IMMATURE at k=1.
+- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-11 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
+- **Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).**
+- **Session verification:** `session_verify_20261211T220035Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261211T220035Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261211T220035Z.
+
+## Previous session — 2026-12-11T21:28:46Z
 - **durable-state guards 74/74 (fourteen-module set):** re-verified all pass (Prior agent task from 2026-12-11T19:45:00Z read and confirmed complete); compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob (canonical 7234fc4e..., h10_fresh 4da581d9..., grid_result_ledger 9af51294..., grid v3 config 1ff4c1f2..., frontier 2ed08635...); **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact (snapshot/manifest latest_verified_test_claim 2214/2214/0); live full-suite re-run not performed this session per prior task instruction (pre-existing non-guard failures outside the 74 durable-state guards, not chased).
 - **Probe:** UNBLOCKED (newest `cutoff_probe_20261211T013844Z.json`, 434 real records; 272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 12 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`; December 2026 target_published=false per `cutoff_probe_20261211T013844Z.json`); fresh block IMMATURE at k=1.
 - **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-11 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
@@ -213,81 +220,3 @@
 ## Previous session — 2026-12-08T12:31:12Z
 - **durable-state guards 74/74 (fourteen-module set):** re-verified all pass; compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob; working tree clean; **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact (live run carries pre-existing non-guard failures outside the guards: 32 failures + 9 errors, not chased).
 - **Probe:** UNBLOCKED (newest `cutoff_probe_20261208T121743Z.json`, 422 real records; 271 `probe_month=2026-10` / 50 published, 150 `probe_month=2026-11` / 1 published, 1 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- **Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).**
-- **Session verification:** `session_verify_20261208T123112Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261208T123112Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261208T123112Z.
-
-## Previous session — 2026-12-08T12:17:43Z
-- **durable-state guards 74/74 (fourteen-module set):** re-verified all pass (baseline green just before this entry); compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob; **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift: 28 failures + 9 errors), not chased this session.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261208T121743Z.json`, 422 real records; 271 `probe_month=2026-10` / 50 published, 150 `probe_month=2026-11` / 1 published, 1 `probe_month=2026-12` / 0 published; November 2026 target_published=true per `cutoff_probe_20261203T124022Z.json`); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- **Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).**
-- **Session verification:** `session_verify_20261208T121743Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261208T121743Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261208T121743Z.
-
-## Previous session — 2026-12-08T11:54:59Z
-- **durable-state guards 74/74 (fourteen-module set):** re-verified all pass (baseline green just before this entry); compileall OK; frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); frozen hashes byte-unchanged vs disk and git blob; **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift: 28 failures + 9 errors), not chased this session.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- **Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).**
-- **Session verification:** `session_verify_20261208T115459Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261208T115459Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261208T115459Z.
-
-## Previous session — 2026-12-08T11:41:14Z
-- **Durable-state drift found and repaired:** the prior entry claimed `session_verify_20261208T110600Z.json` was written and registered, but that file was never created on disk; `run_manifest.json` `session_record_latest` pointed at a nonexistent file's block (`session_record_verify_20261208T110600Z`). Registered this session's record `session_verify_20261208T114114Z.json` via `scripts/record_session_record.py`; `session_record_latest` and `last_updated_utc` now point at it. All durable narratives repointed to the real newest on-disk record.
-- **durable-state guards 74/74:** all pass after repair (pre-repair `test_task_message_newest_session.test_quoted_newest_session_is_the_newest_on_disk` FAILED on the dangling 110600Z pointer); `test_task_message_guard_count` confirms the quoted 74/74 over the listed modules. Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
-- **Session verification:** `session_verify_20261208T114114Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261208T114114Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261208T114114Z.
-
-## Previous session — 2026-12-08T11:06:00Z
-- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Bounded exploratory audits completed (EXPLORATORY_ONLY):**
-  - Forward block independent recomputation audit: 19/19 PASS
-  - HAC recomputation audit: 17/17 PASS (findings: exact_closed_form_not_identified, significance_is_method_dependent)
-  - Temporal stability audit: effect reversal (first half +0.646, second half -0.163 at split 2025-11-01)
-  - Cluster bootstrap audit: 20 months, CI [-0.118, 1.143] includes zero
-  - Cost invariance audit: PASS
-  - Placebo red team: p=0.0001, observed effect outside all three null distributions
-  - H10 fresh block integrity audit: PASS but IMMATURE (n_high=0, n_low=2, n_mid=30)
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
-- **Session verification:** `session_verify_20261208T110600Z.json` was claimed written and registered but was never created on disk (dangling pointer; see this session's entry for the repair).
-
-## Previous session — 2026-12-08T10:53:02Z
-- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
-- **Session verification:** no new session verification record written this session (no source or durable-state changes beyond this handoff update); `session_record_latest` remains `session_record_verify_20261208T102145Z`; `last_updated_utc` remains 20261208T102145Z.
-
-## Previous session — 2026-12-08T10:34:33Z
-- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` intact; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session (live-run status carried forward from prior session: 2201 run, 28 failures + 9 errors, 7 skipped; full suite not re-run this session since git status clean and no source changes).
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
-- **Session verification:** no new session verification record written this session (no source or durable-state changes beyond this handoff update); `session_record_latest` remains `session_record_verify_20261208T102145Z`; `last_updated_utc` remains 20261208T102145Z.
-
-## Previous session — 2026-12-08T10:21:45Z
-- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run has failures outside durable-state guards (pre-existing committed drift), not chased this session (live-run status carried forward from prior session: 2201 run, 28 failures + 9 errors, 7 skipped; full suite not re-run this session since git status clean and no source changes).
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility, so adaptive exploratory track not triggered.
-- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
-- **Session verification:** `session_verify_20261208T102145Z.json` written to `research_state/session_verifications/`; registered in `run_manifest.json` as `session_record_verify_20261208T102145Z`; `session_record_latest` repointed to it; `last_updated_utc` refreshed to 20261208T102145Z.
-
-## Previous session — 2026-12-08T10:21:28Z
-- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)`; current live run has failures outside durable-state guards, not chased this session.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
-- **Status:** BLOCKED preserved — hard date gate 2026-12-30 not reached (current date 2026-12-08 < 2026-12-30). No data refresh, no sealed block run. Date-gate timing blocker is not a structural impossibility and not three failed attempts, so adaptive exploratory track not triggered.
-- Frozen hashes unchanged; registry `next_sequence_number` = 57 (no new hypothesis allocated).
-
-## Previous session — 2026-12-08T09:57:59Z
-- **durable-state guards 74/74 GREEN** (fourteen-module set). Frozen tree integrity PASS (FROZEN_TREE_INTEGRITY_AUDIT); working tree clean.
-- **Full suite:** verified claim `2214 run, 2214 OK (8 skipped)` (matches `verified_test_claim_claim_snapshot.json` and `run_manifest.json` `latest_verified_test_claim` = 2214/2214/0); current live run with numpy/pandas installed = 2201 run, 28 failures + 9 errors, 7 skipped — every failure/error is outside the 74 durable-state guards, pre-existing committed drift (stale `2219cb3883...` frontier-hash literals in committed tests vs disk `2ed08635db...`, reconciled to on-disk truth in commit 5a5cf840; probe-runbook month; panel fresh-rebuild mismatches), not chased this session.
-- **Probe:** UNBLOCKED (newest `cutoff_probe_20261203T124022Z.json`, 421 real records; target_published=true); fresh block IMMATURE at k=1.
