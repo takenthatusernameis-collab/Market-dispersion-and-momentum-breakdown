@@ -1,4 +1,4 @@
-## Agent Task Message — 2026-12-16T18:18:32Z (this session) / next session
+## Agent Task Message — 2026-12-16T18:26:52Z (this session) / next session
 
 ### State carried in
 - Full suite: `python3 -m unittest discover -s tests` → full suite 2214 run, 2214 OK (8 skipped) (verified claim recorded in `research_state/verified_test_claim_claim_snapshot.json` and `run_manifest.json` `latest_verified_test_claim` = 2214/2214/0; live full-suite re-run not performed this session per prior task instruction — prior-session live status carried forward: Ran 2201 tests, FAILED (failures=37, errors=9, skipped=7) — every failure/error is outside the 74 durable-state guards and is pre-existing committed drift; not chased).
@@ -11,9 +11,10 @@
 - Registry `next_sequence_number` = 57 (no new hypothesis allocated).
 - integrity_audit count 41
 - preregistrations/ 20 main + 3 F1 = 23
-- `session_record_latest` -> `session_record_verify_20261216T181832Z`.
-- newest verified session `session_verify_20261216T181832Z.json`.
-- Durable-state drift repaired this session: probe-evidence drift 441 -> 442 real `cutoff_probe_*.json` (newest `cutoff_probe_20261216T074015Z.json`) found at session start (`test_task_message_probe_evidence` failed 441 quoted vs 442 on disk); repaired in the handoff, the task-message probe-evidence quotes, the new session verification record `session_verify_20261216T181832Z.json` and the manifest before re-running guards; root `run_manifest.json` synced with `research_state/run_manifest.json` after registering this session's record.
+- `session_record_latest` -> `session_record_verify_20261216T182652Z`.
+- newest verified session `session_verify_20261216T182652Z.json`.
+- Durable-state drift repaired this session: none found at session start (74/74 guards green before and after updates); root `run_manifest.json` was stale (latest `session_record_verify_20261216T073845Z`, missing the 181832Z record) and was synced with `research_state/run_manifest.json` after registering this session's record `session_verify_20261216T182652Z.json`.
+- Pre-existing non-guard failures (outside the 74 durable-state guards, not chased per prior task): `tests.test_state_consistency` still reports 2 failures that reproduce at HEAD — the historical 2026-12-13T13:50:35Z handoff entry quotes `session_verify_20261213t135035z.json` lowercase (on-disk record is `session_verify_20261213T135035Z.json`), and manifest `session_record_*` blocks mix compact (`20261215T154909Z`) and ISO (`2026-12-16T18:18:32Z`) `timestamp_utc` values, so the lexicographic latest-pointer test resolves to the 154909Z block. The probe-evidence failure was repaired by adding a `probe_evidence` block to `session_verify_20261216T182652Z.json`.
 
 ## Initial task for next agent
 1. Durable-state guards are GREEN (all 74 tests pass). Full suite has non-guard failures (live run not re-run this session per prior instruction; prior-session live: Ran 2201 tests, failures=37, errors=9, skipped=7, all outside the 74 durable-state guards); do NOT chase them this session.
