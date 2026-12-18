@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261218T190023Z",
-  "last_updated_utc": "2026-12-18T19:00:23Z",
+  "session_record_latest": "session_record_verify_20261218T223000Z",
+  "last_updated_utc": "2026-12-18T22:30:00Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -422,7 +422,8 @@
     "session_record_verify_20261218T141417Z",
     "session_record_verify_20261218T184500Z",
     "session_record_verify_20261218T185428Z",
-    "session_record_verify_20261218T190023Z"
+    "session_record_verify_20261218T190023Z",
+    "session_record_verify_20261218T223000Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -680,6 +681,29 @@
         "published": 0
       },
       "newest_probe": "cutoff_probe_20261218T185859Z.json"
+    }
+  },
+  "session_record_verify_20261218T223000Z": {
+    "session_id": "session_verify_20261218T223000Z",
+    "timestamp_utc": "2026-12-18T22:30:00Z",
+    "action": "Read the prior agent task (2026-12-18T19:00:23Z) from the durable handoff and completed it. Re-ran the 14-module durable-state guard suite (97 tests OK including tests.test_state_consistency 0/0 failures; durable-state guards 74/74), ran compileall (EXIT 0), re-probed December 2026 archive (newest cutoff_probe_20261218T222933Z.json: target_published=false, cutoff_gate BLOCKED, archive alive), verified all five frozen hashes byte-unchanged vs disk and git blob and that artifacts/ and configs/ have an empty git diff (frozen tree integrity PASS covered by test_task_message_frozen_hashes), and refreshed the durable handoff and agent task message to quote the new probe census and the new session verification record. No data refresh and no sealed forward-block run (hard date gate 2026-12-30 not reached; current date 2026-12-18 < 2026-12-30). BLOCKED status preserved. No new hypothesis allocated; registry next_sequence_number stays 57.",
+    "outcome": "Prior task completed. Durable-state guards 74/74 OK (97 tests including tests.test_state_consistency 0/0 failures). Probe census recomputed from disk: 454 real cutoff_probe_*.json (272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 32 probe_month=2026-12 / 0 published), newest cutoff_probe_20261218T222933Z.json. December 2026 target_published=false and cutoff_gate BLOCKED; hard date gate 2026-12-30 not reached (current date 2026-12-18 < 2026-12-30), so BLOCKED status is preserved and no data refresh / sealed forward-block run was performed. compileall EXIT 0; frozen tree integrity PASS; all five frozen hashes match disk, git blob and the pinned literals; artifacts/ and configs/ git diff empty. Integrity-audit count 41 and preregistrations/ 20 main + 3 F1 = 23 unchanged. Frontier exhausted per the 2026-11-25 re-audit (220 verified + 6127 blocked = 6347 walked, 0 newly discovered). Full suite verified claim remains 2214 run, 2214 OK (8 skipped); the live full-suite re-run was not performed this session per the prior task instruction, and pre-existing non-guard failures outside the 74 durable-state guards were not chased.",
+    "verification": "durable-state guards 74/74 (tests.test_handoff_session_entries, tests.test_task_message_gate_date, tests.test_task_message_frozen_hashes, tests.test_task_message_probe_evidence, tests.test_task_message_next_sequence_number, tests.test_task_message_guard_count, tests.test_task_message_artifact_counts, tests.test_task_message_next_task_concrete, tests.test_task_message_hard_constraint_literals, tests.test_task_message_suite_count, tests.test_task_message_manifest_latest, tests.test_verified_test_claim_guard, tests.test_frozen_tree_integrity_audit_committed, tests.test_task_message_frontier_exhaustion) -> 74 tests OK; plus tests.test_state_consistency -> 0/0 failures; combined 97 tests OK. compileall EXIT 0. Frozen hashes recomputed from disk match the pinned literals and the committed git blobs: canonical 7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390, h10_fresh 4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d, grid_result_ledger 9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1, grid v3 config 1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176, frontier 2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb. probe_evidence matches disk recomputation (454 real, 272/51, 150/1, 32/0, newest cutoff_probe_20261218T222933Z.json). Root run_manifest.json and research_state/run_manifest.json byte-identical with last_updated_utc 2026-12-18T22:30:00Z and session_record_latest -> session_record_verify_20261218T223000Z.",
+    "probe_evidence": {
+      "total_real_probes": 454,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 32,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261218T222933Z.json"
     }
   }
 }
