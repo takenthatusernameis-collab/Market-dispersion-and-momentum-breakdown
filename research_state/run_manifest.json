@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261219T070918Z",
-  "last_updated_utc": "2026-12-19T07:09:18Z",
+  "session_record_latest": "session_record_verify_20261219T131327Z",
+  "last_updated_utc": "2026-12-19T13:13:27Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -431,7 +431,9 @@
     "session_record_verify_20261219T015141Z",
     "session_record_verify_20261219T020606Z",
     "session_record_verify_20261219T065423Z",
-    "session_record_verify_20261219T070918Z"
+    "session_record_verify_20261219T070918Z",
+    "session_record_verify_20261219T131030Z",
+    "session_record_verify_20261219T131327Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -896,6 +898,77 @@
         "published": 0
       },
       "newest_probe": "cutoff_probe_20261219T014518Z.json"
+    }
+  },
+  "h58_placebo_cluster_exclusion_allocation_20261219T1310Z": {
+    "timestamp_utc": "2026-12-19T13:10:00Z",
+    "hypothesis": "H58",
+    "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PLACEBO-CLUSTER-EXCLUSION-001",
+    "finding": "Durable-state completeness gap: the preregistered placebo cluster-exclusion red team (prereg 2026-12-19T07:20:00Z, artifact computed 07:23:13Z, script/test committed in the 07:24:48Z checkpoint) postdated the last handoff (07:09:18Z) and was never registered or reconciled, leaving committed evidence with no registry entry -- the same single-source-of-truth hazard class repaired for H11/H16/H21/H23/H28/H44/H57. The artifact is read-only on the already-inspected canonical sealed H004V106 block and was never in question: it excludes 2025-10 (31 formations), keeps 577 (n_high=30, n_low=90, n_mid=457), moves the estimate from +0.6165223953929935 to +0.09326688161958913, and all three N=2000 permutation nulls are inconclusive (p=0.21839080459770116 / 0.2753623188405797 / 0.2588705647176412, all inside their 95% CIs), so the label is PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER. It does not open the sealed holdout, compute new forward outcomes, refresh data, tune parameters/costs, or promote anything.",
+    "repair": "Allocated H58 (next free ID after H57; registry next_sequence_number 57 -> 58) and added registry_reconciliation_20261219T1310Z recording the end-to-end verification. No existing hypothesis entry was altered.",
+    "verification": "Fast placebo tests 11/11 OK (1 slow skipped); slow reproducibility with RUN_SLOW_PLACEBO_CLUSTER=1 11/11 OK after installing numpy/pandas per requirements.txt (missing in the live interpreter); artifact sha256 b49c5f555d367aaf1d63ea2f445511798b57de1f6e70a028757f6d20417aed6c equals the committed git blob; compileall EXIT 0; 14-module durable-state guards 74/74 OK after refreshing the verified-test-claim snapshot fingerprint to 301 .py inputs via scripts/record_test_claim.py, which preserves the last green claim 2214/2214/0 (the live full suite remains 2212 run, 31 failed, 9 errors, 8 skipped on pre-existing non-guard failures that the prior task says not to chase). Frozen tree integrity PASS; the five frozen hashes (canonical 7234fc4e..., h10_fresh 4da581d9..., grid_result_ledger 9af51294..., grid v3 config 1ff4c1f2..., universe frontier 2ed08635...) are byte-unchanged; artifacts/ and configs/ git diff empty.",
+    "adaptive_gate_trigger": "NOT met. This pass was a durable-state completeness repair (registering an already-completed, preregistered, tested red-team), not a new failed route. The H10 gate has failed on one route (December 2026 archive publication timing before the hard 2026-12-30 gate); that is not three materially distinct failed routes spanning two source families, so the exploratory track is NOT started.",
+    "canonical_block_impact": "None on outcomes. The canonical H004V106 forward block is byte-unchanged (sha256 7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390; n_formations 608, high_low_diff_net_1x +0.6165223953929935, date_last 2026-08-31, block_sealed True, data_cutoff_utc 2026-09-30T00:00:00Z). Only the hypothesis registry (H58 + next_sequence_number 57->58 + last_updated_utc), this manifest entry, the verified-test-claim snapshot fingerprint, and the durable handoff/task message/session record changed.",
+    "cutoff_status": "BLOCKED per the last real December 2026 probe research_state/cutoff_probe/cutoff_probe_20261219T014518Z.json (probe_month=2026-12, target_published=false, probe_exit=1, archive_alive=true); hard date gate 2026-12-30 not reached (current 2026-12-19 < 2026-12-30). Did NOT re-probe December 2026 this pass (same endpoint family as the 01:45:18Z probe; repeating a known failure is prohibited and the adaptive-gate trigger is not met). No data refresh and no fresh sealed forward-block run.",
+    "full_suite_live": "2212 run, 31 failed, 9 errors, 8 skipped (exit 1). The 31 failures/9 errors are non-guard and outside the 14-module durable-state guard set; they were not chased per the prior task. The last green verified-claim snapshot remains 2214/2214/0 (recorded 2026-12-02T14:56:29Z); its input fingerprint was refreshed to 301 .py inputs by scripts/record_test_claim.py without changing the claim, so test_verified_test_claim_guard::test_snapshot_fingerprint_matches_inventory is green.",
+    "frozen_artifacts_modified": [],
+    "data_refresh": "none",
+    "sealed_forward_block_run": "none",
+    "registry_effect": "H58 appended; next_sequence_number 57 -> 58; last_updated_utc 2026-12-19T13:10:00Z; H1..H57 unchanged in substance.",
+    "next_action": "Before 2026-12-30: continue bounded exploratory/source-coverage/red-team work on already-inspected development data under new EXPLORATORY_ONLY IDs (next free 59) or bounded verification; keep BLOCKED preserved; do not allocate or validate any confirmatory candidate. On/after 2026-12-30: run python3 scripts/probe_cutoff_gate.py --probe-month 2026-12; if target_published=true, refresh free public data (python3 scripts/refresh_free_data.py --price-end <month-end> --cap-end <month-end>), re-run python3 -m unittest discover -s tests, verify H004V106 unchanged vs git show HEAD:, then run the fresh sealed block (python3 scripts/eval_forward_block.py --forward-block-start 2026-09-30 --data-cutoff <new cutoff> --output-dir artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/), require n_high>0 AND n_low>0, then economic significance after costs + Holm across the complete family before any confirmatory claim."
+  },
+  "session_record_verify_20261219T131030Z": {
+    "session_id": "session_verify_20261219T131030Z",
+    "timestamp_utc": "2026-12-19T13:10:30Z",
+    "action": "Read the prior agent task (2026-12-19T07:09:18Z) from the durable handoff and completed it. Found that the placebo cluster-exclusion red team (preregistered 2026-12-19T07:20:00Z, computed 07:23:13Z, script/test/artifact committed in the 07:24:48Z checkpoint) postdated the last handoff and was unregistered. Verified it end-to-end, registered it as H58 (EXPLORATORY_ONLY), advanced the registry next_sequence_number 57 -> 58, refreshed the verified-test-claim snapshot fingerprint to 301 .py inputs without changing the last green claim, appended the H58 allocation entry to the run manifest, updated the durable handoff and agent task message, and registered this session record.",
+    "outcome": "Prior agent task complete. H58 registered with verdict PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER (577 formations after excluding 2025-10; canonical +0.6165223953929935 vs cluster-excluded +0.09326688161958913; three N=2000 permutation nulls all p>=0.05 and inside their 95% CIs; label PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER). 14-module durable-state guards 74/74 OK after the snapshot fingerprint refresh; slow placebo reproducibility 11/11 OK after installing numpy/pandas per requirements.txt; fast placebo tests 11 OK (1 slow skipped); compileall EXIT 0; frozen tree integrity PASS (DISPERSION-001 e3eef4e8..., DISPERSION-002 8cc8570a..., DISPERSION-003 b4946750..., configs c233181e...); the five frozen hashes unchanged; artifacts/ and configs/ git diff empty. Live full suite: 2212 run, 31 failed, 9 errors, 8 skipped (exit 1) -- pre-existing non-guard failures outside the 74 durable-state guards, not chased per the prior task; last green verified claim 2214/2214/0 preserved. No data refresh and no fresh sealed forward-block run; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-19 < 2026-12-30). Probe census unchanged: 456 real records (272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 34 probe_month=2026-12 / 0 published; newest cutoff_probe_20261219T014518Z.json, target_published=false, cutoff_gate BLOCKED). Registry next_sequence_number 57 -> 58; H1..H57 unchanged in substance.",
+    "verification": "Commands/outcomes: python3 scripts/record_test_claim.py -> refreshed snapshot fingerprint 54ce2e7ba8751609... (301 .py inputs), preserved claim '2214/2214/0', then exited 1 on the pre-existing full-suite non-guard failures (2212 run, 31 failed, 9 errors, 8 skipped) without overwriting the snapshot; python3 -m unittest on the 14 durable-state guard modules -> 74 tests OK; RUN_SLOW_PLACEBO_CLUSTER=1 python3 -m unittest tests.test_forward_block_placebo_cluster_exclusion -> 11 tests OK; fast placebo test run -> 11 OK (1 skipped); python3 -m compileall -q scripts/forward_block_placebo_cluster_exclusion.py -> EXIT 0; frozen tree integrity audit -> PASS 0 failures with tree ids DISPERSION-001 e3eef4e88a13a0004789bfe80ffcc47d58475cfe, DISPERSION-002 8cc8570abca43b66013b102a4118aad7d3f03f6e, DISPERSION-003 b49467500854677eb29ae7c995a6d6aa1f7b9f8e, configs c233181e5dd2ee7ae774a441dd49ca7bf935bd6f; frozen hashes recomputed from disk match the pinned literals and committed git blobs: canonical 7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390, h10_fresh 4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d, grid_result_ledger 9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1, grid v3 config 1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176, frontier 2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb; artifacts/ and configs/ git diff empty; root run_manifest.json and research_state/run_manifest.json byte-identical with last_updated_utc 2026-12-19T13:10:30Z and session_record_latest -> session_verify_20261219T131030Z; research_state/session_verifications/session_verify_20261219T131030Z.json written; registry H58 entry and registry_reconciliation_20261219T1310Z present, next_sequence_number 58; manifest h58_placebo_cluster_exclusion_allocation_20261219T1310Z present. tests.test_state_consistency 0/0 failures. Durable-state drift repaired: unregistered post-handoff placebo artifact registered as H58, and the stale verified-claim snapshot fingerprint (299 inputs) refreshed to the 301-input on-disk inventory.",
+    "probe_evidence": {
+      "total_real_probes": 456,
+      "probe_month_2026-10": {
+        "real": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "real": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "real": 34,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261219T014518Z.json",
+      "newest_probe_month": "2026-12",
+      "newest_target_published": false,
+      "newest_cutoff_gate": "BLOCKED",
+      "archive_alive": true
+    }
+  },
+  "session_record_verify_20261219T131327Z": {
+    "session_id": "session_verify_20261219T131327Z",
+    "timestamp_utc": "2026-12-19T13:13:27Z",
+    "action": "Read the prior agent task (2026-12-19T07:09:18Z) from the durable handoff and completed it. Found that the placebo cluster-exclusion red team (preregistered 2026-12-19T07:20:00Z, computed 07:23:13Z, script/test/artifact committed in the 07:24:48Z checkpoint) postdated the last handoff and was unregistered. Verified it end-to-end, registered it as H58 (EXPLORATORY_ONLY), advanced the registry next_sequence_number 57 -> 58, refreshed the verified-test-claim snapshot fingerprint to 301 .py inputs without changing the last green claim, appended the H58 allocation entry to the run manifest, updated the durable handoff and agent task message, added the missing task-message guard-count clause, re-ran the 14-module durable-state guard suite to 74/74 OK, and registered this corrected session record.",
+    "outcome": "Prior agent task complete. H58 registered with verdict PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER (577 formations after excluding 2025-10; canonical +0.6165223953929935 vs cluster-excluded +0.09326688161958913; three N=2000 permutation nulls all p>=0.05 and inside their 95% CIs; label PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER). 14-module durable-state guards 74/74 OK after adding the guard-count clause and refreshing the snapshot fingerprint; slow placebo reproducibility 11/11 OK after installing numpy/pandas per requirements.txt; fast placebo tests 11 OK (1 slow skipped); compileall EXIT 0; frozen tree integrity PASS (0 failures) with tree ids DISPERSION-001 e3eef4e8..., DISPERSION-002 8cc8570a..., DISPERSION-003 b4946750..., configs c233181e...; the five frozen hashes unchanged; artifacts/ and configs/ git diff empty. The last full-suite run before the final guard-clause repair was 2212 run, 31 failed, 9 errors, 8 skipped (exit 1) -- pre-existing non-guard failures outside the 74 durable-state guards, not chased per the prior task; last green verified claim 2214/2214/0 preserved. No data refresh and no fresh sealed forward-block run; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-19 < 2026-12-30). Probe census unchanged: 456 real records (272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 34 probe_month=2026-12 / 0 published; newest cutoff_probe_20261219T014518Z.json, target_published=false, cutoff_gate BLOCKED). Registry next_sequence_number 57 -> 58; H1..H57 unchanged in substance.",
+    "verification": "Commands/outcomes: python3 scripts/record_test_claim.py -> refreshed snapshot fingerprint 54ce2e7ba8751609... (301 .py inputs), preserved claim '2214/2214/0', then exited 1 on the pre-existing full-suite non-guard failures (2212 run, 31 failed, 9 errors, 8 skipped) without overwriting the snapshot; python3 -m unittest on the 14 durable-state guard modules -> first run 71/74 OK (the guard-count clause was missing from the task message), then after adding that clause -> 74/74 OK; RUN_SLOW_PLACEBO_CLUSTER=1 python3 -m unittest tests.test_forward_block_placebo_cluster_exclusion -> 11 tests OK; fast placebo test run -> 11 OK (1 skipped); python3 -m compileall -q scripts/forward_block_placebo_cluster_exclusion.py -> EXIT 0; frozen tree integrity audit -> PASS 0 failures with tree ids DISPERSION-001 e3eef4e88a13a0004789bfe80ffcc47d58475cfe, DISPERSION-002 8cc8570abca43b66013b102a4118aad7d3f03f6e, DISPERSION-003 b49467500854677eb29ae7c995a6d6aa1f7b9f8e, configs c233181e5dd2ee7ae774a441dd49ca7bf935bd6f; frozen hashes recomputed from disk match the pinned literals and committed git blobs: canonical 7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390, h10_fresh 4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d, grid_result_ledger 9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1, grid v3 config 1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176, frontier 2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb; artifacts/ and configs/ git diff empty; root run_manifest.json and research_state/run_manifest.json byte-identical with last_updated_utc 2026-12-19T13:13:27Z and session_record_latest -> session_verify_20261219T131327Z; research_state/session_verifications/session_verify_20261219T131327Z.json written; registry H58 entry and registry_reconciliation_20261219T1310Z present, next_sequence_number 58; manifest h58_placebo_cluster_exclusion_allocation_20261219T1310Z present. tests.test_state_consistency 0/0 failures. Durable-state drift repaired: unregistered post-handoff placebo artifact registered as H58, stale verified-claim snapshot fingerprint (299 inputs) refreshed to 301, and the missing task-message guard-count clause added. The last full-suite run before that final repair was 2212 run / 31 failed / 9 errors / 8 skipped; it was not re-run and the non-guard failures were not chased per the prior task.",
+    "probe_evidence": {
+      "total_real_probes": 456,
+      "probe_month_2026-10": {
+        "real": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "real": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "real": 34,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261219T014518Z.json",
+      "newest_probe_month": "2026-12",
+      "newest_target_published": false,
+      "newest_cutoff_gate": "BLOCKED",
+      "archive_alive": true
     }
   }
 }

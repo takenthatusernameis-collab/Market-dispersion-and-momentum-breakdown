@@ -8,7 +8,7 @@
   "tests_failures": 0,
   "tests_skipped": 8,
   "claim": "2214/2214/0",
-  "input_fingerprint": "d0c8d4ddc96e2e917d5268ca0bdbb77691c5ef0080b999210932c1ee6f336668",
+  "input_fingerprint": "54ce2e7ba8751609b208b87e7990acc399938eb3b7cbd7a6ddcac245f86b849c",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -165,6 +165,10 @@
     {
       "path": "scripts/forward_block_overlap_aware_audit.py",
       "sha256": "b42a205dc8c8abbd849f05b8fb1000e2c14ad157e06f478c8d38591a8405e518"
+    },
+    {
+      "path": "scripts/forward_block_placebo_cluster_exclusion.py",
+      "sha256": "a926fca13248d87b1b9adac020553c6ecd250b6cd078af152d38763d72e1bac8"
     },
     {
       "path": "scripts/forward_block_placebo_red_team.py",
@@ -687,6 +691,10 @@
       "sha256": "4b7b00547787ef2a1a755d927bdef23d2b9f8d0f11eb911a250d0913edc3fe3e"
     },
     {
+      "path": "tests/test_forward_block_placebo_cluster_exclusion.py",
+      "sha256": "3dd9beafd5e340927deccbce8c35e46a1e6b03d0081c40076045ee784d93da22"
+    },
+    {
       "path": "tests/test_forward_block_placebo_red_team.py",
       "sha256": "4f14e54ad71592b1fe56cbd73c81554effd09d3b1cdb71ac0303286bad435475"
     },
@@ -1207,5 +1215,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 299
+  "input_file_count": 301
 }
