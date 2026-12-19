@@ -1,0 +1,492 @@
+{
+  "audit_id": "H004V106_COST_SENSITIVITY_AUDIT_20261219",
+  "audit_utc": "2026-12-19T20:50:12Z",
+  "canonical": {
+    "anchor_id": "H004V106",
+    "block_sealed": true,
+    "data_cutoff_utc": "2026-09-30T00:00:00Z",
+    "date_first": "2025-01-01",
+    "date_last": "2026-08-31",
+    "evaluated_utc": "2026-10-24T12:42:16Z",
+    "high_low_diff_gross": 0.6165223953929935,
+    "high_low_diff_net_1x": 0.6165223953929935,
+    "high_net_1x_mean": 0.5399613009588847,
+    "low_net_1x_mean": -0.07656109443410873,
+    "n_formations": 608,
+    "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+    "sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+    "sha256_expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+    "sha_matches_pinned": true,
+    "spread_gross_mean": 0.10062482788703447,
+    "spread_net_1x_mean": 0.09962482788703451,
+    "state_counts": {
+      "high": 61,
+      "low": 90,
+      "mid": 457
+    }
+  },
+  "conclusion": "COST_CANCELLATION_CONFIRMED. Cost cancellation confirmed across all 5 tested costs (True); linearity confirmed (True); ledger checks 38/38 passed; frozen artifacts unchanged=True; frozen hashes pinned=True. No market data re-fetched, no sealed holdout opened, no frozen artifact modified, no new forward outcomes computed. estimate_as_winner=false; confirmatory_claim_allowed=false.",
+  "cost_grid": [
+    0.0,
+    0.0005,
+    0.001,
+    0.002,
+    0.005
+  ],
+  "cost_sensitivity_checks": {
+    "checks": [
+      {
+        "actual": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+        "check": "canonical_block_sha256",
+        "expected": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+        "passed": true
+      },
+      {
+        "actual": "H004V106",
+        "check": "anchor_id",
+        "expected": "H004V106",
+        "passed": true
+      },
+      {
+        "actual": true,
+        "check": "block_sealed",
+        "expected": true,
+        "passed": true
+      },
+      {
+        "actual": "2026-09-30T00:00:00Z",
+        "check": "data_cutoff_utc",
+        "expected": "2026-09-30T00:00:00Z",
+        "passed": true
+      },
+      {
+        "actual": 608,
+        "check": "n_formations_exact",
+        "expected": 608,
+        "passed": true
+      },
+      {
+        "actual": 608,
+        "check": "n_formations_cost_0.0",
+        "expected": 608,
+        "passed": true
+      },
+      {
+        "actual": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "check": "state_counts_cost_0.0",
+        "expected": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "passed": true
+      },
+      {
+        "actual": false,
+        "check": "all_finite_cost_0.0",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "actual": 608,
+        "check": "n_formations_cost_0.0005",
+        "expected": 608,
+        "passed": true
+      },
+      {
+        "actual": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "check": "state_counts_cost_0.0005",
+        "expected": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "passed": true
+      },
+      {
+        "actual": false,
+        "check": "all_finite_cost_0.0005",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "actual": 608,
+        "check": "n_formations_cost_0.001",
+        "expected": 608,
+        "passed": true
+      },
+      {
+        "actual": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "check": "state_counts_cost_0.001",
+        "expected": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "passed": true
+      },
+      {
+        "actual": false,
+        "check": "all_finite_cost_0.001",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "actual": 608,
+        "check": "n_formations_cost_0.002",
+        "expected": 608,
+        "passed": true
+      },
+      {
+        "actual": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "check": "state_counts_cost_0.002",
+        "expected": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "passed": true
+      },
+      {
+        "actual": false,
+        "check": "all_finite_cost_0.002",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "actual": 608,
+        "check": "n_formations_cost_0.005",
+        "expected": 608,
+        "passed": true
+      },
+      {
+        "actual": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "check": "state_counts_cost_0.005",
+        "expected": {
+          "high": 61,
+          "low": 90,
+          "mid": 457
+        },
+        "passed": true
+      },
+      {
+        "actual": false,
+        "check": "all_finite_cost_0.005",
+        "expected": false,
+        "passed": true
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": 0.6165223953929936,
+        "check": "cost_cancellation_net_equals_gross_c_0.0",
+        "expected": 0.6165223953929936,
+        "passed": true,
+        "tolerance": 1e-12
+      },
+      {
+        "abs_diff": 1.1102230246251565e-16,
+        "actual": 0.6165223953929935,
+        "check": "cost_cancellation_net_equals_gross_c_0.0005",
+        "expected": 0.6165223953929936,
+        "passed": true,
+        "tolerance": 1e-12
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": 0.6165223953929936,
+        "check": "cost_cancellation_net_equals_gross_c_0.001",
+        "expected": 0.6165223953929936,
+        "passed": true,
+        "tolerance": 1e-12
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": 0.6165223953929936,
+        "check": "cost_cancellation_net_equals_gross_c_0.002",
+        "expected": 0.6165223953929936,
+        "passed": true,
+        "tolerance": 1e-12
+      },
+      {
+        "abs_diff": 1.1102230246251565e-16,
+        "actual": 0.6165223953929937,
+        "check": "cost_cancellation_net_equals_gross_c_0.005",
+        "expected": 0.6165223953929936,
+        "passed": true,
+        "tolerance": 1e-12
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": 0.5409613009588848,
+        "check": "high_net_mean_linearity_c_0.0",
+        "expected": 0.5409613009588848,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": -0.07556109443410872,
+        "check": "low_net_mean_linearity_c_0.0",
+        "expected": -0.07556109443410872,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 1.1102230246251565e-16,
+        "actual": 0.5404613009588848,
+        "check": "high_net_mean_linearity_c_0.0005",
+        "expected": 0.5404613009588849,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": -0.07606109443410872,
+        "check": "low_net_mean_linearity_c_0.0005",
+        "expected": -0.07606109443410872,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": 0.5399613009588848,
+        "check": "high_net_mean_linearity_c_0.001",
+        "expected": 0.5399613009588848,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": -0.07656109443410872,
+        "check": "low_net_mean_linearity_c_0.001",
+        "expected": -0.07656109443410872,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": 0.5389613009588848,
+        "check": "high_net_mean_linearity_c_0.002",
+        "expected": 0.5389613009588848,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": -0.07756109443410872,
+        "check": "low_net_mean_linearity_c_0.002",
+        "expected": -0.07756109443410872,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 1.1102230246251565e-16,
+        "actual": 0.535961300958885,
+        "check": "high_net_mean_linearity_c_0.005",
+        "expected": 0.5359613009588848,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 0.0,
+        "actual": -0.08056109443410872,
+        "check": "low_net_mean_linearity_c_0.005",
+        "expected": -0.08056109443410872,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 1.1102230246251565e-16,
+        "actual": 0.5399613009588848,
+        "check": "canonical_high_net_mean",
+        "expected": 0.5399613009588847,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 1.3877787807814457e-17,
+        "actual": -0.07656109443410872,
+        "check": "canonical_low_net_mean",
+        "expected": -0.07656109443410873,
+        "passed": true,
+        "tolerance": 1e-09
+      },
+      {
+        "abs_diff": 1.1102230246251565e-16,
+        "actual": 0.6165223953929936,
+        "check": "canonical_high_low_diff_net_1x",
+        "expected": 0.6165223953929935,
+        "passed": true,
+        "tolerance": 1e-12
+      }
+    ],
+    "checks_failed": 0,
+    "checks_passed": 38,
+    "checks_total": 38,
+    "cost_cancellation_ok": true,
+    "linearity_ok": true
+  },
+  "cost_sensitivity_table": [
+    {
+      "cost": 0.0,
+      "high_low_diff_gross": 0.6165223953929936,
+      "high_low_diff_net": 0.6165223953929936,
+      "high_net_mean": 0.5409613009588848,
+      "low_net_mean": -0.07556109443410872,
+      "n_high": 61,
+      "n_low": 90,
+      "n_mid": 457,
+      "spread_gross_mean": 0.10062482788703449,
+      "spread_net_mean": 0.10062482788703449
+    },
+    {
+      "cost": 0.0005,
+      "high_low_diff_gross": 0.6165223953929936,
+      "high_low_diff_net": 0.6165223953929935,
+      "high_net_mean": 0.5404613009588848,
+      "low_net_mean": -0.07606109443410872,
+      "n_high": 61,
+      "n_low": 90,
+      "n_mid": 457,
+      "spread_gross_mean": 0.10062482788703449,
+      "spread_net_mean": 0.10012482788703447
+    },
+    {
+      "cost": 0.001,
+      "high_low_diff_gross": 0.6165223953929936,
+      "high_low_diff_net": 0.6165223953929936,
+      "high_net_mean": 0.5399613009588848,
+      "low_net_mean": -0.07656109443410872,
+      "n_high": 61,
+      "n_low": 90,
+      "n_mid": 457,
+      "spread_gross_mean": 0.10062482788703449,
+      "spread_net_mean": 0.09962482788703449
+    },
+    {
+      "cost": 0.002,
+      "high_low_diff_gross": 0.6165223953929936,
+      "high_low_diff_net": 0.6165223953929936,
+      "high_net_mean": 0.5389613009588848,
+      "low_net_mean": -0.07756109443410872,
+      "n_high": 61,
+      "n_low": 90,
+      "n_mid": 457,
+      "spread_gross_mean": 0.10062482788703449,
+      "spread_net_mean": 0.09862482788703449
+    },
+    {
+      "cost": 0.005,
+      "high_low_diff_gross": 0.6165223953929936,
+      "high_low_diff_net": 0.6165223953929937,
+      "high_net_mean": 0.535961300958885,
+      "low_net_mean": -0.08056109443410872,
+      "n_high": 61,
+      "n_low": 90,
+      "n_mid": 457,
+      "spread_gross_mean": 0.10062482788703449,
+      "spread_net_mean": 0.09562482788703448
+    }
+  ],
+  "decision": {
+    "confirmatory_claim_allowed": false,
+    "cost_cancellation_confirmed": true,
+    "estimate_as_winner": false,
+    "frozen_artifacts_unchanged_after_run": true,
+    "frozen_hashes_pinned": true,
+    "linearity_confirmed": true,
+    "modified_frozen_artifacts": [],
+    "note": "Per-formation cost cancels in the high-minus-low net difference (net = gross - c per formation cancels in the difference of state means), so high_low_diff_net is identical to high_low_diff_gross at every tested cost ([0.0, 0.0005, 0.001, 0.002, 0.005]). The individual high and low state means shift one-for-one with per-formation cost (high_net_mean_c = high_net_mean_0 - c; low_net_mean_c = low_net_mean_0 - c), but the state contrast is cost-invariant. The canonical 1x cost (0.001) reproduces the sealed block's reported high_net_mean (+0.5399613009588847) and low_net_mean (-0.07656109443410873). EXPLORATORY_ONLY: does not validate, replace or unlock any confirmatory track; no new forward outcomes, no sealed holdout, no data refresh, no parameter/cost tuning.",
+    "quality_pass": true,
+    "verdict": "COST_CANCELLATION_CONFIRMED"
+  },
+  "experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-H004V106-COST-SENSITIVITY-001",
+  "frozen_hashes_after": {
+    "canonical_block": {
+      "expected_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "matches": true,
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+      "sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390"
+    },
+    "grid_result_ledger": {
+      "expected_sha256": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+      "matches": true,
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/grid_result_ledger.json",
+      "sha256": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1"
+    },
+    "grid_v3_config": {
+      "expected_sha256": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+      "matches": true,
+      "path": "configs/dispersion_momentum_grid_v3.json",
+      "sha256": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176"
+    },
+    "h10_fresh_block": {
+      "expected_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+      "matches": true,
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json",
+      "sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
+    },
+    "universe_frontier": {
+      "expected_sha256": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
+      "matches": true,
+      "path": "research_state/universe_frontier.json",
+      "sha256": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb"
+    }
+  },
+  "frozen_hashes_before": {
+    "canonical_block": {
+      "expected_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "matches": true,
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+      "sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390"
+    },
+    "grid_result_ledger": {
+      "expected_sha256": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+      "matches": true,
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/grid_result_ledger.json",
+      "sha256": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1"
+    },
+    "grid_v3_config": {
+      "expected_sha256": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+      "matches": true,
+      "path": "configs/dispersion_momentum_grid_v3.json",
+      "sha256": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176"
+    },
+    "h10_fresh_block": {
+      "expected_sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+      "matches": true,
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block_h10_fresh/forward_block_evaluation.json",
+      "sha256": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d"
+    },
+    "universe_frontier": {
+      "expected_sha256": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb",
+      "matches": true,
+      "path": "research_state/universe_frontier.json",
+      "sha256": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb"
+    }
+  },
+  "hypothesis_id": "H60",
+  "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-H004V106-COST-SENSITIVITY-001/preregistrations/COST_SENSITIVITY_001_v1.md",
+  "script": "scripts/h004v106_cost_sensitivity_audit.py",
+  "status": "EXPLORATORY_ONLY"
+}
