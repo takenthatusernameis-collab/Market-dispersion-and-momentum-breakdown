@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261219T013614Z",
-  "last_updated_utc": "2026-12-19T01:36:14Z",
+  "session_record_latest": "session_record_verify_20261219T015141Z",
+  "last_updated_utc": "2026-12-19T01:51:41Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -427,7 +427,8 @@
     "session_record_verify_20261218T223956Z",
     "session_record_verify_20261218T224617Z",
     "session_record_verify_20261218T225758Z",
-    "session_record_verify_20261219T013614Z"
+    "session_record_verify_20261219T013614Z",
+    "session_record_verify_20261219T015141Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -800,6 +801,29 @@
         "published": 0
       },
       "newest_probe": "cutoff_probe_20261218T223721Z.json"
+    }
+  },
+  "session_record_verify_20261219T015141Z": {
+    "session_id": "session_verify_20261219T015141Z",
+    "timestamp_utc": "2026-12-19T01:51:41Z",
+    "action": "Read the prior agent task (2026-12-19T01:36:14Z) from the durable handoff and confirmed it complete on disk: session_record_verify_20261219T013614Z was registered via scripts/record_session_record.py, session_record_latest pointed at it, both manifests byte-identical with last_updated_utc 2026-12-19T01:36:14Z, and session_verify_20261219T013614Z.json existed on disk. Found durable-state drift at session start: a real cutoff probe record cutoff_probe_20261219T014518Z.json (2026-12-19T01:45:18Z, probe_month=2026-12, target_published=false, cutoff_gate BLOCKED) existed on disk but the durable narratives still quoted the older cutoff_probe_20261218T223721Z.json and the stale census 455/33. Re-ran the durable-state guards: tests.test_task_message_probe_evidence and tests.test_recompute_rule_line... (2 failures) quoted 455 vs disk 456 and 33 vs 34 and newest 223721Z vs 014518Z. No data refresh and no sealed forward-block run (hard date gate 2026-12-30 not reached; current date 2026-12-19 < 2026-12-30). Registered this session record session_record_verify_20261219T015141Z via scripts/record_session_record.py, repointed session_record_latest, synced both manifests with last_updated_utc 2026-12-19T01:51:41Z, and wrote session_verify_20261219T015141Z.json to research_state/session_verifications/.",
+    "outcome": "Durable-state drift repaired: probe census recomputed from disk is 456 real records (272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 34 probe_month=2026-12 / 0 published; newest cutoff_probe_20261219T014518Z.json, target_published=false, cutoff_gate BLOCKED). Both durable narratives (agent_task_message.md and agent_handoff.md) now quote 456/34 and the newest probe 20261219T014518Z.json and the newest session verification 20261219T015141Z.json / session_record_verify_20261219T015141Z. All durable-state guards re-run green (74/74 including tests.test_state_consistency 0/0 and tests.test_requirements_importable), compileall EXIT 0. December 2026 target_published=false, cutoff_gate BLOCKED; hard date gate 2026-12-30 not reached so BLOCKED preserved and no data refresh / sealed forward-block run performed; full suite verified claim remains 2214 run, 2214 OK (8 skipped); artifacts/ and configs/ git diff empty (frozen tree integrity preserved). No new hypothesis allocated; registry next_sequence_number stays 57.",
+    "verification": "durable-state guards 74/74 + tests.test_state_consistency 0/0 + tests.test_requirements_importable green after reconciling the probe census to disk (456 real: 272/51, 150/1, 34/0, newest cutoff_probe_20261219T014518Z.json); compileall EXIT 0; probe_evidence in this record matches the independent disk recomputation; root run_manifest.json and research_state/run_manifest.json byte-identical with last_updated_utc 2026-12-19T01:51:41Z and session_record_latest -> session_record_verify_20261219T015141Z; artifacts/ and configs/ git diff empty (frozen tree integrity preserved).",
+    "probe_evidence": {
+      "total_real_probes": 456,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 34,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261219T014518Z.json"
     }
   }
 }
