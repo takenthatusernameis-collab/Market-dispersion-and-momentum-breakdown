@@ -1,0 +1,82 @@
+{
+  "alpha": 0.05,
+  "audit_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PLACEBO-CLUSTER-EXCLUSION-001",
+  "audited_artifact": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+  "block": {
+    "anchor_id": "H004V106",
+    "date_first": "2025-01-01",
+    "date_last": "2026-08-31",
+    "high_low_diff_net_1x": 0.6165223953929935,
+    "n_formations": 608,
+    "n_high": 61,
+    "n_low": 90,
+    "n_mid": 457
+  },
+  "cluster_exclusion": {
+    "canonical_high_low_diff_net_1x": 0.6165223953929935,
+    "excluded_month": "2025-10",
+    "formations_excluded": 31,
+    "formations_kept": 577,
+    "n_high_kept": 30,
+    "n_low_kept": 90,
+    "n_mid_kept": 457,
+    "observed_high_low_diff_net_1x": 0.09326688161958913
+  },
+  "computed_utc": "2026-12-19T07:23:13Z",
+  "conclusion": "After excluding the 2025-10 cluster, 577 formations remain (n_high=30, n_low=90, n_mid=457); observed high_minus_low=0.093267 vs canonical 0.616522. Label=PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER. All results are EXPLORATORY_ONLY development evidence on already-inspected data; the block remains CLUSTER_DOMINATED by 2025-10 (H8), so this describes cluster dependence, not an edge.",
+  "decision_rule": "Any family with two-sided empirical p < 0.05 and observed outside the 95% permutation CI => PLACEBO_SENSITIVE_WITHOUT_CLUSTER; all families p >= 0.05 => PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER. Outcome is EXPLORATORY_ONLY; it never promotes, refutes, or unlocks the confirmatory track.",
+  "excluded_month": "2025-10",
+  "label": "PLACEBO_INCONCLUSIVE_WITHOUT_CLUSTER",
+  "modified_frozen_artifacts": [],
+  "n_draws": 2000,
+  "placebo_family": {
+    "dispersion_shuffle": {
+      "ci_95": [
+        -0.14490441545194463,
+        0.15151921533997328
+      ],
+      "empirical_p_two_sided": 0.21839080459770116,
+      "n_draws": 2000,
+      "null_mean": 0.002240751503663949,
+      "null_std": 0.07557575338723599,
+      "observed": 0.09326688161958913,
+      "observed_inside_ci_95": true,
+      "p_below_alpha": false
+    },
+    "random_ranking": {
+      "ci_95": [
+        -0.1474964402105474,
+        0.19699689530769576
+      ],
+      "empirical_p_two_sided": 0.2753623188405797,
+      "n_draws": 2000,
+      "null_mean": -0.0003429695450569098,
+      "null_std": 0.08689734200852105,
+      "observed": 0.09326688161958913,
+      "observed_inside_ci_95": true,
+      "p_below_alpha": false
+    },
+    "state_permutation": {
+      "ci_95": [
+        -0.15723533061519504,
+        0.17809577300548202
+      ],
+      "empirical_p_two_sided": 0.2588705647176412,
+      "n_draws": 2000,
+      "null_mean": -0.000738563507739593,
+      "null_std": 0.08450710003932617,
+      "observed": 0.09326688161958913,
+      "observed_inside_ci_95": true,
+      "p_below_alpha": false
+    }
+  },
+  "preregistration": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003-PLACEBO-CLUSTER-EXCLUSION-001/preregistrations/PLACEBO_CLUSTER_EXCLUSION_001_v1.md",
+  "read_only_inputs": [
+    "/home/runner/work/Market-dispersion-and-momentum-breakdown/Market-dispersion-and-momentum-breakdown/artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json"
+  ],
+  "seed": 20261219,
+  "self_consistency": {
+    "re_derived_states_match_stored_full_block": true
+  },
+  "status": "EXPLORATORY_ONLY"
+}
