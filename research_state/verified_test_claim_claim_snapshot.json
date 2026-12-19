@@ -8,7 +8,7 @@
   "tests_failures": 0,
   "tests_skipped": 8,
   "claim": "2214/2214/0",
-  "input_fingerprint": "172bb2c6e7b9a29b3471bf069187a763168ab3397121a2653e5a38b83f51bdd1",
+  "input_fingerprint": "acc5e00d5f040b1b6156891ac0495176778771424fe0801bd4f65f882ed114e9",
   "input_files": [
     {
       "path": "scripts/add_missing_binance_provenance_series.py",
@@ -213,6 +213,10 @@
     {
       "path": "scripts/grid_summary_ledger_crosscheck.py",
       "sha256": "d10d032853492cc85a35c936e1e1a610a5c3ff1fca195252b5fd3f2956d03a39"
+    },
+    {
+      "path": "scripts/h004v106_cost_sensitivity_audit.py",
+      "sha256": "7eea6dd8cd8b7b0333f96269fef0a33801f61fa5fd7d4381e266904de2910a77"
     },
     {
       "path": "scripts/h004v106_sealed_input_reconciliation_audit.py",
@@ -783,6 +787,10 @@
       "sha256": "ed3b3e5be9db4c2fea999484deced1a64183896e4f88f2a2b2dae080b64920cc"
     },
     {
+      "path": "tests/test_h004v106_cost_sensitivity_audit.py",
+      "sha256": "0ca31508ac82bac919d24ce7586bacb6fb9950136a6e9e312c4bebf1892be033"
+    },
+    {
       "path": "tests/test_h004v106_sealed_input_reconciliation_audit.py",
       "sha256": "0df41e57bee9034b5b1e46269de0fc22c9dcaac724e5bd38c71080257d296f34"
     },
@@ -1223,5 +1231,5 @@
       "sha256": "bca7e315931a0e2e4d86f4b77656938eccbebff155c8a236ea13d81242d06ce9"
     }
   ],
-  "input_file_count": 303
+  "input_file_count": 305
 }
