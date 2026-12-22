@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261222T180707Z",
-  "last_updated_utc": "2026-12-22T18:07:07Z",
+  "session_record_latest": "session_record_verify_20261222T225500Z",
+  "last_updated_utc": "2026-12-22T22:55:00Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -479,7 +479,9 @@
     "session_record_verify_20261222T111233Z",
     "session_record_verify_20261222T174916Z",
     "session_record_verify_20261222T175822Z",
-    "session_record_verify_20261222T180707Z"
+    "session_record_verify_20261222T180707Z",
+    "session_record_verify_20261222T180932Z",
+    "session_record_verify_20261222T225500Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -1515,5 +1517,39 @@
     "action": "bounded pre-gate verification",
     "outcome": "GREEN durable-state guards; compileall EXIT 0; probe census 458 (newest cutoff_probe_20261222T041654Z.json, target_published=false, cutoff_gate BLOCKED); all five frozen hashes byte-unchanged vs disk and git blob; frozen tree integrity PASS; artifacts/ and configs/ git diff empty; BLOCKED preserved behind hard date gate 2026-12-30; no data refresh; no new hypothesis allocated (registry next_sequence_number=62, next free 63)",
     "verification": "numpy 2.5.5 and pandas 3.1.2 importable; durable-state guards 102/102 OK (74/74 suite + test_state_consistency + test_requirements_importable + test_sealed_vintage_reconstruction); python3 -m compileall -q scripts tests EXIT 0; probe census 458 real cutoff_probe_*.json: 272 probe_month=2026-10/51 published, 150 probe_month=2026-11/1 published, 36 probe_month=2026-12/0 published; newest cutoff_probe_20261222T041654Z.json target_published=false archive_alive=true; all five frozen hashes byte-unchanged vs disk and git blob; frozen tree integrity PASS 0 failures; artifacts/ and configs/ git diff empty; registry next_sequence_number=62 H1..H62 contiguous next free 63"
+  },
+  "session_record_verify_20261222T180932Z": {
+    "session_id": "session_verify_20261222T180932Z",
+    "timestamp_utc": "2026-12-22T18:09:32Z",
+    "probe_evidence": {
+      "total_real_probes": 458,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 36,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261222T041654Z.json",
+      "newest_probe_month": "2026-12",
+      "newest_target_published": false,
+      "newest_cutoff_gate": "BLOCKED",
+      "archive_alive": true
+    },
+    "action": "Read the prior agent task (2026-12-22T17:58:22Z, independent bounded pre-gate verification; registry next_sequence_number = 62; H1..H62 present; committed session_record_verify_20261222T175822Z) from the durable handoff and completed it on disk, repairing the durable-state drift left by the 2026-12-22T18:07:07Z session: that session claimed to register session_record_verify_20261222T180707Z and write session_verify_20261222T180707Z.json, but that file was never written (dangling pointer) and root session_record.json stayed at session_verify_20261222T175822Z. This session re-ran the full bounded pre-gate verification: numpy 2.5.5 and pandas 3.1.2 importable; 102/102 durable-state guard tests OK (14-module suite 74/74 plus tests.test_state_consistency, tests.test_requirements_importable and tests.test_sealed_vintage_reconstruction, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; recomputed probe census from disk (458 real cutoff_probe_*.json: 272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 36 probe_month=2026-12 / 0 published, newest cutoff_probe_20261222T041654Z.json, target_published=false, cutoff_gate BLOCKED as a probe, archive_alive=true); verified all five frozen hashes byte-unchanged vs disk and git blob (canonical 7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390, h10_fresh 4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d, grid_result_ledger 9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1, grid v3 config 1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176, frontier 2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb); frozen tree integrity PASS (0 failures) with tree ids DISPERSION-001 e3eef4e88a13a0004789bfe80ffcc47d58475cfe, DISPERSION-002 8cc8570abca43b66013b102a4118aad7d3f03f6e, DISPERSION-003 b49467500854677eb29ae7c995a6d6aa1f7b9f8e, configs c233181e5dd2ee7ae774a441dd49ca7bf935bd6f; artifacts/ and configs/ git diff empty; registry next_sequence_number = 62, H1..H62 contiguous, next free 63. Registered this session's record via scripts/record_session_record.py, repointed session_record_latest, wrote this file to research_state/session_verifications/, updated root session_record.json, and synced root run_manifest.json with research_state/run_manifest.json (all content-equal).",
+    "outcome": "Prior agent task confirmed complete on disk after durable-state repair: this session re-ran the full bounded pre-gate verification and re-confirmed green (102/102 OK; compileall EXIT 0; probe census 458 with newest cutoff_probe_20261222T041654Z.json target_published=false, cutoff_gate BLOCKED; all five frozen hashes byte-unchanged vs disk and git blob; frozen tree integrity PASS; artifacts/ and configs/ git diff empty; registry next_sequence_number = 62, H1..H62 present, next free 63). Repaired the dangling session_verify_20261222T180707Z.json pointer (never written) by registering this session's record session_record_verify_20261222T180932Z and repointing session_record_latest; root session_record.json and both manifests are now content-equal and point at this record. BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-22 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated (registry next_sequence_number stays 62, next free 63).",
+    "verification": "numpy 2.5.5 and pandas 3.1.2 importable; 102 durable-state guard tests OK (14-module suite 74/74 plus tests.test_state_consistency, tests.test_requirements_importable and tests.test_sealed_vintage_reconstruction, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; recomputed probe census from disk (458 real cutoff_probe_*.json: 272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 36 probe_month=2026-12 / 0 published; newest cutoff_probe_20261222T041654Z.json, target_published=false, cutoff_gate BLOCKED as a probe, archive_alive=true); all five frozen hashes byte-unchanged vs disk and git show HEAD: (canonical 7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390, h10_fresh 4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d, grid_result_ledger 9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1, grid v3 config 1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176, frontier 2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb); frozen tree integrity PASS (0 failures) with tree ids DISPERSION-001 e3eef4e88a13a0004789bfe80ffcc47d58475cfe, DISPERSION-002 8cc8570abca43b66013b102a4118aad7d3f03f6e, DISPERSION-003 b49467500854677eb29ae7c995a6d6aa1f7b9f8e, configs c233181e5dd2ee7ae774a441dd49ca7bf935bd6f; artifacts/ and configs/ git diff empty. Live full-suite verified claim 2214/2214/0 from 2026-12-02 preserved. BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-22 < 2026-12-30)."
+  },
+  "session_record_verify_20261222T225500Z": {
+    "session_id": "session_verify_20261222T225500Z",
+    "timestamp_utc": "2026-12-22T22:55:00Z",
+    "action": "Bounded pre-gate verification: repaired durable-state drift (root run_manifest.json stale at session_record_verify_20261222T180707Z / 2026-12-22T18:07:07Z while research_state pointed at session_record_verify_20261222T180932Z / 2026-12-22T18:09:32Z; synced root to research_state), re-ran all 17 durable-state guard modules on disk (102/102 OK, 0 failures, 0 errors), re-verified python3 -m compileall -q scripts tests EXIT 0, recomputed probe census (458 real cutoff_probe_*.json: 272 probe_month=2026-10/51 published, 150 probe_month=2026-11/1 published, 36 probe_month=2026-12/0 published; newest cutoff_probe_20261222T041654Z.json, target_published=false, cutoff_gate BLOCKED, archive_alive=true), verified all five frozen hashes byte-unchanged vs disk and git show HEAD:, frozen tree integrity PASS (0 failures), artifacts/ and configs/ git diff empty. Registered this session record via scripts/record_session_record.py and rewrote research_state/agent_task_message.md with all hand-quoted values pinned to ground truth (frozen hashes, probe census, next_sequence_number=62, guard count 102/102, integrity_audit count 41, preregistrations 20 main + 3 F1 = 23, suite count 2214/2214/0, manifest latest session_record_verify_20261222T180932Z, newest verified session session_verify_20261222T180932Z.json, frontier exhaustion 220+6127=6347/0, hard date gate 2026-12-30). BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-22 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated (registry next_sequence_number = 62, next free 63).",
+    "outcome": "Durable-state drift repaired; all 17 guard modules re-confirmed green (102/102); task message fully rewritten with every hand-quoted value pinned to disk/git ground truth; BLOCKED preserved behind hard date gate 2026-12-30; no confirmatory candidate advanced; no frozen artifact modified.",
+    "verification": "numpy 2.5.5 and pandas 3.1.2 importable; 102 durable-state guard tests OK (0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; probe census 458 recomputed from disk; all five frozen hashes match disk AND committed git blob; frozen tree integrity PASS (0 failures) with tree ids DISPERSION-001 e3eef4e88a13a0004789bfe80ffcc47d58475cfe, DISPERSION-002 8cc8570abca43b66013b102a4118aad7d3f03f6e, DISPERSION-003 b49467500854677eb29ae7c995a6d6aa1f7b9f8e, configs c233181e5dd2ee7ae774a441dd49ca7bf935bd6f; artifacts/ and configs/ git diff empty; registry next_sequence_number = 62, H1..H62 present, next free 63; live full-suite verified claim full suite 2214 run, 2214 OK (8 skipped) preserved (last green 2026-12-02). BLOCKED preserved behind hard date gate 2026-12-30."
   }
 }
