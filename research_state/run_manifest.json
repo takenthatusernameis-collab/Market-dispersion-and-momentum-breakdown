@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261223T220238Z",
-  "last_updated_utc": "2026-12-23T22:02:38Z",
+  "session_record_latest": "session_record_verify_20261223T221200Z",
+  "last_updated_utc": "2026-12-23T22:12:00Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -493,7 +493,8 @@
     "session_record_verify_20261223T214451Z",
     "session_record_verify_20261223T215657Z",
     "session_record_verify_20261223T215730Z",
-    "session_record_verify_20261223T220238Z"
+    "session_record_verify_20261223T220238Z",
+    "session_record_verify_20261223T221200Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -1805,6 +1806,56 @@
       "registry_next_sequence_number": 62,
       "next_free": "H63",
       "gate": "BLOCKED behind 2026-12-30 (current 2026-12-23 < 2026-12-30)"
+    }
+  },
+  "session_record_verify_20261223T221200Z": {
+    "session_id": "session_verify_20261223T221200Z",
+    "timestamp_utc": "2026-12-23T22:12:00Z",
+    "action": "bounded pre-gate verification; completed the 2026-12-23T21:44:51Z prior task and repaired durable-state drift (missing 22:02:38Z verification JSON, absent suite/artifact counts, h3 initial-task heading)",
+    "outcome": "PASS",
+    "verification": {
+      "guards": "112/112 OK (19 modules, 0 failures, 0 errors)",
+      "compileall": "EXIT 0",
+      "probe_census": "458 (272/51, 150/1, 36/0); newest cutoff_probe_20261222T041654Z.json; target_published=false; cutoff_gate BLOCKED; archive_alive=true",
+      "frozen_hashes": "unchanged vs disk and git show HEAD:",
+      "frozen_tree": "PASS 0 failures",
+      "artifacts_configs_diff": "empty",
+      "registry_next_sequence_number": 62,
+      "next_free": "H63",
+      "gate": "BLOCKED behind 2026-12-30 (current 2026-12-23 < 2026-12-30)"
+    },
+    "probe_evidence": {
+      "total_real_probes": 458,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 36,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261222T041654Z.json",
+      "newest_probe_month": "2026-12",
+      "newest_target_published": false,
+      "newest_cutoff_gate": "BLOCKED",
+      "archive_alive": true
+    },
+    "frozen_hashes": {
+      "canonical": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "h10_fresh": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+      "grid_result_ledger": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+      "grid_v3_config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+      "frontier": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb"
+    },
+    "drift_repair": {
+      "missing_artifact": "research_state/session_verifications/session_verify_20261223T220238Z.json",
+      "finding": "The 22:02:38Z manifest block existed but its verification JSON was absent on disk; the task message also lacked the hand-quoted suite count, integrity-audit/preregistration split, and a level-2 Initial task heading.",
+      "repair": "Re-established the verification under 2026-12-23T22:12:00Z, repointed session_record_latest, and restored the missing task-message quotes and heading level.",
+      "frozen_artifacts_touched": false
     }
   }
 }
