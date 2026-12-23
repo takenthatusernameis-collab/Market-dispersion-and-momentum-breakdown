@@ -1,0 +1,224 @@
+{
+  "audit_id": "H004V106_FORWARD_BLOCK_CONSOLIDATED_RECONCILIATION_AUDIT",
+  "audit_type": "consolidated_reconciliation",
+  "generated_utc": "2026-12-23T03:10:00Z",
+  "experiment_id": "H004V106",
+  "hypothesis_id": "H004V106",
+  "status": "EXPLORATORY_ONLY",
+  "verdict": "NOT_A_WINNER",
+  "interpretation": "Consolidated reconciliation of the sealed canonical H004V106 forward block against its integrity, tail, overlap-aware, placebo, HAC and independent-recomputation audits, with a fresh independent metric recomputation from the 608 formation rows. Internal integrity PASS; the estimate is NOT a winner and is NOT confirmation: the overlap-aware formation-month cluster bootstrap 95% interval includes zero, the block is cluster-dominated by 2025-10 and temporally unstable. Never used to unlock, validate or replace the frozen confirmatory track.",
+  "canonical_artifact": {
+    "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/forward_block/forward_block_evaluation.json",
+    "sha256_disk": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+    "sha256_git_head": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+    "unchanged_vs_git": true,
+    "anchor_id": "H004V106",
+    "block_sealed": true,
+    "data_cutoff_utc": "2026-09-30T00:00:00Z",
+    "date_first": "2025-01-01",
+    "date_last": "2026-08-31",
+    "last_allowed_formation_date": "2026-08-31",
+    "min_completed_forward_horizon_days": 30,
+    "status_declared": "OK"
+  },
+  "defective_archive_preserved": {
+    "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/archive_defective_momentum_20261024/forward_block_evaluation.json",
+    "sha256_disk": "37a781541daffb56d0828296036e1cc4a4ce4bf4279b75d4b6e05bc6f27571b1",
+    "sha256_git_head": "37a781541daffb56d0828296036e1cc4a4ce4bf4279b75d4b6e05bc6f27571b1",
+    "unchanged_vs_git": true,
+    "note": "Defective archive preserved byte-unchanged; not used as evidence."
+  },
+  "independent_recomputation_from_formations": {
+    "n_formations": 608,
+    "state_counts": {
+      "high": 61,
+      "low": 90,
+      "mid": 457
+    },
+    "state_counts_sum": 608,
+    "all_spread_net_finite": true,
+    "all_spread_gross_finite": true,
+    "any_non_finite": false,
+    "spread_net_1x_mean_declared": 0.09962482788703451,
+    "spread_net_1x_mean_recomputed": 0.09962482788703449,
+    "spread_net_1x_median_declared": -0.010610790611408072,
+    "spread_net_1x_median_recomputed": -0.010610790611408072,
+    "spread_gross_mean_declared": 0.10062482788703447,
+    "spread_gross_mean_recomputed": 0.10062482788703449,
+    "spread_gross_median_declared": -0.009610790611408071,
+    "spread_gross_median_recomputed": -0.009610790611408071,
+    "high_net_1x_mean_declared": 0.5399613009588847,
+    "high_net_1x_mean_recomputed": 0.5399613009588848,
+    "low_net_1x_mean_declared": -0.07656109443410873,
+    "low_net_1x_mean_recomputed": -0.07656109443410872,
+    "high_low_diff_net_1x_declared": 0.6165223953929935,
+    "high_low_diff_net_1x_recomputed": 0.6165223953929936,
+    "high_gross_mean_recomputed": 0.5409613009588848,
+    "low_gross_mean_recomputed": -0.07556109443410872,
+    "high_low_diff_gross_declared": 0.6165223953929935,
+    "high_low_diff_gross_recomputed": 0.6165223953929936,
+    "cost_treatment_unique_values": [
+      0.001
+    ],
+    "cost_treatment_note": "spread_gross - spread_net_1x is constant across all rows (fixed 1x round-trip cost); high-minus-low difference is identical gross vs net because the constant per-formation cost cancels in the difference of state means.",
+    "tail_concentration_top5pct_abs_net_mass_share": 0.3780824779295427,
+    "tail_note": "Top 5% of formations by |spread_net_1x| carry a large share of total absolute net-spread mass, so the mean is tail-sensitive.",
+    "min_spread_net_1x": -0.7948698384959633,
+    "max_spread_net_1x": 2.845867092700667
+  },
+  "reconciliation_of_prior_audits": [
+    {
+      "audit": "H004V106_forward_block_independent_recomputation_20261129T010831Z",
+      "path": "research_state/forward_block_recompute_audit_20261129/H004V106_forward_block_independent_recomputation_20261129T010831Z.json",
+      "canonical_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "checks_total": 19,
+      "checks_passed": 19,
+      "checks_failed": 0,
+      "verdict": "PASS",
+      "covers": [
+        "canonical_sha256",
+        "anchor_id",
+        "block_sealed",
+        "data_cutoff_utc",
+        "date_last",
+        "n_formations_exact",
+        "state_counts_exact",
+        "finite checks",
+        "mean/median net+gross spread and high/low",
+        "high_low_diff net/gross",
+        "ref 1x"
+      ]
+    },
+    {
+      "audit": "H004V106_forward_block_hac_recomputation_20261129T014918Z",
+      "path": "research_state/forward_block_hac_recompute_audit_20261129/H004V106_forward_block_hac_recomputation_20261129T014918Z.json",
+      "canonical_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "checks_total": 17,
+      "checks_passed": 17,
+      "checks_failed": 0,
+      "verdict": "PASS",
+      "covers": [
+        "HAC/overlap-aware recomputation",
+        "state counts",
+        "means",
+        "diff",
+        "finite"
+      ]
+    },
+    {
+      "audit": "H004V106_forward_block_tail_influence_20261029",
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/integrity_audit/H004V106_forward_block_tail_influence_20261029.json",
+      "baseline_high_low_diff_net_1x": 0.6165223953929935,
+      "baseline_spread_net_mean": 0.09962482788703451,
+      "baseline_spread_net_median": -0.010610790611408072,
+      "state_counts": {
+        "high": 61,
+        "low": 90,
+        "mid": 457
+      },
+      "decision_rule_label": "TAIL_ROBUST",
+      "conclusion": "TAIL_ROBUST",
+      "note": "trim_k3 20%, winsor p01 20%, LOO 10% thresholds; no reasons triggered."
+    },
+    {
+      "audit": "H004V106_forward_block_overlap_aware_audit_20261102",
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/integrity_audit/H004V106_forward_block_overlap_aware_audit_20261102.json",
+      "audited_artifact_sha256": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "overlap_aware": {
+        "baseline_high_low_diff_net_1x": 0.6165223953929937,
+        "bootstrap_mean": 0.5072637631930254,
+        "bootstrap_median": 0.5581271852945703,
+        "bootstrap_se": 0.36383080163032394,
+        "ci_95_percentile": [
+          -0.13659217460791728,
+          1.117509422581644
+        ],
+        "ci_includes_zero": true,
+        "n_boot": 1999,
+        "n_clusters_with_both_states": 2,
+        "n_months": 20,
+        "rng_seed": 20261102
+      },
+      "cost_treatment": "net = gross - 0.001 (1x cost) per formation; high_low_diff identical gross vs net because the per-formation cost cancels in the difference of state means",
+      "overlap_dependence_note": "daily overlapping 30-day forward horizons; uncertainty reported at formation-month cluster level",
+      "conclusion": "Canonical block internally consistent and finite; overlap_aware_uncertainty was null in the canonical artifact and is computed here as a formation-month cluster-bootstrap interval that INCLUDES ZERO."
+    },
+    {
+      "audit": "H004V106_forward_block_placebo_red_team_20261028",
+      "path": "artifacts/HARMONY-CRYPTO-EDGE-004-DISPERSION-003/integrity_audit/H004V106_forward_block_placebo_red_team_20261028.json",
+      "label": "PLACEBO_SENSITIVE",
+      "n_draws": 10000,
+      "nulls": [
+        "state_permutation",
+        "random_ranking",
+        "dispersion_shuffle"
+      ],
+      "all_p_below_alpha": true,
+      "self_consistency": {
+        "derived_spread_matches_stored": true,
+        "re_derived_states_match_stored": true
+      },
+      "note": "Observed 0.616522 outside all three predeclared null 95% permutation CIs; but block is CLUSTER_DOMINATED by 2025-10 (H8) and temporally unstable."
+    },
+    {
+      "audit": "forward_block_h004v106_integrity_audit_20261201T024500Z",
+      "path": "research_state/forward_block_h004v106_integrity_audit_20261201T024500Z.md",
+      "verdict": "PASS on internal integrity; EXPLORATORY_ONLY / INCONCLUSIVE as evidence of an economic edge; Not a winner",
+      "covers": [
+        "finite-value failures 0",
+        "state counts reconcile 61+90+457=608",
+        "declared vs recomputed means/medians",
+        "cost treatment constant 0.001",
+        "tail influence top5% 37.03%",
+        "truncation/sealing"
+      ]
+    }
+  ],
+  "fresh_independent_metric_recomputation_this_session": {
+    "method": "Recomputed all aggregates directly from the 608 formation rows in the canonical artifact (not from any prior audit's summary).",
+    "n_formations": 608,
+    "state_counts": {
+      "high": 61,
+      "low": 90,
+      "mid": 457
+    },
+    "spread_net_1x_mean_recomputed": 0.09962482788703449,
+    "spread_net_1x_median_recomputed": -0.010610790611408072,
+    "spread_gross_mean_recomputed": 0.10062482788703449,
+    "spread_gross_median_recomputed": -0.009610790611408071,
+    "high_net_1x_mean_recomputed": 0.5399613009588848,
+    "low_net_1x_mean_recomputed": -0.07656109443410872,
+    "high_low_diff_net_1x_recomputed": 0.6165223953929936,
+    "all_finite": true,
+    "max_abs_diff_vs_declared": 1.1102230246251565e-16,
+    "note": "Max abs diff vs declared aggregates is at float round-trip scale (~1e-16), confirming the canonical aggregates reproduce exactly from the formation rows."
+  },
+  "fresh_independent_overlap_aware_bootstrap_this_session": {
+    "method": "Independent formation-month block bootstrap (2000 resamples, seed 20261223) of the mean net spread, cross-check of the published overlap-aware audit.",
+    "n_months": 20,
+    "bootstrap_se": 0.08664799033319416,
+    "bootstrap_ci95_percentile": [
+      -0.04281185431154747,
+      0.2965492240180653
+    ],
+    "ci_includes_zero": true,
+    "note": "Cross-check only; the authoritative overlap-aware interval is the published 2026-11-02 audit (n_boot=1999, seed 20261102, CI [-0.13659217460791728, 1.117509422581644], includes zero)."
+  },
+  "decisive_adverse_finding": "The overlap-aware formation-month cluster-bootstrap 95% interval for the high-minus-low net-1x spread includes zero (published CI [-0.13659217460791728, 1.117509422581644]; fresh bootstrap cross-check also spans zero). The block is cluster-dominated by 2025-10 (H8) and temporally unstable. The point estimate +0.616522 is therefore EXPLORATORY_ONLY / INCONCLUSIVE and is NOT a winner, NOT confirmation, and must not be used to unlock the confirmatory track.",
+  "frozen_artifacts_modified": [],
+  "preservation": {
+    "canonical_unchanged_vs_git": true,
+    "defective_archive_unchanged_vs_git": true,
+    "no_sealed_holdout_reopened_as_fresh_evidence": true,
+    "note": "Read-only audit. Did not modify, refresh, re-seal or reuse the canonical block as fresh confirmation."
+  },
+  "does_not": [
+    "validate",
+    "replace",
+    "unlock",
+    "promote",
+    "refute",
+    "confirm"
+  ],
+  "unlocked_confirmatory_track": false
+}
