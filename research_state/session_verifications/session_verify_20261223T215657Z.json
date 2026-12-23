@@ -1,0 +1,17 @@
+{
+  "session_id": "session_verify_20261223T215657Z",
+  "timestamp_utc": "2026-12-23T21:56:57Z",
+  "action": "bounded pre-gate verification",
+  "outcome": "PASS",
+  "verification": {
+    "guards": "112/112 OK (19 modules)",
+    "compileall": "EXIT 0",
+    "probe_census": "458 (272/51, 150/1, 36/0); newest cutoff_probe_20261222T041654Z.json; target_published=false; BLOCKED",
+    "frozen_hashes": "unchanged vs disk and git show HEAD:",
+    "frozen_tree": "PASS 0 failures",
+    "artifacts_configs_diff": "empty",
+    "registry_next_sequence_number": 62,
+    "next_free": "H63",
+    "gate": "BLOCKED behind 2026-12-30 (current 2026-12-23 < 2026-12-30)"
+  }
+}
