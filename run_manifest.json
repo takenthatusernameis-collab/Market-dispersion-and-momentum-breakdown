@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261224T082500Z",
-  "last_updated_utc": "2026-12-24T08:25:00Z",
+  "session_record_latest": "session_record_verify_20261224T083326Z",
+  "last_updated_utc": "2026-12-24T08:33:26Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -496,7 +496,8 @@
     "session_record_verify_20261223T220238Z",
     "session_record_verify_20261223T221200Z",
     "session_record_verify_20261224T022000Z",
-    "session_record_verify_20261224T082500Z"
+    "session_record_verify_20261224T082500Z",
+    "session_record_verify_20261224T083326Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -1969,5 +1970,69 @@
       "verified_claim": "2214/2214/0 snapshot 2026-12-20T14:33:09Z"
     },
     "next_action": "Preserve BLOCKED (hard date gate 2026-12-30 not reached; current 2026-12-24). Before the gate, do not refresh data, do not run a fresh sealed block, do not re-probe probe_month=2026-12, and do not allocate/validate a confirmatory candidate. The frontier is exhausted (220 verified + 6127 blocked = 6347 walked, 0 newly discovered) and H58-H62 are complete (all EXPLORATORY_ONLY); the H004V106 audit chain is complete (H58 placebo, H59 sealed-input reconciliation 3/69 exact with 63 post-cutoff extensions, H60 cost cancellation, H61 integrity, H62 vintage reconstruction). No unblocked discovery task exists before a new data vintage. If a genuinely new bounded no-cost question exists, preregister it under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification or another independent task. On/after 2026-12-30, run python3 scripts/probe_cutoff_gate.py --probe-month 2026-12 and, if target_published=true, refresh free public data only, install requirements if needed, run compileall+tests, verify the five frozen hashes vs git show HEAD:, then run the fresh sealed block requiring n_high>0 AND n_low>0 before any confirmatory claim after costs + Holm across the complete family; if immature do not advance k."
+  },
+  "session_record_verify_20261224T083326Z": {
+    "session_id": "session_verify_20261224T083326Z",
+    "timestamp_utc": "2026-12-24T08:33:26Z",
+    "action": "bounded pre-gate verification; completed the prior agent task read from the durable handoff (2026-12-23T22:12:00Z bounded pre-gate verification) and re-verified the 2026-12-24T08:25:00Z claims on disk; re-ran the 19 durable-state guard modules and compileall, recomputed the probe census, re-hashed all five frozen artifacts vs disk and git HEAD, ran a fresh whole-tree frozen integrity audit, re-checked registry contiguity and manifest/session-record sync, and updated the durable handoff and task message for the next session",
+    "outcome": "PASS",
+    "verification": {
+      "guards": "112/112 OK (19 modules, 0 failures, 0 errors)",
+      "compileall": "EXIT 0",
+      "probe_census": "458 (272/51, 150/1, 36/0); newest cutoff_probe_20261222T041654Z.json; target_published=false; cutoff_gate BLOCKED; archive_alive=true",
+      "frozen_hashes": "unchanged vs disk and git show HEAD: (canonical 7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390; h10_fresh 4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d; grid_result_ledger 9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1; grid v3 config 1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176; frontier 2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb)",
+      "frozen_tree": "PASS 0 failures (fresh audit research_state/FROZEN_TREE_INTEGRITY_AUDIT_20261224T083159Z.json; tree ids DISP-001 e3eef4e88a13a0004789bfe80ffcc47d58475cfe, DISP-002 8cc8570abca43b66013b102a4118aad7d3f03f6e, DISP-003 b49467500854677eb29ae7c995a6d6aa1f7b9f8e, configs c233181e5dd2ee7ae774a441dd49ca7bf935bd6f)",
+      "artifacts_configs_diff": "empty (tracked diff EMPTY, untracked NONE)",
+      "integrity_audit_count": 41,
+      "preregistrations": "20 main + 3 F1 = 23",
+      "registry_next_sequence_number": 62,
+      "next_free": "H63",
+      "registry_contiguity": "H1..H62 contiguous, 62 records, no missing IDs",
+      "gate": "BLOCKED behind 2026-12-30 (current 2026-12-24T08:33:26Z < 2026-12-30); newest probe target_published=false, cutoff_gate BLOCKED, archive_alive=true",
+      "full_suite_live_diagnostic": "2247 tests collected, 35 failures, 9 errors, 12 skipped; pre-existing non-guard failures, not chased; verified claim remains the 2026-12-20T14:33:09Z snapshot 2214/2214/0",
+      "environment": "unchanged from the 08:25 session: unpinned requirements.txt (numpy 2.5.5, pandas 3.1.2) installed so test_requirements_importable is runnable; no repository change in this session",
+      "drift_repair": "none required; research_state/run_manifest.json and root run_manifest.json were content-equal at session_record_verify_20261224T082500Z, and root session_record.json was identical to research_state/session_verifications/session_verify_20261224T082500Z.json"
+    },
+    "probe_evidence": {
+      "total_real_probes": 458,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 36,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261222T041654Z.json",
+      "newest_probe_month": "2026-12",
+      "newest_target_published": false,
+      "newest_cutoff_gate": "BLOCKED",
+      "archive_alive": true
+    },
+    "frozen_hashes": {
+      "canonical": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "h10_fresh": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+      "grid_result_ledger": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+      "grid_v3_config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+      "frontier": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb"
+    },
+    "drift_repair": {
+      "finding": "none; research_state/run_manifest.json and root run_manifest.json were already content-equal at session_record_verify_20261224T082500Z, and root session_record.json was identical to research_state/session_verifications/session_verify_20261224T082500Z.json",
+      "repair": "none required before the new record; the new session record was registered and both manifests plus root session_record.json were refreshed to the new timestamp",
+      "frozen_artifacts_touched": false
+    },
+    "full_suite_live_diagnostic": {
+      "tests_run": 2247,
+      "failures": 35,
+      "errors": 9,
+      "skipped": 12,
+      "status": "PRE_EXISTING_NON_GUARD_FAILURES_NOT_CHAASED",
+      "verified_claim": "2214/2214/0 snapshot 2026-12-20T14:33:09Z"
+    },
+    "next_action": "Preserve BLOCKED (hard date gate 2026-12-30 not reached; current 2026-12-24T08:33:26Z). Before the gate, do not refresh data, do not run a fresh sealed block, do not re-probe probe_month=2026-12, and do not allocate/validate a confirmatory candidate. The frontier is exhausted (220 verified + 6127 blocked = 6347 walked, 0 newly discovered) and H58-H62 are complete (all EXPLORATORY_ONLY); the H004V106 audit chain is complete (H58 placebo, H59 sealed-input reconciliation 3/69 exact with 63 post-cutoff extensions, H60 cost cancellation, H61 integrity, H62 vintage reconstruction). No unblocked discovery task exists before a new data vintage. If a genuinely new bounded no-cost question exists, preregister it under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification or another independent task. On/after 2026-12-30, run python3 scripts/probe_cutoff_gate.py --probe-month 2026-12 and, if target_published=true, refresh free public data only, install requirements if needed, run compileall+tests, verify the five frozen hashes vs git show HEAD:, then run the fresh sealed block requiring n_high>0 AND n_low>0 before any confirmatory claim after costs + Holm across the complete family; if immature do not advance k."
   }
 }
