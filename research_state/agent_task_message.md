@@ -24,3 +24,4 @@
 ### Hard constraints
 
 Do NOT relax 30-day maturity, the trailing-decile state rule, MIN_ASSETS_DECILES=20, or the per-look alpha_k = 0.05/(k*(k+1)) rule. Free public data only; historical research only. Preserve DISPERSION-001/002. Keep future evaluation blocks sealed. Do NOT refresh data or run a fresh sealed block while target_published=false.
+Recompute probe counts from disk: 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261222T041654Z.json`.
