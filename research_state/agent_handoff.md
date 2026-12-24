@@ -1,9 +1,3 @@
-## Session summary — 2026-12-24T02:08:00Z (this session)
-
-- Restored the missing "Recompute probe counts from disk" rule line in research_state/agent_task_message.md (guard test_task_message_probe_evidence now 112/112 OK).
-- Re-ran 19 guard modules -> 112/112 OK; compileall EXIT 0.
-- BLOCKED preserved behind 2026-12-30 hard date gate. No data refresh, no new hypothesis.
-
 # Agent Handoff — 2026-12-23T22:12:00Z (current session)
 
 ## Session summary — 2026-12-23T22:12:00Z (this session)
