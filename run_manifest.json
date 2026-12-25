@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261225T151200Z",
-  "last_updated_utc": "2026-12-25T15:12:00Z",
+  "session_record_latest": "session_record_verify_20261225T151757Z",
+  "last_updated_utc": "2026-12-25T15:17:57Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -508,7 +508,8 @@
     "session_record_verify_20261225T073522Z",
     "session_record_verify_20261225T074812Z",
     "session_record_verify_20261225T075854Z",
-    "session_record_verify_20261225T151200Z"
+    "session_record_verify_20261225T151200Z",
+    "session_record_verify_20261225T151757Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -2160,6 +2161,33 @@
     "session_id": "session_verify_20261225T151200Z",
     "timestamp_utc": "2026-12-25T15:12:00Z",
     "action": "Read prior agent task (2026-12-25T07:48:12Z bounded pre-gate verification) from the durable handoff and completed it on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors) after installing numpy 2.5.5 / pandas 3.1.2 from requirements.txt (bare-runner precondition); `python3 -m compileall -q scripts tests` EXIT 0; recomputed probe census from disk 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published, plus 1 `daily_fundingRate_probe` = 459 dir entries), newest `cutoff_probe_20261222T041654Z.json`, target_published=false, cutoff_gate BLOCKED, archive_alive=true; re-hashed all five frozen artifacts byte-unchanged vs disk and `git show HEAD:` (canonical `7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390`; h10_fresh `4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d`; grid_result_ledger `9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1`; grid v3 config `1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176`; frontier `2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb`); `git status --short` clean and `git diff --stat -- artifacts/ configs/` empty with no untracked files under either; `integrity_audit count 41`; `preregistrations/ 20 main + 3 F1 = 23`; registry `next_sequence_number` = 62, H1..H62 contiguous, next free H63; `research_state/run_manifest.json` and root `run_manifest.json` content-equal at `session_record_verify_20261225T151200Z`; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-25T15:12:00Z < 2026-12-30). Repaired durable-state narrative drift: rewrote `research_state/agent_handoff.md` and `research_state/agent_task_message.md` to quote the newest session record `session_verify_20261225T151200Z.json`, the 19 durable-state guard modules -> 112/112 OK, the probe census, the five frozen hashes, the integrity_audit/prereg split, the frontier-exhaustion claim, the suite count 2214/2214/0 and the manifest latest pointer, so all 19 durable-state guards pass. No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated.",
+    "outcome": "PASS",
+    "verification": {
+      "guards": "112/112 OK (19 modules, 0 failures, 0 errors)",
+      "compileall": "EXIT 0",
+      "gate": "BLOCKED behind 2026-12-30"
+    },
+    "probe_evidence": {
+      "total_real_probes": 458,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 36,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261222T041654Z.json"
+    }
+  },
+  "session_record_verify_20261225T151757Z": {
+    "session_id": "session_verify_20261225T151757Z",
+    "timestamp_utc": "2026-12-25T15:17:57Z",
+    "action": "Read prior agent task (2026-12-25T07:48:12Z bounded pre-gate verification) from the durable handoff and completed it on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors) after installing numpy 2.5.5 / pandas 3.1.2 from requirements.txt (bare-runner precondition); `python3 -m compileall -q scripts tests` EXIT 0; recomputed probe census from disk 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published, plus 1 `daily_fundingRate_probe` = 459 dir entries), newest `cutoff_probe_20261222T041654Z.json`, target_published=false, cutoff_gate BLOCKED, archive_alive=true; re-hashed all five frozen artifacts byte-unchanged vs disk and `git show HEAD:` (canonical `7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390`; h10_fresh `4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d`; grid_result_ledger `9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1`; grid v3 config `1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176`; frontier `2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb`); `git status --short` clean and `git diff --stat -- artifacts/ configs/` empty with no untracked files under either; `integrity_audit count 41`; `preregistrations/ 20 main + 3 F1 = 23`; registry `next_sequence_number` = 62, H1..H62 contiguous, next free H63; `research_state/run_manifest.json` and root `run_manifest.json` content-equal at `session_record_verify_20261225T151757Z`; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-25T15:17:57Z < 2026-12-30). Repaired durable-state narrative drift: rewrote `research_state/agent_handoff.md` (demoted the stale 07:48:12Z and 07:58:54Z entries to `## Previous session` blocks, leaving exactly one `(this session)` entry at 15:17:57Z that quotes the newest session record `session_verify_20261225T151757Z.json`, the suite count `full suite 2214 run, 2214 OK` and `durable-state guards 112/112`) and `research_state/agent_task_message.md` (repointed `session_record_latest` and `newest verified session` to `...T151757Z`, fixed the frontier-exhaustion claim anchor to lowercase `frontier catalog exhausted` matching the committed `-003` re-audit, updated all `151200Z` pointers to `151757Z`) so all 19 durable-state guards pass. No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated.",
     "outcome": "PASS",
     "verification": {
       "guards": "112/112 OK (19 modules, 0 failures, 0 errors)",
