@@ -1,10 +1,19 @@
-## Agent Task Message — 2026-12-25T07:58:54Z (this session)
+## Agent Task Message — 2026-12-25T15:12:00Z (this session)
 
 ### State carried in
 
-- Prior agent task (2026-12-25T07:48:12Z bounded pre-gate verification) read from the durable handoff and re-confirmed complete on disk: durable-state guards OK; `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-25T07:58:54Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated. Registered `session_record_verify_20261225T075854Z`; manifests content-equal.
-- Registry `next_sequence_number` = 62 (next free H63). `session_record_latest` -> `session_record_verify_20261225T075854Z`.
+- Prior agent task (2026-12-25T07:48:12Z bounded pre-gate verification) read from the durable handoff and completed on disk: durable-state guards `tests.test_handoff_session_entries` + `tests.test_task_message_gate_date` + `tests.test_task_message_frozen_hashes` + `tests.test_task_message_probe_evidence` + `tests.test_task_message_next_sequence_number` + `tests.test_task_message_guard_count` + `tests.test_task_message_artifact_counts` + `tests.test_task_message_next_task_concrete` + `tests.test_task_message_hard_constraint_literals` + `tests.test_task_message_suite_count` + `tests.test_task_message_manifest_latest` + `tests.test_verified_test_claim_guard` + `tests.test_frozen_tree_integrity_audit_committed` + `tests.test_task_message_frontier_exhaustion` + `tests.test_state_consistency` + `tests.test_requirements_importable` + `tests.test_sealed_vintage_reconstruction` + `tests.test_task_message_newest_session` + `tests.test_frozen_tree_integrity_audit_seams` -> 112/112 OK; `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-25T15:12:00Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated. Registered `session_record_verify_20261225T151200Z`; manifests content-equal.
+- Registry `next_sequence_number` = 62 (no new hypothesis allocated). `session_record_latest` -> `session_record_verify_20261225T151200Z`.
 - Hard date gate 2026-12-30; execution triggers on/after 2026-12-30.
+- newest verified session `session_verify_20261225T151200Z.json`.
+- `run_manifest.json` `session_record_latest` -> `session_record_verify_20261225T151200Z`.
+- integrity_audit count 41.
+- preregistrations/ 20 main + 3 F1 = 23.
+- Full suite verified claim: full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z). Live full-suite re-run not performed this session; guard-only re-run is the 112/112 result.
+- Probe evidence (disk): 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published), plus 1 `daily_fundingRate_probe` = 459 dir entries; newest `cutoff_probe_20261222T041654Z.json`, target_published=false, cutoff_gate BLOCKED, archive_alive=true.
+- Recompute probe counts from disk: 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261222T041654Z.json`.
+- Frozen hashes: canonical `7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390`; h10_fresh `4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d`; grid_result_ledger `9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1`; grid v3 config `1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176`; frontier `2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb`.
+- Frontier catalog exhausted per the 2026-11-25 -003 re-audit (220 verified + 6127 blocked = 6347 walked, 0 newly discovered), so no unblocked discovery/expansion task exists before a new data vintage.
 
 ## Initial task for next agent
 
