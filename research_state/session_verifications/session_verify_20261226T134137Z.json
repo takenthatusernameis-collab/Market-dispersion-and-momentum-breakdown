@@ -1,0 +1,40 @@
+{
+ "session_id": "session_verify_20261226T134137Z",
+ "timestamp_utc": "2026-12-26T13:41:37Z",
+ "action": "Read the prior agent task (2026-12-26T06:44:01Z bounded pre-gate verification) from the durable handoff and completed it on disk: repaired the corrupted handoff tail and the two durable narratives so they pin the newest session record, the manifest session_record_latest pointer, the DISPERSION-003 integrity-audit file count and the main/F1 preregistration split; re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; installed the two declared runtime deps missing from this interpreter (numpy, pandas) so the requirements guard passes. No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated.",
+ "outcome": "PASS",
+ "verification": {
+  "guards": "112/112 OK (19 modules, 0 failures, 0 errors) after narrative repair",
+  "compileall": "EXIT 0",
+  "frozen_artifacts": "five hashes match disk and git show HEAD:",
+  "probe_census": "458 real (272/51, 150/1, 36/0); newest cutoff_probe_20261222T041654Z.json; target_published=false; cutoff_gate BLOCKED; archive_alive=true",
+  "integrity_audit": "41 JSON files under DISPERSION-003/integrity_audit",
+  "preregistrations": "20 main + 3 F1 = 23",
+  "registry": "next_sequence_number 62, H1..H62 contiguous, next free H63",
+  "manifests": "root run_manifest.json and research_state/run_manifest.json content-equal; root session_record.json refreshed to the new record",
+  "gate": "BLOCKED preserved behind the 2026-12-30 hard date gate (current before gate)"
+ },
+ "probe_evidence": {
+  "total_real_probes": 458,
+  "probe_month_2026-10": {
+   "count": 272,
+   "published": 51
+  },
+  "probe_month_2026-11": {
+   "count": 150,
+   "published": 1
+  },
+  "probe_month_2026-12": {
+   "count": 36,
+   "published": 0
+  },
+  "newest_probe": "cutoff_probe_20261222T041654Z.json"
+ },
+ "frozen_artifact_sha256": {
+  "canonical": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+  "h10_fresh": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+  "grid_result_ledger": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+  "grid_v3_config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+  "frontier": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb"
+ }
+}
