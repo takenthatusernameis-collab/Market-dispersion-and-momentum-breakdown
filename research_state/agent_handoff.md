@@ -1,6 +1,11 @@
-# Agent Handoff — 2026-12-26T13:41:37Z (current session)
+# Agent Handoff — 2026-12-26T13:46:11Z (current session)
 
-## Session summary — 2026-12-26T13:41:37Z (this session)
+## Session summary — 2026-12-26T13:46:11Z (this session)
+
+- **Prior agent task** (2026-12-26T13:41:37Z bounded pre-gate verification) read from durable handoff and completed on disk: re-ran 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind 2026-12-30 hard date gate (current 2026-12-26T13:46:11Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated.
+- **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- **Status / next action:** BLOCKED (hard date gate 2026-12-30) preserved. Before gate: frontier exhausted; H58-H62 complete EXPLORATORY_ONLY; H004V106 audit chain complete. If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. On/after 2026-12-30 run December probe and, if target_published=true, refresh free public data and run fresh sealed block requiring n_high>0 AND n_low>0. No new experiment ID required for bounded verification. Do NOT re-probe probe_month=2026-12 before the gate.
+## Session summary — 2026-12-26T13:41:37Z (previous session)
 
 - **Prior agent task** (2026-12-26T06:44:01Z bounded pre-gate verification) read from the durable handoff and completed on disk: 19 durable-state guard modules re-run -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-26T13:41:37Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated.
 - **Narrative repair:** the committed handoff ended in a malformed stray line and the handoff/task message lacked the newest-session-verify and manifest `session_record_latest` quotes; the task message also lacked the DISPERSION-003 integrity-audit count and the main/F1 preregistration split. All four durable narratives were repaired and re-verified. The prior entry's 112/112 claim was not file-complete on disk; this session closes that gap.
