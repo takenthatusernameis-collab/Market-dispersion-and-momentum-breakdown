@@ -11,6 +11,7 @@
 - integrity_audit count 41 JSON files under DISPERSION-003/integrity_audit.
 - preregistrations/ 20 main + 3 F1 = 23 (no new preregistration file added this session).
 - Probe evidence (disk): 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published), plus 1 `daily_fundingRate_probe` = 459 dir entries; newest `cutoff_probe_20261222T041654Z.json`, target_published=false, cutoff_gate BLOCKED, archive_alive=true.
+- Recompute probe counts from disk: 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published); newest `cutoff_probe_20261222T041654Z.json`.
 - Frozen hashes: canonical `7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390`; h10_fresh `4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d`; grid_result_ledger `9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1`; grid v3 config `1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176`; frontier `2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb`.
 - frontier catalog exhausted per the 2026-11-25 -003 re-audit (220 verified + 6127 blocked = 6347 walked, 0 newly discovered), so no unblocked discovery/expansion task exists before a new data vintage.
 
