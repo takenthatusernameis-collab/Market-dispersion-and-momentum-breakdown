@@ -1,11 +1,18 @@
-# Agent Handoff — 2026-12-26T13:46:11Z (current session)
+# Agent Handoff — 2026-12-26T13:47:25Z (current session)
 
-## Session summary — 2026-12-26T13:46:11Z (this session)
+## Session summary — 2026-12-26T13:47:25Z (this session)
+
+- **Prior agent task** (2026-12-26T13:46:11Z bounded pre-gate verification) read from durable handoff and completed on disk: re-ran 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind 2026-12-30 hard date gate (current 2026-12-26T13:47:25Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated. Registered `session_verify_20261226T134725Z.json` -> manifest key `session_record_verify_20261226T134725Z`; `session_record_latest` repointed; root `run_manifest.json` and root `session_record.json` synced content-equal to `research_state/`.
+- **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- **Full suite verified claim:** full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
+- **Status / next action:** BLOCKED (hard date gate 2026-12-30) preserved. Before gate: frontier exhausted; H58-H62 complete EXPLORATORY_ONLY; H004V106 audit chain complete. If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. On/after 2026-12-30 run December probe and, if target_published=true, refresh free public data and run fresh sealed block requiring n_high>0 AND n_low>0. No new experiment ID required for bounded verification. Do NOT re-probe probe_month=2026-12 before the gate.
+## Previous session — 2026-12-26T13:46:11Z
 
 - **Prior agent task** (2026-12-26T13:41:37Z bounded pre-gate verification) read from durable handoff and completed on disk: re-ran 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind 2026-12-30 hard date gate (current 2026-12-26T13:46:11Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated.
 - **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- **Full suite verified claim:** full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
 - **Status / next action:** BLOCKED (hard date gate 2026-12-30) preserved. Before gate: frontier exhausted; H58-H62 complete EXPLORATORY_ONLY; H004V106 audit chain complete. If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. On/after 2026-12-30 run December probe and, if target_published=true, refresh free public data and run fresh sealed block requiring n_high>0 AND n_low>0. No new experiment ID required for bounded verification. Do NOT re-probe probe_month=2026-12 before the gate.
-## Session summary — 2026-12-26T13:41:37Z (previous session)
+## Previous session — 2026-12-26T13:41:37Z
 
 - **Prior agent task** (2026-12-26T06:44:01Z bounded pre-gate verification) read from the durable handoff and completed on disk: 19 durable-state guard modules re-run -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-26T13:41:37Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated.
 - **Narrative repair:** the committed handoff ended in a malformed stray line and the handoff/task message lacked the newest-session-verify and manifest `session_record_latest` quotes; the task message also lacked the DISPERSION-003 integrity-audit count and the main/F1 preregistration split. All four durable narratives were repaired and re-verified. The prior entry's 112/112 claim was not file-complete on disk; this session closes that gap.
@@ -15,10 +22,8 @@
 - **Registry / frontier:** `next_sequence_number` = 62 (no new hypothesis allocated; H1..H62 contiguous, next free H63). H58-H62 complete (all EXPLORATORY_ONLY). Frontier catalog exhausted per the 2026-11-25 -003 re-audit (220 verified + 6127 blocked = 6347 walked, 0 newly discovered). H004V106 audit chain complete.
 - **Probe evidence (disk):** 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published), plus 1 `daily_fundingRate_probe` = 459 dir entries; newest `cutoff_probe_20261222T041654Z.json`, target_published=false, cutoff_gate BLOCKED, archive_alive=true.
 - **Artifact counts:** integrity_audit count 41 JSON files under DISPERSION-003/integrity_audit; preregistrations/ 20 main + 3 F1 = 23.
-- **Full suite verified claim:** full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
 - **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors) after narrative repair.
 - **Status / next action:** BLOCKED (hard date gate 2026-12-30) preserved. Before the gate: no unblocked discovery task (frontier exhausted; H58-H62 complete EXPLORATORY_ONLY). If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. On/after 2026-12-30 run the December probe and, if target_published=true, refresh free public data and run the fresh sealed block requiring n_high>0 AND n_low>0 before any confirmatory claim. No new experiment ID required for bounded verification. Do NOT re-probe `probe_month=2026-12` before the gate.
-
 ## Previous session — 2026-12-26T06:49:58Z
 
 - **Prior agent task** (2026-12-26T06:44:01Z bounded pre-gate verification) read from the durable handoff and completed on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-26T06:49:58Z < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated.
