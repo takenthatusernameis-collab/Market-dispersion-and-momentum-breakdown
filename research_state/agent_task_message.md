@@ -1,13 +1,13 @@
-## Agent Task Message — 2026-12-26T06:33:03Z (this session)
+## Agent Task Message — 2026-12-26T06:40:34Z (this session)
 
 ### State carried in
 
-- Prior agent task (2026-12-26T00:53:00Z bounded pre-gate verification) read from the durable handoff and completed on disk: durable-state guards 112/112 OK; `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate. No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated. Registered `session_record_verify_20261226T005300Z`; manifests content-equal.
+- Prior agent task (2026-12-26T06:33:03Z bounded pre-gate verification) read from the durable handoff and completed on disk: durable-state guards 112/112 OK; `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate. Fixed the latent root run_manifest.json sync defect left by the 06:33:03Z session (root lacked the 005300Z and 063303Z blocks and its `session_record_latest` pointed at a missing key) by syncing root `run_manifest.json` to `research_state/run_manifest.json` (now content-equal) and refreshing root `session_record.json`. No data refresh, no fresh sealed forward-block run, no frozen artifact touched, no new hypothesis allocated. Registered `session_record_verify_20261226T064034Z`; manifests content-equal.
 - durable-state guards `tests.test_frozen_tree_integrity_audit_committed` + `tests.test_frozen_tree_integrity_audit_seams` + `tests.test_handoff_session_entries` + `tests.test_requirements_importable` + `tests.test_sealed_vintage_reconstruction` + `tests.test_state_consistency` + `tests.test_task_message_artifact_counts` + `tests.test_task_message_frontier_exhaustion` + `tests.test_task_message_frozen_hashes` + `tests.test_task_message_gate_date` + `tests.test_task_message_guard_count` + `tests.test_task_message_hard_constraint_literals` + `tests.test_task_message_manifest_latest` + `tests.test_task_message_newest_session` + `tests.test_task_message_next_sequence_number` + `tests.test_task_message_next_task_concrete` + `tests.test_task_message_probe_evidence` + `tests.test_task_message_suite_count` + `tests.test_verified_test_claim_guard` -> 112/112 OK (19 modules, 0 failures, 0 errors).
-- Registry `next_sequence_number` = 62 (no new hypothesis allocated). `session_record_latest` -> `session_record_verify_20261226T063303Z`.
+- Registry `next_sequence_number` = 62 (no new hypothesis allocated). `session_record_latest` -> `session_record_verify_20261226T064034Z`.
 - Hard date gate 2026-12-30; execution triggers on/after 2026-12-30.
-- newest verified session `session_verify_20261226T063303Z.json`.
-- `run_manifest.json` `session_record_latest` -> `session_record_verify_20261226T063303Z`.
+- newest verified session `session_verify_20261226T064034Z.json`.
+- `run_manifest.json` `session_record_latest` -> `session_record_verify_20261226T064034Z`.
 - integrity_audit count 41.
 - preregistrations/ 20 main + 3 F1 = 23.
 - Full suite verified claim: full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
