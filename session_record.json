@@ -1,31 +1,20 @@
 {
-  "session_id": "session_verify_20261227T075406Z",
-  "timestamp_utc": "2026-12-27T07:54:06Z",
-  "action": "Read the prior agent task (2026-12-27T01:55:03Z bounded pre-gate verification) from the durable handoff and completed it on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors) after installing the declared dependencies numpy/pandas (tests.test_requirements_importable now passes) and running with the repo root on sys.path (tests.test_task_message_guard_count now passes); python3 -m compileall -q scripts tests EXIT 0; verified all five frozen artifact hashes against both disk and git show HEAD: (all five match); confirmed no modifications under artifacts/ or configs/ (git status clean); BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-27 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated. Registered session_verify_20261227T075406Z.json -> manifest key session_record_verify_20261227T075406Z; session_record_latest repointed; root run_manifest.json and root session_record.json synced content-equal to research_state/.",
+  "session_id": "session_verify_20261227T150121Z",
+  "timestamp_utc": "2026-12-27T15:01:21Z",
+  "action": "Read the prior agent task (2026-12-27T07:57:13Z bounded pre-gate verification) from the durable handoff and completed it on disk: repaired the durable-state chain (backed the manifest's session_record_verify_20261227T145520Z block with its session_verify JSON; repointed both durable narratives at the newest registered record); re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; verified all five frozen artifact hashes against both disk and git show HEAD: (all five match); confirmed no modifications under artifacts/ or configs/ (git status clean); BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-27 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated. Registered session_verify_20261227T150121Z.json -> manifest key session_record_verify_20261227T150121Z; session_record_latest repointed; root run_manifest.json and root session_record.json synced content-equal to research_state/.",
   "outcome": "PASS",
   "verification": {
     "guards": "112/112 OK (19 modules, 0 failures, 0 errors)",
     "compileall": "EXIT 0",
     "gate": "BLOCKED behind 2026-12-30",
     "frozen_hashes": "all five match disk and git show HEAD:",
-    "frozen_tree": "clean under artifacts/ and configs/",
-    "deps_installed": "numpy/pandas from requirements.txt (free)",
-    "runner": "repo root on sys.path (unittest discover) and PYTHONPATH=. both green"
+    "frozen_tree": "clean under artifacts/ and configs/"
   },
   "probe_evidence": {
     "total_real_probes": 458,
-    "probe_month_2026-10": {
-      "count": 272,
-      "published": 51
-    },
-    "probe_month_2026-11": {
-      "count": 150,
-      "published": 1
-    },
-    "probe_month_2026-12": {
-      "count": 36,
-      "published": 0
-    },
+    "probe_month_2026-10": {"count": 272, "published": 51},
+    "probe_month_2026-11": {"count": 150, "published": 1},
+    "probe_month_2026-12": {"count": 36, "published": 0},
     "newest_probe": "cutoff_probe_20261222T041654Z.json"
   },
   "frozen_artifact_sha256": {
