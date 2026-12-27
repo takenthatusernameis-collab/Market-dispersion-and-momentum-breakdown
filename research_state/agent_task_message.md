@@ -8,6 +8,8 @@
 - Registry `next_sequence_number` = 62 (no new hypothesis allocated).
 - Hard date gate 2026-12-30; execution triggers on/after 2026-12-30.
 - Full suite verified claim: full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
+- Probe evidence (disk): 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261222T041654Z.json`.
+- Recompute probe counts from disk: 458 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261222T041654Z.json`.
 
 ### Initial task for next agent
 
