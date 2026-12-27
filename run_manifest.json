@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261227T075406Z",
-  "last_updated_utc": "2026-12-27T07:54:06Z",
+  "session_record_latest": "session_record_verify_20261227T075713Z",
+  "last_updated_utc": "2026-12-27T07:57:13Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -530,7 +530,8 @@
     "session_record_verify_20261226T222710Z",
     "session_record_verify_20261227T014006Z",
     "session_record_verify_20261227T015700Z",
-    "session_record_verify_20261227T075406Z"
+    "session_record_verify_20261227T075406Z",
+    "session_record_verify_20261227T075713Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -2913,5 +2914,18 @@
     "registry": "next_sequence_number 62, H1..H62 contiguous, next free H63",
     "manifests": "root run_manifest.json and research_state/run_manifest.json content-equal; root session_record.json refreshed to the new record",
     "gate": "BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-27 before gate)"
+  },
+  "session_record_verify_20261227T075713Z": {
+    "session_id": "session_verify_20261227T075713Z",
+    "timestamp_utc": "2026-12-27T07:57:13Z",
+    "action": "bounded pre-gate verification",
+    "outcome": "BLOCKED preserved behind 2026-12-30 hard date gate (current 2026-12-27 < 2026-12-30). Re-ran 19 durable-state guard modules -> 112/112 OK (0 failures, 0 errors). python3 -m compileall -q scripts tests EXIT 0. No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated.",
+    "verification": {
+      "guard_modules": 19,
+      "guard_tests": 112,
+      "guard_failures": 0,
+      "guard_errors": 0,
+      "compileall_exit": 0
+    }
   }
 }
