@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261227T192602Z",
-  "last_updated_utc": "2026-12-27T19:26:02Z",
+  "session_record_latest": "session_record_verify_20261227T192805Z",
+  "last_updated_utc": "2026-12-27T19:28:05Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -535,7 +535,8 @@
     "session_record_verify_20261227T145520Z",
     "session_record_verify_20261227T150121Z",
     "session_record_verify_20261227T151220Z",
-    "session_record_verify_20261227T192602Z"
+    "session_record_verify_20261227T192602Z",
+    "session_record_verify_20261227T192805Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -3138,6 +3139,58 @@
     "preregistrations": "20 main + 3 F1 = 23",
     "registry": "next_sequence_number 62, H1..H62 contiguous, next free H63",
     "manifests": "root run_manifest.json and research_state/run_manifest.json content-equal; root session_record.json refreshed to this session's record (was stale at 151220Z); session_record_latest -> the new session_record_verify key",
+    "gate": "BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-27 before gate)"
+  },
+  "session_record_verify_20261227T192805Z": {
+    "session_id": "session_verify_20261227T192805Z",
+    "timestamp_utc": "2026-12-27T19:28:05Z",
+    "action": "Re-verified the prior agent task (2026-12-27T15:22:14Z bounded pre-gate verification) on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; verified all five frozen artifact hashes against both disk and git show HEAD: (all five match); recomputed probe census 458 (272/51, 150/1, 36/0; newest cutoff_probe_20261222T041654Z.json, target_published=false, cutoff_gate BLOCKED, archive_alive=true); confirmed registry next_sequence_number 62 with H1..H62 contiguous and next free H63; confirmed integrity_audit count 41 and preregistrations/ 20 main + 3 F1 = 23; confirmed root run_manifest.json content-equal to research_state/run_manifest.json and no modifications under artifacts/ or configs/ (git status clean). Root session_record.json was already at the newest record session_verify_20261227T192602Z (no staleness to repair this session). BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-27 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated. Registered session_verify_20261227T192805Z.json -> manifest key session_record_verify_20261227T192805Z; session_record_latest repointed; root run_manifest.json synced content-equal to research_state/; root session_record.json refreshed to this session's record.",
+    "outcome": "PASS",
+    "verification": {
+      "prior_task": "2026-12-27T15:22:14Z bounded pre-gate verification",
+      "prior_task_status": "complete on disk (root session_record.json already current at 192602Z; no repair needed)",
+      "guards": "112/112 OK (19 modules, 0 failures, 0 errors)",
+      "compileall": "EXIT 0",
+      "gate": "BLOCKED preserved behind 2026-12-30 (2026-12-27 before gate)",
+      "frozen_hashes": "all five match disk and git show HEAD: (canonical 7234fc4e..., h10_fresh 4da581d9..., grid_result_ledger 9af51294..., grid_v3_config 1ff4c1f2..., frontier 2ed08635...)",
+      "frozen_tree": "clean under artifacts/ and configs/ (git status clean)",
+      "probe_census": "458 real cutoff_probe_*.json (272/51, 150/1, 36/0); newest cutoff_probe_20261222T041654Z.json; target_published=false; cutoff_gate BLOCKED; archive_alive=true",
+      "registry": "next_sequence_number 62, H1..H62 contiguous, next free H63",
+      "integrity_audit": "41 JSON files under DISPERSION-003/integrity_audit",
+      "preregistrations": "20 main + 3 F1 = 23",
+      "manifests": "root run_manifest.json and research_state/run_manifest.json content-equal; root session_record.json refreshed to this session's record; session_record_latest -> session_record_verify_20261227T192805Z",
+      "suite_claim": "full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z)"
+    },
+    "probe_evidence": {
+      "total_real_probes": 458,
+      "probe_month_2026-10": {
+        "count": 272,
+        "published": 51
+      },
+      "probe_month_2026-11": {
+        "count": 150,
+        "published": 1
+      },
+      "probe_month_2026-12": {
+        "count": 36,
+        "published": 0
+      },
+      "newest_probe": "cutoff_probe_20261222T041654Z.json",
+      "newest_target_published": false,
+      "newest_cutoff_gate": "BLOCKED",
+      "archive_alive": true
+    },
+    "frozen_artifact_sha256": {
+      "canonical": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+      "h10_fresh": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+      "grid_result_ledger": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+      "grid_v3_config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+      "frontier": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb"
+    },
+    "integrity_audit": "41 JSON files under DISPERSION-003/integrity_audit",
+    "preregistrations": "20 main + 3 F1 = 23",
+    "registry": "next_sequence_number 62, H1..H62 contiguous, next free H63",
+    "manifests": "root run_manifest.json and research_state/run_manifest.json content-equal; root session_record.json refreshed to this session's record; session_record_latest -> session_record_verify_20261227T192805Z",
     "gate": "BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-27 before gate)"
   }
 }
