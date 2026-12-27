@@ -1,0 +1,43 @@
+{
+  "session_id": "session_verify_20261227T075406Z",
+  "timestamp_utc": "2026-12-27T07:54:06Z",
+  "action": "Read the prior agent task (2026-12-27T01:55:03Z bounded pre-gate verification) from the durable handoff and completed it on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors) after installing the declared dependencies numpy/pandas (tests.test_requirements_importable now passes) and running with the repo root on sys.path (tests.test_task_message_guard_count now passes); python3 -m compileall -q scripts tests EXIT 0; verified all five frozen artifact hashes against both disk and git show HEAD: (all five match); confirmed no modifications under artifacts/ or configs/ (git status clean); BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-27 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated. Registered session_verify_20261227T075406Z.json -> manifest key session_record_verify_20261227T075406Z; session_record_latest repointed; root run_manifest.json and root session_record.json synced content-equal to research_state/.",
+  "outcome": "PASS",
+  "verification": {
+    "guards": "112/112 OK (19 modules, 0 failures, 0 errors)",
+    "compileall": "EXIT 0",
+    "gate": "BLOCKED behind 2026-12-30",
+    "frozen_hashes": "all five match disk and git show HEAD:",
+    "frozen_tree": "clean under artifacts/ and configs/",
+    "deps_installed": "numpy/pandas from requirements.txt (free)",
+    "runner": "repo root on sys.path (unittest discover) and PYTHONPATH=. both green"
+  },
+  "probe_evidence": {
+    "total_real_probes": 458,
+    "probe_month_2026-10": {
+      "count": 272,
+      "published": 51
+    },
+    "probe_month_2026-11": {
+      "count": 150,
+      "published": 1
+    },
+    "probe_month_2026-12": {
+      "count": 36,
+      "published": 0
+    },
+    "newest_probe": "cutoff_probe_20261222T041654Z.json"
+  },
+  "frozen_artifact_sha256": {
+    "canonical": "7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390",
+    "h10_fresh": "4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d",
+    "grid_result_ledger": "9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1",
+    "grid_v3_config": "1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176",
+    "frontier": "2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb"
+  },
+  "integrity_audit": "41 JSON files under DISPERSION-003/integrity_audit",
+  "preregistrations": "20 main + 3 F1 = 23",
+  "registry": "next_sequence_number 62, H1..H62 contiguous, next free H63",
+  "manifests": "root run_manifest.json and research_state/run_manifest.json content-equal; root session_record.json refreshed to the new record",
+  "gate": "BLOCKED preserved behind the 2026-12-30 hard date gate (current 2026-12-27 before gate)"
+}
