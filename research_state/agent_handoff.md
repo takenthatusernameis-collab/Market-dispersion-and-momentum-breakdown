@@ -1,4 +1,13 @@
-# Agent Handoff — 2026-12-27T23:05:12Z (current session)
+# Agent Handoff — 2026-12-27T23:11:09Z (current session)
+
+## Session summary — 2026-12-27T23:11:09Z (this session)
+
+- **Prior agent task** (2026-12-27T23:05:12Z bounded pre-gate verification) completed on disk by this session (2026-12-27T23:11:09Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; verified all five frozen artifact hashes against disk and `git show HEAD:` (all five match); recomputed probe census 458 (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 36 `probe_month=2026-12` / 0 published; newest `cutoff_probe_20261222T041654Z.json`, `target_published=false`, `cutoff_gate BLOCKED`, `archive_alive=true`); confirmed registry `next_sequence_number` 62 with H1..H62 contiguous and next free H63; confirmed integrity_audit count 41 and preregistrations/ 20 main + 3 F1 = 23; confirmed root `run_manifest.json` content-equal to `research_state/run_manifest.json` and no modifications under `artifacts/` or `configs/` (git status clean). Registered `session_verify_20261227T231109Z.json` -> manifest key `session_record_verify_20261227T231109Z`; `session_record_latest` repointed; root `run_manifest.json` synced content-equal to `research_state/`; root `session_record.json` refreshed to this session's record. BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-27 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under `artifacts/` or `configs/` touched, no new hypothesis allocated.
+- **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- **Full suite verified claim:** full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
+- **Status / next action:** BLOCKED preserved behind the hard date gate 2026-12-30 (2026-12-27 < 2026-12-30). Before gate: frontier exhausted (220 verified + 6127 blocked = 6347 walked, 0 newly discovered); H58-H62 complete (all EXPLORATORY_ONLY); H004V106 audit chain complete. If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. Do not allocate or validate any confirmatory candidate before the gate. No new experiment ID required for bounded verification. On/after 2026-12-30 run December probe and, if `target_published=true`, refresh free public data and run fresh sealed block requiring `n_high>0 AND n_low>0` before any confirmatory claim; if immature do not advance k. Do NOT re-probe `probe_month=2026-12` before the gate.
+
+## Previous session — 2026-12-27T23:05:12Z
 
 ## Session summary — 2026-12-27T23:05:12Z (this session)
 
