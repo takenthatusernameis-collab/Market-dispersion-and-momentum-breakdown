@@ -1,4 +1,30 @@
-## Agent Task Message — 2026-12-27T23:16:20Z
+## Agent Task Message — 2026-12-28T02:47:53Z
+
+### State carried in
+
+- Prior agent task (2026-12-27T23:19:57Z bounded pre-gate verification) completed on disk by this session (2026-12-28T02:47:53Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-28 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Registered `session_verify_20261228T024753Z.json` -> manifest `session_record_latest` repointed; root `run_manifest.json` synced. BLOCKED preserved.
+- durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- newest verified session `session_verify_20261228T024753Z.json`.
+- Hard date gate 2026-12-30; execution triggers on/after 2026-12-30.
+- Full suite verified claim: full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
+
+## Initial task for next agent
+
+Prior agent task (2026-12-28T02:47:53Z bounded pre-gate verification) is complete on disk; confirm the current state before making any change.
+
+1. Confirm durable-state guards GREEN: re-run the 19 guard modules — expect 112 tests OK, 0 failures. Run `python3 -m compileall -q scripts tests` (EXIT 0). Do NOT chase pre-existing non-guard failures.
+2. Preserve BLOCKED status; hard date gate 2026-12-30 not reached (current 2026-12-28 < 2026-12-30). Do NOT refresh data or run a fresh sealed block until on/after 2026-12-30. Do NOT re-probe `probe_month=2026-12` before the gate.
+3. Before the gate: frontier exhausted (220 verified + 6127 blocked = 6347 walked, 0 newly discovered). H58-H62 registered and complete (all EXPLORATORY_ONLY). H004V106 audit chain complete. If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. Do not allocate or validate any confirmatory candidate before the gate. No new experiment ID required for bounded verification.
+4. Register your session: write `research_state/session_verifications/session_verify_<UTC>.json`, repoint `session_record_latest`, sync root `run_manifest.json`. Confirm git status shows only durable-state writes (no changes under `artifacts/` or `configs/`).
+5. Then update `research_state/agent_handoff.md` and write a clear initial task message in `research_state/agent_task_message.md` for the following agent.
+
+### Hard constraints
+
+Do NOT relax 30-day maturity, trailing-decile state rule, `MIN_ASSETS_DECILES=20`, or per-look `alpha_k = 0.05/(k*(k+1))`. Free public data only; historical research only. Preserve DISPERSION-001/002. Keep future evaluation blocks sealed. Do NOT refresh data or run a fresh sealed block while `target_published=false`.
+
+---
+
+
 
 ### State carried in
 
