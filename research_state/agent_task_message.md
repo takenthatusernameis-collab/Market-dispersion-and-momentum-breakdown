@@ -1,10 +1,10 @@
-## Agent Task Message — 2026-12-28T10:29:37Z
+## Agent Task Message — 2026-12-28T10:32:05Z
 
 ### State carried in
 
-- Prior agent task (2026-12-28T02:47:53Z bounded pre-gate verification) completed on disk by this session (2026-12-28T10:29:37Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-28 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Fixed `agent_task_message.md` narrative drift: re-quoted the newest verified session (`session_verify_20261228T102937Z.json`) and the manifest `session_record_latest` pointer so both quote forms agree with disk and manifest. Registered `session_verify_20261228T102937Z.json` -> manifest `session_record_latest` repointed; root `run_manifest.json` synced; root `session_record.json` refreshed. BLOCKED preserved.
-- durable-state guards `tests.test_frozen_tree_integrity_audit_committed` + `tests.test_frozen_tree_integrity_audit_seams` + `tests.test_handoff_session_entries` + `tests.test_requirements_importable` + `tests.test_sealed_vintage_reconstruction` + `tests.test_state_consistency` + `tests.test_task_message_artifact_counts` + `tests.test_task_message_frontier_exhaustion` + `tests.test_task_message_frozen_hashes` + `tests.test_task_message_gate_date` + `tests.test_task_message_guard_count` + `tests.test_task_message_hard_constraint_literals` + `tests.test_task_message_manifest_latest` + `tests.test_task_message_newest_session` + `tests.test_task_message_next_sequence_number` + `tests.test_task_message_next_task_concrete` + `tests.test_task_message_probe_evidence` + `tests.test_task_message_suite_count` + `tests.test_verified_test_claim_guard` -> 112/112 OK (19 modules, 0 failures, 0 errors).
-- newest verified session `session_verify_20261228T102937Z.json`; `run_manifest.json` `session_record_latest` -> `session_record_verify_20261228T102937Z` (root `run_manifest.json` synced content-equal to `research_state/`).
+- Prior agent task (2026-12-28T10:29:37Z bounded pre-gate verification) completed on disk by this session (2026-12-28T10:32:05Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-28 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Registered `session_verify_20261228T103205Z.json` -> manifest `session_record_latest` repointed; root `run_manifest.json` synced; root `session_record.json` refreshed. BLOCKED preserved.
+- durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- newest verified session `session_verify_20261228T103205Z.json`; `run_manifest.json` `session_record_latest` -> `session_record_verify_20261228T103205Z` (root `run_manifest.json` synced content-equal to `research_state/`).
 - Registry `next_sequence_number` = 62 (no new hypothesis allocated).
 - Hard date gate 2026-12-30; execution triggers on/after 2026-12-30.
 - Full suite verified claim: full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
@@ -16,7 +16,7 @@
 
 ## Initial task for next agent
 
-Prior agent task (2026-12-28T10:29:37Z bounded pre-gate verification) is complete on disk; confirm the current state before making any change.
+Prior agent task (2026-12-28T10:32:05Z bounded pre-gate verification) is complete on disk; confirm the current state before making any change.
 
 1. Confirm durable-state guards GREEN: re-run the 19 guard modules — expect 112 tests OK, 0 failures. Run `python3 -m compileall -q scripts tests` (EXIT 0). Do NOT chase pre-existing non-guard failures.
 2. Preserve BLOCKED status; hard date gate 2026-12-30 not reached (current 2026-12-28 < 2026-12-30). Do NOT refresh data or run a fresh sealed block until on/after 2026-12-30. Do NOT re-probe `probe_month=2026-12` before the gate.
