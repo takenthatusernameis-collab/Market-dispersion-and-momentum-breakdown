@@ -181,8 +181,8 @@
     "what_was_not_changed": "No audit artifact, script, test, frozen panel, grid ledger, hypothesis conclusion, decision rule, cost model, preregistration or handoff narrative changed apart from research_state/hypothesis_registry.json (H12 + next_sequence_number), research_state/run_manifest.json (this entry, next_required_actions line 8, last_updated_utc) and the two durable-state files rewritten below. The canonical forward_block/, forward_block_h10_fresh/, grid ledger, grid_summary, DISPERSION-001/002, the defective archive and all panel CSVs are byte-unchanged. H10 remains CANDIDATE_UNVALIDATED / EXPLORATORY_ONLY / EVALUATED_NULL_DIFF_IMMATURE (n_formations=1, n_high=0, n_low=0, overlap_aware_uncertainty IMMATURE). No relaxation of 30-day maturity, MIN_ASSETS_DECILES=20, the trailing-decile state rule or the sealed-holdout rule."
   },
   "last_completed_experiment_id": "HARMONY-CRYPTO-EDGE-004-DISPERSION-002",
-  "session_record_latest": "session_record_verify_20261228T210155Z",
-  "last_updated_utc": "2026-12-28T21:01:55Z",
+  "session_record_latest": "session_record_verify_20261229T034353Z",
+  "last_updated_utc": "2026-12-29T03:43:53Z",
   "latest_archive_probe": {
     "canonical_forward_block": {
       "block_sealed": true,
@@ -542,7 +542,13 @@
     "session_record_verify_20261227T231957Z",
     "session_record_verify_20261228T024753Z",
     "session_record_verify_20261228T032311Z",
-    "session_record_verify_20261228T102937Z"
+    "session_record_verify_20261228T102937Z",
+    "session_record_verify_20261228T104310Z",
+    "session_record_verify_20261228T210155Z",
+    "session_record_verify_20261228T211056Z",
+    "session_record_verify_20261228T211648Z",
+    "session_record_verify_20261229T033817Z",
+    "session_record_verify_20261229T034353Z"
   ],
   "session_record_verify_20261217T190200Z": {
     "session_id": "session_verify_20261217T190200Z",
@@ -3293,11 +3299,47 @@
   "session_record_verify_20261228T103205Z": {
     "file": "research_state/session_verifications/session_verify_20261228T103205Z.json"
   },
+  "session_record_verify_20261228T104310Z": {
+    "session_id": "session_verify_20261228T104310Z",
+    "timestamp_utc": "2026-12-28T10:43:10Z",
+    "action": "bounded pre-gate verification",
+    "outcome": "Re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-28 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Registered session_verify_20261228T104310Z.json -> manifest session_record_latest repointed; root run_manifest.json synced; root session_record.json refreshed. BLOCKED preserved.",
+    "verification": "19 guard modules 112/112 OK (0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0"
+  },
   "session_record_verify_20261228T210155Z": {
     "session_id": "session_verify_20261228T210155Z",
     "timestamp_utc": "2026-12-28T21:01:55Z",
     "action": "bounded pre-gate verification",
     "outcome": "Re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-28 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Registered session_verify_20261228T210155Z.json -> manifest session_record_latest repointed; root run_manifest.json synced; root session_record.json refreshed. BLOCKED preserved.",
     "verification": "19 guard modules 112/112 OK (0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0"
+  },
+  "session_record_verify_20261228T211056Z": {
+    "session_id": "session_verify_20261228T211056Z",
+    "timestamp_utc": "2026-12-28T21:10:56Z",
+    "action": "bounded pre-gate verification",
+    "outcome": "Confirmed the prior agent task (2026-12-28T21:01:55Z bounded pre-gate verification) complete on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-28 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Registered session_verify_20261228T211056Z.json -> manifest session_record_latest repointed; root run_manifest.json synced; root session_record.json refreshed. BLOCKED preserved.",
+    "verification": "19 guard modules 112/112 OK (0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0"
+  },
+  "session_record_verify_20261228T211648Z": {
+    "session_id": "session_verify_20261228T211648Z",
+    "timestamp_utc": "2026-12-28T21:16:48Z",
+    "action": "bounded pre-gate verification",
+    "outcome": "Confirmed the prior agent task (2026-12-28T21:10:56Z bounded pre-gate verification) complete on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-28 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Registered session_verify_20261228T211648Z.json -> manifest session_record_latest repointed; root run_manifest.json synced; root session_record.json refreshed. BLOCKED preserved.",
+    "verification": "19 guard modules 112/112 OK (0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0"
+  },
+  "session_record_verify_20261229T033817Z": {
+    "session_id": "session_verify_20261229T033817Z",
+    "timestamp_utc": "2026-12-29T03:38:17Z",
+    "action": "bounded pre-gate verification",
+    "outcome": "Confirmed the prior agent task (2026-12-28T21:16:48Z bounded pre-gate verification) complete on disk: re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-29 < 2026-12-30). No data refresh, no frozen artifact touched, no new hypothesis allocated. Registered session_verify_20261229T033817Z.json -> manifest session_record_latest repointed via scripts/record_session_record.py; root run_manifest.json synced; root session_record.json refreshed. BLOCKED preserved.",
+    "verification": "19 guard modules 112/112 OK (0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0"
+  },
+  "session_record_verify_20261229T034353Z": {
+    "session_id": "session_verify_20261229T034353Z",
+    "timestamp_utc": "2026-12-29T03:43:53Z",
+    "action": "bounded pre-gate verification",
+    "prior_task": "2026-12-29T03:38:17Z bounded pre-gate verification",
+    "outcome": "Read the prior agent task (2026-12-29T03:38:17Z bounded pre-gate verification) from the durable handoff and completed it on disk by this session (2026-12-29T03:43:53Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; re-verified all five frozen hashes against disk and git HEAD (all five match); recomputed probe census 458 (272 probe_month=2026-10 / 51 published, 150 probe_month=2026-11 / 1 published, 36 probe_month=2026-12 / 0 published; newest cutoff_probe_20261222T041654Z.json, target_published=false); confirmed integrity_audit count 41 and preregistrations/ 20 main + 3 F1 = 23 per the committed coverage audit; confirmed registry next_sequence_number 62 with H1..H62 contiguous (unpadded IDs) and next free H63; confirmed frontier catalog 220 verified + 6127 blocked = 6347 walked, 0 newly discovered per the 2026-11-25 -003 re-audit; confirmed artifacts/ and configs/ git diff empty. Found and repaired one durable-state drift: root run_manifest.json still pointed at session_record_verify_20261228T210155Z while research_state/run_manifest.json pointed at session_record_verify_20261229T033817Z. Registered session_verify_20261229T034353Z.json -> manifest key session_record_verify_20261229T034353Z via scripts/record_session_record.py; repointed session_record_latest; synced root run_manifest.json to research_state/run_manifest.json; refreshed root session_record.json. BLOCKED preserved behind the 2026-12-30 hard date gate (2026-12-29 < 2026-12-30). No data refresh, no fresh sealed forward-block run, no frozen artifact under artifacts/ or configs/ touched, no new hypothesis allocated.",
+    "verification": "19 guard modules 112/112 OK (0 failures, 0 errors); python3 -m compileall -q scripts tests EXIT 0; five frozen sha256 values match disk and git blobs; probe census 458 (272/51, 150/1, 36/0); integrity_audit count 41; preregistrations 20 main + 3 F1 = 23; registry next_sequence_number 62 with H1..H62 contiguous, next free H63; frontier catalog 220 + 6127 = 6347, 0 newly discovered; artifacts/configs git diff empty; root run_manifest.json synced content-equal to research_state/run_manifest.json with session_record_latest -> session_record_verify_20261229T034353Z."
   }
 }
