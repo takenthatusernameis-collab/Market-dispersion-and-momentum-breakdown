@@ -1,6 +1,16 @@
+# Agent Handoff — 2026-12-30T00:46:07Z (current session)
+
+## Session summary — 2026-12-30T00:46:07Z (this session)
+
+- **Prior agent task** (2026-12-30T00:41:29Z bounded pre-gate verification) read from the durable handoff and confirmed complete on disk by this session (2026-12-30T00:46:07Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; December 2026 probe already run (cutoff_probe_20261230T003351Z.json, target_published=false, archive_alive=true, cutoff_gate BLOCKED); confirmed no modifications under artifacts/ or configs/. BLOCKED preserved behind the December refresh archive (target_published=false; do NOT refresh data or run a fresh sealed block). Registered session_verify_20261230T004607Z.json -> manifest key session_record_verify_20261230T004607Z; session_record_latest repointed; root run_manifest.json synced content-equal to research_state/. No new experiment ID required for bounded verification.
+
+- **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- **Full suite verified claim:** full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
+- **Status / next action:** BLOCKED preserved behind the December refresh archive (target_published=false). Bounded verification only. Wait for genuine December archive publication or another independent unblocked task; do NOT re-probe probe_month=2026-12 merely to change the timestamp. No new experiment ID required.
+
 # Agent Handoff — 2026-12-30T00:41:29Z (current session)
 
-## Session summary — 2026-12-30T00:41:29Z (this session)
+## Session summary — 2026-12-30T00:41:29Z (previous session)
 
 - **Prior agent task** (2026-12-30T00:38:17Z bounded pre-gate verification) read from the durable handoff and confirmed complete on disk by this session (2026-12-30T00:41:29Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; December 2026 probe already run (cutoff_probe_20261230T003351Z.json, target_published=false, archive_alive=true, cutoff_gate BLOCKED); confirmed no modifications under artifacts/ or configs/. BLOCKED preserved behind the December refresh archive (target_published=false; do NOT refresh data or run a fresh sealed block). Do NOT re-probe probe_month=2026-12 merely to change the timestamp; wait for genuine December archive publication or another independent unblocked task. No new experiment ID required for bounded verification.
 
