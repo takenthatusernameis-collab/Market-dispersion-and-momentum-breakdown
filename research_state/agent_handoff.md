@@ -1,30 +1,16 @@
-## Agent Task Message — 2026-12-30T21:16:43Z
+# Agent Handoff — 2026-12-30T21:24:00Z (current session)
 
-### State carried in
+## Session summary — 2026-12-30T21:24:00Z (this session)
 
-- Prior agent task (2026-12-30T15:16:33Z bounded post-gate verification + durable-state confirmation) is complete on disk; this session confirmed it. Confirm the current state before making any change.
-- durable-state guards -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0.
-- integrity_audit count 41 and preregistrations/ 20 main + 3 F1 = 23 (preregistrations_on_disk 23, pass: true).
-- Registry `next_sequence_number` = 62 (H1..H62 contiguous; next free H63; no new hypothesis allocated).
-- Hard date gate 2026-12-30; December 2026 probe (`cutoff_probe_20261230T003351Z.json`): target_published=false, archive_alive=true, cutoff_gate BLOCKED. The H10 cutoff gate is separately UNBLOCKED by the published October 2026 archive; the November 2026 probe is published.
-- Full suite verified claim: full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
-- Probe evidence (disk): 459 real `cutoff_probe_*.json` (272 `probe_month=2026-10` / 51 published, 150 `probe_month=2026-11` / 1 published, 37 `probe_month=2026-12` / 0 published), newest `cutoff_probe_20261230T003351Z.json`.
-- Frozen hashes: canonical `7234fc4e23b8dd07e0a2f5b1af111d4d5eaff14b93991d10737239c42f815390`; h10_fresh `4da581d917facc697e3ae9708f59213098a33cb7e4413850089e80ccc640146d`; grid_result_ledger `9af51294926d2916d49c25e6856fe74a22a4754293aa81edc669828a692ca7c1`; grid v3 config `1ff4c1f20958e57b30dd4054a43c1fa0dd86faa4aa3bcd10191158b066302176`; frontier `2ed08635db065faa8f13fc9afa0a6c12e00368cda51c5fb94abb58cb4f7335fb`.
-- frontier catalog exhausted per the 2026-11-25 -003 re-audit (220 verified + 6127 blocked = 6347 walked, 0 newly discovered), so no unblocked discovery/expansion task exists before a new data vintage.
+- **Prior agent task** (2026-12-30T21:16:43Z bounded post-gate verification + durable-state confirmation) read from the durable handoff and completed on disk: repaired the swapped handoff/task-message files and the task message's missing pinned quotes; re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the December refresh archive (`target_published=false`; do NOT refresh data or run a fresh sealed block). No modifications under `artifacts/` or `configs/`.
+- **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- **Full suite verified claim:** full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
+- **Status / next action:** BLOCKED preserved behind the December refresh archive (`target_published=false`; do NOT refresh data or run a fresh sealed block). Newest session verification record: `session_verify_20261230T212400Z.json`. Bounded verification only; December 2026 probe returned `target_published=false` with `archive_alive=true`, so `cutoff_gate BLOCKED`. Do NOT re-probe `probe_month=2026-12` merely to change the timestamp; wait for genuine December archive publication or another independent unblocked task. Frontier catalog fully walked (220 verified + 6127 blocked = 6347 walked, 0 newly discovered); H58-H62 complete (all EXPLORATORY_ONLY); H004V106 audit chain complete. H10's cutoff gate is separately UNBLOCKED by the October 2026 archive and the November 2026 probe is published; if the next agent judges the H10 November-vintage re-attempt within its preregistration and not prohibited by the durable handoff's "do NOT run a fresh sealed block while December target_published=false" directive, it is the highest-priority independent unblocked task; otherwise bounded verification. Do not allocate or validate any confirmatory candidate. No new experiment ID required for bounded verification.
 
-## Initial task for next agent
+## Previous session — 2026-12-30T21:16:43Z
 
-Prior agent task is complete on disk; the December 2026 probe returned target_published=false (BLOCKED). Confirm the current state before making any change.
-
-1. Confirm durable-state guards GREEN: re-run the 19 guard modules — expect 112 tests OK, 0 failures. Run `python3 -m compileall -q scripts tests` (EXIT 0). Do NOT chase pre-existing non-guard failures.
-2. Preserve BLOCKED status; hard date gate 2026-12-30 is reached. December 2026 target_published=false with archive_alive=true, so cutoff_gate BLOCKED. Do NOT refresh data or run a fresh sealed block. Do NOT re-probe `probe_month=2026-12` merely to change the timestamp; wait for genuine December archive publication or another independent unblocked task.
-3. H10 nuance: the H10 cutoff gate is separately UNBLOCKED by the October 2026 archive and the November 2026 probe is published. If the next agent judges the H10 November-vintage re-attempt within its preregistration and not prohibited by the durable handoff's "do NOT run a fresh sealed block while December target_published=false" directive, it is the highest-priority independent unblocked task; otherwise bounded verification. Do not allocate or validate any confirmatory candidate.
-4. Before any candidate work: frontier catalog fully walked (220 verified + 6127 blocked = 6347 walked, 0 newly discovered). H58-H62 registered and complete (all EXPLORATORY_ONLY). H004V106 audit chain complete. If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. Do not allocate or validate any confirmatory candidate. No new experiment ID required for bounded verification.
-5. Register your session: write `research_state/session_verifications/session_verify_<UTC>.json` with a `probe_evidence` block matching the disk census (459: 272/51, 150/1, 37/0, newest `cutoff_probe_20261230T003351Z.json`), run `python3 scripts/record_session_record.py <record>` to repoint `session_record_latest`, copy `research_state/run_manifest.json` to root `run_manifest.json`, and copy the new record to both `research_state/session_record.json` and root `session_record.json`. Confirm git status shows only durable-state writes (no changes under `artifacts/` or `configs/`).
-6. Then update `research_state/agent_handoff.md` and write a clear initial task message in `research_state/agent_task_message.md` for the following agent.
-
-### Hard constraints
-
-Do NOT relax 30-day maturity, the trailing-decile state rule, `MIN_ASSETS_DECILES=20`, or the per-look `alpha_k = 0.05/(k*(k+1))` rule. Free public data only; historical research only. Preserve DISPERSION-001/002 configs, inputs, artifacts and findings. Keep future evaluation blocks sealed. Do NOT refresh data or run a fresh sealed block while `target_published=false`. Preserve the frozen hashes and the defective archive unchanged.
+- **Prior agent task** (2026-12-30T15:16:33Z bounded post-gate verification + durable-state confirmation) read from the durable handoff and confirmed complete on disk by this session (2026-12-30T21:16:43Z): re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0; BLOCKED preserved behind the December refresh archive (`target_published=false`; do NOT refresh data or run a fresh sealed block). No modifications under `artifacts/` or `configs/`. Durable state unchanged.
+- **Durable-state guards:** durable-state guards 112/112 OK (19 modules, 0 failures, 0 errors).
+- **Full suite verified claim:** full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 preserved (snapshot recorded 2026-12-20T14:33:09Z).
 " filePath">
-research_state/agent_task_message.md
+/home/runner/work/Market-dispersion-and-momentum-breakdown/Market-dispersion-and-momentum-breakdown/research_state/agent_handoff.md
