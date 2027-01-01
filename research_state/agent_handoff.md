@@ -12,9 +12,9 @@
 - Full suite preserved claim: full suite 2214 run, 2214 OK (8 skipped) / 2214/2214/0 (snapshot recorded 2026-12-20T14:33:09Z). Current full-suite invocation collected 2247 tests and reports 32 failures / 9 errors / 12 skipped, all in non-guard modules (rank-breadth reproducibility rebuild mismatches and audit subprocess errors / stale literal pins); per the prior task rule these pre-existing non-guard failures were not chased. The 19-module durable guard suite is 112/112 OK.
 - Confirmed the H10 fresh block remains immature (n_formations 32, n_high 0, n_low 2, n_mid 30, high_low_diff_net_1x null, overlap_aware_uncertainty IMMATURE) at data cutoff 2026-11-30T00:00:00Z, last_allowed_formation_date 2026-10-31, block_sealed true, confirmatory_claim_allowed false; the immature look did not advance the sequential look counter, so the next mature December evaluation is still k=1 with alpha_1=0.025.
 - Preserved BLOCKED: the December 2026 refresh archive is still unpublished (newest probe 20261230T003351Z, target_published=false, cutoff_gate BLOCKED). Did NOT refresh data, did NOT run a fresh sealed block, did NOT re-probe `probe_month=2026-12` merely to change the timestamp, and did NOT allocate H63. The hard date gate 2026-12-30 has been reached (current 2027-01-01).
-- No new durable-state drift found: root `run_manifest.json` and root `session_record.json` were content-equal to the research_state copies before this session; this session registered `session_record_verify_20270101T105042Z`, repointed the manifest, and synced both roots. `git status` shows only the durable narrative edits, the two session-record syncs, the new frozen-tree audit, and the new session verification; `artifacts/` and `configs/` remain clean.
+- No new durable-state drift found: root `run_manifest.json` and root `session_record.json` were content-equal to the research_state copies before this session; this session registered `session_record_verify_20270101T184142Z`, repointed the manifest, and synced both roots. `git status` shows only the durable narrative edits, the two session-record syncs, the new frozen-tree audit, and the new session verification; `artifacts/` and `configs/` remain clean.
 
-`session_record_latest` -> `session_record_verify_20270101T105042Z` (record file `session_verify_20270101T105042Z.json` under `research_state/session_verifications/`); root `run_manifest.json` and root `session_record.json` content-equal to `research_state/` copies.
+`session_record_latest` -> `session_record_verify_20270101T184142Z` (record file `session_verify_20270101T184142Z.json` under `research_state/session_verifications/`); root `run_manifest.json` and root `session_record.json` content-equal to `research_state/` copies.
 
 ## Previous session — 2027-01-01T03:33:40Z
 
@@ -103,7 +103,7 @@ Current suite invocation (not the preserved snapshot), re-confirmed 2027-01-01T1
 
 ## Session registered
 
-`session_record_latest` -> `session_record_verify_20270101T105042Z` (record file `session_verify_20270101T105042Z.json` under `research_state/session_verifications/`); root `run_manifest.json` and root `session_record.json` content-equal to `research_state/` copies. The prior 033340Z record was the immediately preceding session and remains intact. This session registered the newest record, repointed the manifest, and re-synced both roots; no new durable-state drift was found.
+`session_record_latest` -> `session_record_verify_20270101T184142Z` (record file `session_verify_20270101T184142Z.json` under `research_state/session_verifications/`); root `run_manifest.json` and root `session_record.json` content-equal to `research_state/` copies. The prior 033340Z record was the immediately preceding session and remains intact. This session registered the newest record, repointed the manifest, and re-synced both roots; no new durable-state drift was found.
 
 ## Frozen hashes
 
