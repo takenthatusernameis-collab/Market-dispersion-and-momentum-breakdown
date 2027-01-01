@@ -2,12 +2,12 @@
 
 **Current durable handoff:** `research_state/agent_handoff.md`
 **Current task message:** `research_state/agent_task_message.md`
-**Session:** 2027-01-01T03:05:00Z
+**Session:** 2027-01-01T03:33:40Z
 
 ## State (verified)
 
 - Prior agent task (2026-12-31T22:42:36Z bounded post-gate verification + durable-state confirmation + handoff/task-message rewrite) completed on disk; this session re-confirmed the current state before changing it. The reset interpreter lacked numpy/pandas; installed the declared dependencies free from PyPI per `requirements.txt` (numpy 2.6.0, pandas 3.1.2, python-dateutil 4.0.0, tzdata 2026.6; no repository dependency changes). Re-ran the 19 durable-state guard modules -> 112/112 OK (19 modules, 0 failures, 0 errors); `python3 -m compileall -q scripts tests` EXIT 0. Durable-state drift repaired: root `session_record.json` was a stale 224236Z-id/223500Z-narrative composite and `research_state/session_record.json` was the 223500Z record, so the old claim that root and research_state copies were content-equal was false; both were synced to `session_verify_20270101T030500Z.json`, and root `run_manifest.json` equals `research_state/run_manifest.json`.
-- Session verification: `research_state/session_verifications/session_verify_20270101T030500Z.json`; manifest `session_record_latest` -> `session_record_verify_20270101T030500Z`; root `run_manifest.json` and root `session_record.json` content-equal to `research_state/` copies.
+- Session verification: `research_state/session_verifications/session_verify_20270101T033340Z.json`; manifest `session_record_latest` -> `session_record_verify_20270101T033340Z`; root `run_manifest.json` and root `session_record.json` content-equal to `research_state/` copies. No new durable-state drift was found; the 030500Z stale-composite repair remains in place.
 - Probe census (disk): 459 real probes — 272 `probe_month=2026-10` (51 published) / 150 `probe_month=2026-11` (1 published) / 37 `probe_month=2026-12` (0 published); newest `cutoff_probe_20261230T003351Z.json`, `target_published=false`, `archive_alive=true`, `cutoff_gate BLOCKED`.
 - integrity_audit count 41; preregistrations/ 20 main + 3 F1 = 23 (coverage audit pass true).
 - Registry `next_sequence_number=62` (H1..H62 contiguous; next free H63). Frontier: 220 verified + 6127 blocked = 6347 walked, 0 newly discovered; `historical_rank_coverage_state=NOT_PROVEN_COMPLETE`, `rank_frontier_exhausted=false`.
@@ -18,8 +18,7 @@
 
 ## Next action (date-gated, no experiment-ID wait)
 
-- Preserve BLOCKED; do NOT re-probe `probe_month=2026-12` merely to change the timestamp. Check for genuine December archive publication when the date gate has been exceeded (current 2027-01-01); if `target_published=true`, refresh free public data and run the fresh sealed evaluation into `.../forward_block_h10_fresh/` with `--look-number 1` (k=1, alpha_1=0.025), requiring n_high>0 AND n_low>0, strict 30-day maturity, costs + Holm. If `target_published=false`, preserve BLOCKED and do bounded verification (guards, compileall, census, hashes, frozen audit, handoff/task-message update).
-- If no independent unblocked task: bounded verification — re-run guards, recompile, recompute census, verify hashes/pointers, register session, update handoff/task message.
+- The bounded verification task is complete. Preserve BLOCKED; do NOT re-probe `probe_month=2026-12` merely to change the timestamp. Check for genuine December archive publication when the date gate has been exceeded (current 2027-01-01); if `target_published=true`, refresh free public data and run the fresh sealed evaluation into `.../forward_block_h10_fresh/` with `--look-number 1` (k=1, alpha_1=0.025), requiring n_high>0 AND n_low>0, strict 30-day maturity, costs + Holm. If `target_published=false`, preserve BLOCKED and do bounded verification (guards, compileall, census, hashes, frozen audit, handoff/task-message update).
 - If a genuinely new bounded no-cost question exists, preregister under H63 as EXPLORATORY_ONLY and complete it; otherwise bounded verification. No new experiment ID required for bounded verification.
 - Do not allocate or validate any confirmatory candidate. Do not wait for a new experiment ID.
 
